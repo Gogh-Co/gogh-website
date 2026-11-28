@@ -46,6 +46,8 @@ export default {
         generatorDescription: 'ライブプレビューを見ながら自分だけのターミナル配色スキームを作り、そのまま使える Gogh のテーマファイルとして書き出せます。',
         terminalsTitle: '対応ターミナルエミュレーター - Gogh',
         terminalsDescription: 'Gogh でテーマを適用できるすべてのターミナルエミュレーター。GNOME Terminal、Tilix、Konsole から Alacritty、Kitty、WezTerm、iTerm2 まで、各プロジェクトへのリンク付き。',
+        previewsTitle: 'すべてのターミナルテーマの{kind}プレビュー - Gogh',
+        previewsDescription: 'Gogh のすべてのターミナル配色をひとつのギャラリーで：パレット、Linux ホーム、JavaScript、Python、ブログ、Omarchy と Quickshell のデスクトップ、シェルセッション。',
         wallpapersTitle: 'ターミナルカラーの壁紙 - Gogh',
         wallpapersDescription: 'Gogh のターミナルカラーパレットで描いた無料のデスクトップ壁紙。全画面でプレビューし、フルサイズの画像をダウンロードできます。',
         wcsgTitle: 'ターミナルテーマの WCAG コントラストデータ - Gogh',
@@ -56,15 +58,35 @@ export default {
         historyDescription: 'ターミナルの色の仕組みとその変遷。テレプリンターと ANSI エスケープコードから 256 色、トゥルーカラー、現代のテーマまで、仕様へのリンク付きで解説します。',
     },
 
+    docsPage: {
+        title: "ドキュメント",
+        intro: "ターミナルの配色をインストールし、テーマデータを調べ、自分のパレットを公開しましょう。",
+        install: "インストール",
+        requirements: "Debian / Ubuntu または Arch Linux では、先に以下の依存パッケージをインストールしてください。",
+        selectTheme: "インストーラーを実行し、対話式リストからテーマを選びます。",
+        specific: "特定のテーマをインストール",
+        guides: "ガイド",
+        nonInteractive: "非対話式インストール",
+        troubleshooting: "トラブルシューティング",
+        contributing: "テーマの作成と貢献",
+        support: "対応ターミナル",
+        data: "テーマデータ",
+        readme: "README の全文を読む",
+        source: "Gogh リポジトリのドキュメントに基づいています。",
+    },
+
     header: {
         home: 'Gogh ホーム',
         primaryNav: 'メイン',
         nav: {
+            resources: "ツールとドキュメント",
+            docs: 'Docs',
             themes: 'テーマ',
             generator: 'ジェネレーター',
             wcag: 'WCAG',
             stats: '統計',
             wallpapers: '壁紙',
+            previews: 'プレビュー',
             terminals: 'ターミナル',
             history: '歴史',
         },
@@ -556,6 +578,17 @@ export default {
         screenshotAlt: '{name} のウェブサイトのスクリーンショット',
         visit: 'サイトを見る',
         visitAria: '{name} のウェブサイトを見る',
+    },
+
+    previewsPage: {
+        title: 'プレビュー',
+        sectionsAria: 'プレビューの種類',
+        session: 'シェルの一日',
+        fullscreen: '全画面',
+        openTheme: 'テーマページ',
+        close: '全画面プレビューを閉じる',
+        previous: '前のテーマ',
+        next: '次のテーマ',
     },
 
     wallpapersPage: {

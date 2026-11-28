@@ -8,9 +8,12 @@ const SITE_URL = 'https://gogh.website';
 
 const STATIC_PAGES = [
     { path: '/', lastmod: '2026-11-25', changefreq: 'weekly', priority: '1.0' },
+    { path: '/docs/', lastmod: '2026-11-28', changefreq: 'monthly', priority: '0.7' },
     { path: '/generator/', lastmod: '2026-09-04', changefreq: 'monthly', priority: '0.8' },
     { path: '/stats/', lastmod: '2026-09-04', changefreq: 'monthly', priority: '0.6' },
     { path: '/wcsg/', lastmod: '2026-09-04', changefreq: 'monthly', priority: '0.6' },
+    ...['palette', 'home', 'javascript', 'python', 'blog', 'omarchy', 'quickshell', 'session']
+        .map((kind) => ({ path: `/previews/${kind}/`, lastmod: '2026-11-28', changefreq: 'monthly', priority: '0.5' })),
     { path: '/wallpapers/', lastmod: '2026-09-04', changefreq: 'monthly', priority: '0.5' },
     { path: '/terminals/', lastmod: '2026-09-04', changefreq: 'monthly', priority: '0.5' },
 ];

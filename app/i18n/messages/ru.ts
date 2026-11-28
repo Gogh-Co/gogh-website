@@ -49,6 +49,8 @@ export default {
         generatorDescription: 'Создайте собственную цветовую схему для терминала с живым превью и экспортируйте её как готовый файл темы Gogh.',
         terminalsTitle: 'Поддерживаемые эмуляторы терминала — Gogh',
         terminalsDescription: 'Все эмуляторы терминала, которые умеет оформлять Gogh: от GNOME Terminal, Tilix и Konsole до Alacritty, Kitty, WezTerm и iTerm2, со ссылками на каждый проект.',
+        previewsTitle: 'Превью «{kind}» для всех тем терминала - Gogh',
+        previewsDescription: 'Все цветовые схемы терминала Gogh в одной галерее: палитра, домашний каталог Linux, JavaScript, Python, блог, рабочие столы Omarchy и Quickshell и сеанс в оболочке.',
         wallpapersTitle: 'Обои в цветах терминала — Gogh',
         wallpapersDescription: 'Бесплатные обои для рабочего стола в палитре Gogh. Откройте любые на весь экран и скачайте изображение в полном размере.',
         wcsgTitle: 'Данные о контрасте WCAG для тем терминала — Gogh',
@@ -59,15 +61,35 @@ export default {
         historyDescription: 'Как работают цвета в терминале и как они менялись: от телетайпов и управляющих последовательностей ANSI до 256 цветов, truecolor и современных тем, со ссылками на спецификации.',
     },
 
+    docsPage: {
+        title: "Документация",
+        intro: "Устанавливайте цветовые схемы терминала, изучайте данные и добавляйте собственные палитры.",
+        install: "Установка",
+        requirements: "В Debian / Ubuntu или Arch Linux сначала установите эти зависимости.",
+        selectTheme: "Запустите установщик и выберите тему из интерактивного списка.",
+        specific: "Установка определённой темы",
+        guides: "Руководства",
+        nonInteractive: "Неинтерактивная установка",
+        troubleshooting: "Решение проблем",
+        contributing: "Создание и добавление темы",
+        support: "Поддерживаемые терминалы",
+        data: "Данные тем",
+        readme: "Читать полный README",
+        source: "На основе документации репозитория Gogh.",
+    },
+
     header: {
         home: 'Главная Gogh',
         primaryNav: 'Основная навигация',
         nav: {
+            resources: "Инструменты и документация",
+            docs: 'Docs',
             themes: 'Темы',
             generator: 'Генератор',
             wcag: 'WCAG',
             stats: 'Статистика',
             wallpapers: 'Обои',
+            previews: 'Превью',
             terminals: 'Терминалы',
             history: 'История',
         },
@@ -562,6 +584,17 @@ export default {
         screenshotAlt: 'Скриншот сайта {name}',
         visit: 'Открыть сайт',
         visitAria: 'Открыть сайт {name}',
+    },
+
+    previewsPage: {
+        title: 'Превью',
+        sectionsAria: 'Тип превью',
+        session: 'Один день в оболочке',
+        fullscreen: 'Во весь экран',
+        openTheme: 'Страница темы',
+        close: 'Закрыть полноэкранный просмотр',
+        previous: 'Предыдущая тема',
+        next: 'Следующая тема',
     },
 
     wallpapersPage: {

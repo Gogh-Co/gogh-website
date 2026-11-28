@@ -46,6 +46,8 @@ export default {
         generatorDescription: 'Rancang skema warna terminalmu sendiri dengan pratinjau langsung, lalu ekspor sebagai file tema Gogh yang siap dipakai.',
         terminalsTitle: 'Emulator terminal yang didukung - Gogh',
         terminalsDescription: 'Semua emulator terminal yang bisa diberi tema oleh Gogh, dari GNOME Terminal, Tilix, dan Konsole hingga Alacritty, Kitty, WezTerm, dan iTerm2, dengan tautan ke setiap proyek.',
+        previewsTitle: 'Pratinjau {kind} semua tema terminal - Gogh',
+        previewsDescription: 'Semua skema warna terminal Gogh dalam satu galeri: palet, home Linux, JavaScript, Python, blog, desktop Omarchy dan Quickshell, serta sesi shell.',
         wallpapersTitle: 'Wallpaper warna terminal - Gogh',
         wallpapersDescription: 'Wallpaper desktop gratis dengan palet warna terminal Gogh. Lihat masing-masing dalam layar penuh dan unduh gambar ukuran aslinya.',
         wcsgTitle: 'Data kontras WCAG untuk tema terminal - Gogh',
@@ -56,15 +58,35 @@ export default {
         historyDescription: 'Cara kerja warna terminal dan perkembangannya: dari teleprinter dan kode escape ANSI hingga 256 warna, truecolor, dan tema modern, lengkap dengan tautan ke spesifikasinya.',
     },
 
+    docsPage: {
+        title: "Dokumentasi",
+        intro: "Pasang skema warna terminal, jelajahi data tema, dan kontribusikan palet Anda sendiri.",
+        install: "Instalasi",
+        requirements: "Di Debian / Ubuntu atau Arch Linux, pasang dependensi berikut terlebih dahulu.",
+        selectTheme: "Jalankan pemasang, lalu pilih tema dari daftar interaktif.",
+        specific: "Pasang tema tertentu",
+        guides: "Panduan",
+        nonInteractive: "Instalasi noninteraktif",
+        troubleshooting: "Pemecahan masalah",
+        contributing: "Buat dan kontribusikan tema",
+        support: "Terminal yang didukung",
+        data: "Data tema",
+        readme: "Baca README lengkap",
+        source: "Berdasarkan dokumentasi repositori Gogh.",
+    },
+
     header: {
         home: 'Beranda Gogh',
         primaryNav: 'Utama',
         nav: {
+            resources: "Alat dan dokumentasi",
+            docs: 'Docs',
             themes: 'Tema',
             generator: 'Generator',
             wcag: 'WCAG',
             stats: 'Statistik',
             wallpapers: 'Wallpaper',
+            previews: 'Pratinjau',
             terminals: 'Terminal',
             history: 'Sejarah',
         },
@@ -556,6 +578,17 @@ export default {
         screenshotAlt: 'Tangkapan layar situs web {name}',
         visit: 'Kunjungi situs',
         visitAria: 'Kunjungi situs web {name}',
+    },
+
+    previewsPage: {
+        title: 'Pratinjau',
+        sectionsAria: 'Jenis pratinjau',
+        session: 'Sehari di shell',
+        fullscreen: 'Layar penuh',
+        openTheme: 'Halaman tema',
+        close: 'Tutup pratinjau layar penuh',
+        previous: 'Tema sebelumnya',
+        next: 'Tema berikutnya',
     },
 
     wallpapersPage: {

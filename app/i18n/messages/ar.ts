@@ -52,6 +52,8 @@ export default {
         generatorDescription: 'صمّم نظام ألوان خاصًا بطرفيتك مع معاينة حية، ثم صدّره كملف سمة Gogh جاهز للاستخدام.',
         terminalsTitle: 'محاكيات الطرفية المدعومة - Gogh',
         terminalsDescription: 'كل محاكيات الطرفية التي يستطيع Gogh تلوينها، من GNOME Terminal وTilix وKonsole إلى Alacritty وKitty وWezTerm وiTerm2، مع روابط لكل مشروع.',
+        previewsTitle: 'معاينات {kind} لكل سمات الطرفية - Gogh',
+        previewsDescription: 'كل أنظمة ألوان الطرفية في Gogh في معرض واحد: اللوحة، ومجلد Linux الرئيسي، وJavaScript، وPython، ومدونة، وسطحا مكتب Omarchy وQuickshell، وجلسة shell.',
         wallpapersTitle: 'خلفيات بألوان الطرفية - Gogh',
         wallpapersDescription: 'خلفيات مجانية لسطح المكتب بلوحة ألوان Gogh. اعرض كل واحدة بملء الشاشة ونزّل الصورة بحجمها الكامل.',
         wcsgTitle: 'بيانات تباين WCAG لسمات الطرفية - Gogh',
@@ -62,15 +64,35 @@ export default {
         historyDescription: 'كيف تعمل ألوان الطرفية وكيف تطورت: من المبرقات وأكواد الهروب ANSI إلى 256 لونًا والألوان الحقيقية والسمات الحديثة، مع روابط إلى المواصفات.',
     },
 
+    docsPage: {
+        title: "التوثيق",
+        intro: "ثبّت أنظمة ألوان الطرفية واستكشف بيانات السمات وساهم بلوحتك الخاصة.",
+        install: "التثبيت",
+        requirements: "على Debian / Ubuntu أو Arch Linux، ثبّت هذه الاعتماديات أولاً.",
+        selectTheme: "شغّل المثبّت ثم اختر سمة من القائمة التفاعلية.",
+        specific: "تثبيت سمة محددة",
+        guides: "الأدلة",
+        nonInteractive: "التثبيت غير التفاعلي",
+        troubleshooting: "استكشاف الأخطاء وإصلاحها",
+        contributing: "إنشاء سمة والمساهمة بها",
+        support: "الطرفيات المدعومة",
+        data: "بيانات السمات",
+        readme: "قراءة README كاملاً",
+        source: "استناداً إلى توثيق مستودع Gogh.",
+    },
+
     header: {
         home: 'الصفحة الرئيسية لـ Gogh',
         primaryNav: 'التنقل الرئيسي',
         nav: {
+            resources: "الأدوات والتوثيق",
+            docs: 'Docs',
             themes: 'السمات',
             generator: 'المولّد',
             wcag: 'WCAG',
             stats: 'الإحصاءات',
             wallpapers: 'الخلفيات',
+            previews: 'المعاينات',
             terminals: 'الطرفيات',
             history: 'التاريخ',
         },
@@ -567,6 +589,17 @@ export default {
         screenshotAlt: 'لقطة شاشة لموقع {name}',
         visit: 'زيارة الموقع',
         visitAria: 'زيارة موقع {name}',
+    },
+
+    previewsPage: {
+        title: 'المعاينات',
+        sectionsAria: 'نوع المعاينة',
+        session: 'يوم في الطرفية',
+        fullscreen: 'ملء الشاشة',
+        openTheme: 'صفحة السمة',
+        close: 'إغلاق المعاينة بملء الشاشة',
+        previous: 'السمة السابقة',
+        next: 'السمة التالية',
     },
 
     wallpapersPage: {

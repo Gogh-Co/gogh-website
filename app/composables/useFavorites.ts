@@ -228,6 +228,9 @@ export function useFavorites() {
 
     /** Called on logout: stops treating favorites as synced to any account. Local favorites (the last-known merged state) are deliberately left in place - see docs/FRONTEND.md "Logout". */
     function resetSyncStateOnLogout() {
+        // A save still waiting would only reach the Worker signed out and log a 401.
+        if (debounceHandle) clearTimeout(debounceHandle);
+        debounceHandle = null;
         syncState.value = 'idle';
         lastKnownRevision.value = undefined;
         mergedThisSession.value = false;

@@ -47,6 +47,8 @@ export default {
         generatorDescription: 'Crie seu próprio esquema de cores para terminal com prévia ao vivo e exporte-o como um arquivo de tema do Gogh pronto para usar.',
         terminalsTitle: 'Emuladores de terminal compatíveis - Gogh',
         terminalsDescription: 'Todos os emuladores de terminal que o Gogh consegue personalizar, do GNOME Terminal, Tilix e Konsole ao Alacritty, Kitty, WezTerm e iTerm2, com links para cada projeto.',
+        previewsTitle: 'Prévias de {kind} de todos os temas de terminal - Gogh',
+        previewsDescription: 'Todos os esquemas de cores de terminal do Gogh em uma galeria: paleta, home do Linux, JavaScript, Python, um blog, desktops Omarchy e Quickshell e uma sessão de shell.',
         wallpapersTitle: 'Papéis de parede com cores de terminal - Gogh',
         wallpapersDescription: 'Papéis de parede gratuitos com a paleta de cores do Gogh. Veja cada um em tela cheia e baixe a imagem em tamanho original.',
         wcsgTitle: 'Dados de contraste WCAG de temas para terminal - Gogh',
@@ -57,15 +59,35 @@ export default {
         historyDescription: 'Como funcionam as cores do terminal e como evoluíram: dos teleimpressores e códigos de escape ANSI às 256 cores, ao truecolor e aos temas modernos, com links para as especificações.',
     },
 
+    docsPage: {
+        title: "Documentação",
+        intro: "Instale esquemas de cores para o terminal, explore os dados e contribua com sua própria paleta.",
+        install: "Instalação",
+        requirements: "No Debian / Ubuntu ou Arch Linux, instale primeiro estas dependências.",
+        selectTheme: "Execute o instalador e escolha um tema na lista interativa.",
+        specific: "Instalar um tema específico",
+        guides: "Guias",
+        nonInteractive: "Instalação não interativa",
+        troubleshooting: "Solução de problemas",
+        contributing: "Criar e contribuir com um tema",
+        support: "Terminais compatíveis",
+        data: "Dados dos temas",
+        readme: "Ler o README completo",
+        source: "Baseado na documentação do repositório do Gogh.",
+    },
+
     header: {
         home: 'Início do Gogh',
         primaryNav: 'Principal',
         nav: {
+            resources: "Ferramentas e documentação",
+            docs: 'Docs',
             themes: 'Temas',
             generator: 'Gerador',
             wcag: 'WCAG',
             stats: 'Estatísticas',
             wallpapers: 'Papéis de parede',
+            previews: 'Prévias',
             terminals: 'Terminais',
             history: 'História',
         },
@@ -558,6 +580,17 @@ export default {
         screenshotAlt: 'Captura de tela do site do {name}',
         visit: 'Visitar site',
         visitAria: 'Visitar o site do {name}',
+    },
+
+    previewsPage: {
+        title: 'Prévias',
+        sectionsAria: 'Tipo de prévia',
+        session: 'Um dia no shell',
+        fullscreen: 'Tela cheia',
+        openTheme: 'Página do tema',
+        close: 'Fechar visualização em tela cheia',
+        previous: 'Tema anterior',
+        next: 'Próximo tema',
     },
 
     wallpapersPage: {

@@ -5,7 +5,7 @@
 </div>
 
 <div align="center">
-:small_blue_diamond: <a href="http://Gogh-Co.github.io/Gogh"> Visit the Website </a> :small_blue_diamond:
+:small_blue_diamond: <a href="https://gogh.website"> Visit the Website </a> :small_blue_diamond:
 </div>
 
 
@@ -15,70 +15,52 @@ Nuxt-based website for browsing and previewing Gogh terminal color schemes.
 
 - Framework: Nuxt 4 + Vue 3
 - Styles: SCSS + Bootstrap
-- Base URL: `/Gogh/`
-- Theme source: GitHub API (server-side proxy at `/api/themes`)
-
-The app fetches theme data from GitHub on the server to avoid browser CORS issues.
+- Hosting: static files on GitHub Pages at `https://gogh.website/` (base URL `/`)
+- Theme source: `data/themes-min.json` in `Gogh-Co/Gogh`
 
 ## Requirements
 
-- Node.js 20+
-- Bun
+- Node.js 20+ (CI uses 22)
+- npm (the lockfile is `package-lock.json`)
 
 ## Run in development
 
 ```bash
-bun run dev
+npm install
+npm run dev
 ```
 
-Default local URL:
-
-- http://localhost:3000/Gogh/
+Default local URL: http://localhost:3000/ (set `NUXT_PORT` or `PORT` to change it).
 
 ## Build and preview
 
-Build:
-
 ```bash
-bun run build
+npm run build      # production build
+npm run preview    # serve the production build locally
+npm run generate   # static output in .output/public (what CI deploys)
 ```
-
-Preview:
-
-```bash
-bun run preview
-```
-
-Generate static output:
-
-```bash
-bun run generate
-```
-
-## Available scripts
-
-- `dev`: starts Nuxt in development mode
-- `build`: creates production build
-- `preview`: runs local server for production build
-- `generate`: generates static site output
 
 ## Project structure
 
 This repository uses Nuxt's `app/` source directory layout.
 
 - `app/pages/index.vue`: main catalog and terminal previews
+- `app/pages/[slug].vue`: one page per theme
 - `app/components/Terminal/`: terminal preview component
 - `app/components/Header/`: top header/logo component
 - `app/assets/sass/`: shared styles, mixins, and base partials
-- `server/api/themes.get.ts`: server endpoint that fetches and decodes theme JSON from GitHub API
+- `app/utils/themeData.ts`: loads the theme list (browser and build)
+- `server/api/themes.get.ts`, `server/routes/sitemap.xml.ts`: build-time only routes
 
 ## Data source
 
-Themes are pulled from:
+Themes come from https://raw.githubusercontent.com/Gogh-Co/Gogh/master/data/themes-min.json.
 
-- https://api.github.com/repos/Gogh-Co/Gogh/contents/data/themes-min.json?ref=master
-
-The server endpoint decodes the Base64 payload and returns normalized JSON to the frontend.
+- In the browser, `app/utils/themeData.ts` reads that raw file (it allows any
+  origin and has no per-IP quota), falling back to the GitHub contents API.
+- At build time, `/api/themes` (Nitro) fetches the list for prerendering and the
+  sitemap. The site is static, so `/api/*` does not exist in production:
+  Cloudflare routes it to the Worker.
 
 ## Languages
 
@@ -96,11 +78,6 @@ Pages are prerendered in English; an inline script in `<head>` applies `<html la
 - `useI18n()` gives `t()`, `locale` and `setLocale()`; `<I18nT>` renders a message with markup (links, `<strong>`) inside.
 
 To add a language, add it to `LOCALES`, create its message file with the same keys as `en.ts` and register it in `composables/useI18n.ts`; `test/i18n/messages.test.ts` checks every file has all the keys and placeholders. Terminal output and the desktop mockups in the theme previews stay in English on purpose.
-
-## Notes
-
-- If dev server selects a different port, open the URL printed by Nuxt.
-- Because the app uses `baseURL: /Gogh/`, local and deployed paths must include `/Gogh/`.
 
 ## Authentication & favorite synchronization
 

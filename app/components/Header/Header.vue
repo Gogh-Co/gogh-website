@@ -3,7 +3,7 @@
         class="gogh-header"
         :class="{
             'is-scrolled': scrolled || !overlay,
-            'is-hidden': hidden && !mobileNavOpen,
+            'is-hidden': hidden && !mobileNavOpen && !themesMenuOpen,
             'is-menu-open': mobileNavOpen,
         }"
     >
@@ -20,18 +20,74 @@
                 </span>
             </NuxtLink>
 
-            <nav id="gogh-header-nav" class="gogh-header__nav" :class="{ 'is-open': mobileNavOpen }" :aria-label="t('header.primaryNav')">
-                <NuxtLink
-                    v-for="(link, index) in NAV_LINKS"
-                    :key="link.to"
-                    :to="link.to"
-                    class="gogh-header__nav-link"
-                    :style="{ '--i': index }"
-                    @click="onNavClick($event, link)"
-                >
-                    <span class="gogh-header__nav-index" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
-                    {{ t(link.label) }}
-                </NuxtLink>
+            <nav id="gogh-header-nav" class="gogh-header__nav" :class="{ 'is-open': mobileNavOpen }" :style="{ '--signature-gradient': logoSignatureGradient }" :aria-label="t('header.primaryNav')">
+                <div ref="headerLinks" class="gogh-header__links">
+                    <span class="gogh-header__signature" aria-hidden="true"></span>
+                    <div
+                        ref="themesMenu"
+                        class="gogh-header__themes"
+                        :class="{ 'is-open': themesMenuOpen }"
+                        :style="{ '--nav-color': logoBarColors[11] }"
+                        @pointerenter="onThemesPointerEnter"
+                        @pointerleave="onThemesPointerLeave"
+                        @focusout="onThemesFocusout"
+                        @keydown.esc.stop.prevent="closeThemesMenu"
+                        @keydown.down.prevent="focusPreviews"
+                    >
+                        <div class="gogh-header__themes-heading">
+                            <NuxtLink to="/#themes" class="gogh-header__nav-link gogh-header__nav-link--featured" :style="{ '--i': 0 }" @focus="themesMenuOpen = true" @click="onNavClick($event, { to: '/#themes' })">
+                                <span class="gogh-header__nav-index" aria-hidden="true">01</span>
+                                {{ t('header.nav.themes') }}
+                            </NuxtLink>
+                            <button
+                                ref="themesToggle"
+                                type="button"
+                                class="gogh-header__submenu-toggle"
+                                :aria-label="t('header.nav.previews')"
+                                :aria-expanded="themesMenuOpen"
+                                :aria-controls="themesSubmenuId"
+                                @click="themesMenuOpen = !themesMenuOpen"
+                            >
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                            </button>
+                        </div>
+                        <Transition name="gogh-themes-menu" :duration="{ enter: 600, leave: 240 }">
+                            <div v-if="themesMenuOpen" :id="themesSubmenuId" class="gogh-header__submenu">
+                                <div class="gogh-header__submenu-surface">
+                                    <NuxtLink to="/previews/" class="gogh-header__submenu-link" @click="closeMobileNav">
+                                        {{ t('header.nav.previews') }}
+                                        <span aria-hidden="true">↗</span>
+                                    </NuxtLink>
+                                </div>
+                            </div>
+                        </Transition>
+                    </div>
+
+                    <NuxtLink to="/history" class="gogh-header__nav-link" :style="{ '--i': 1, '--nav-color': logoBarColors[9] }" @click="onNavClick($event, { to: '/history' })">
+                        <span class="gogh-header__nav-index" aria-hidden="true">02</span>
+                        {{ t('header.nav.history') }}
+                    </NuxtLink>
+
+                    <div class="gogh-header__resources" role="group" :aria-label="t('header.nav.resources')">
+                        <span class="gogh-header__resources-label">{{ t('header.nav.resources') }}</span>
+                        <NuxtLink
+                            v-for="(link, index) in RESOURCE_LINKS"
+                            :key="link.to"
+                            :to="link.to"
+                            class="gogh-header__nav-link"
+                            :style="{ '--i': index + 2, '--nav-color': logoBarColors[link.colorIndex] }"
+                            @click="onNavClick($event, link)"
+                        >
+                            <span class="gogh-header__nav-index" aria-hidden="true">{{ String(index + 3).padStart(2, '0') }}</span>
+                            {{ t(link.label) }}
+                        </NuxtLink>
+                    </div>
+
+                    <NuxtLink to="/wallpapers" class="gogh-header__nav-link" :style="{ '--i': 6, '--nav-color': logoBarColors[3] }" @click="onNavClick($event, { to: '/wallpapers' })">
+                        <span class="gogh-header__nav-index" aria-hidden="true">07</span>
+                        {{ t('header.nav.wallpapers') }}
+                    </NuxtLink>
+                </div>
 
                 <div class="gogh-header__tools">
                     <button
@@ -92,6 +148,7 @@ import githubButtonsScript from '@/assets/static/buttons.js?raw';
 import AuthControl from '@/components/Auth/AuthControl.vue';
 import LanguageSwitcher from '@/components/I18n/LanguageSwitcher.vue';
 import RandomDice from '@/components/Buttons/RandomDice.vue';
+import { createHeaderSignature } from '@/utils/headerSignature';
 
 defineProps({
     // The home page lets its hero run under a transparent bar; everywhere
@@ -103,19 +160,56 @@ defineProps({
 });
 
 // Labels are message keys.
-const NAV_LINKS = [
-    // The collection section on the home page.
-    { to: '/#themes', label: 'header.nav.themes' },
-    { to: '/generator', label: 'header.nav.generator' },
-    { to: '/wcsg', label: 'header.nav.wcag' },
-    { to: '/stats', label: 'header.nav.stats' },
-    { to: '/wallpapers', label: 'header.nav.wallpapers' },
-    { to: '/terminals', label: 'header.nav.terminals' },
-    { to: '/history', label: 'header.nav.history' },
+const RESOURCE_LINKS = [
+    { to: '/generator', label: 'header.nav.generator', colorIndex: 10 },
+    { to: '/wcsg', label: 'header.nav.wcag', colorIndex: 12 },
+    { to: '/docs/', label: 'header.nav.docs', colorIndex: 13 },
+    { to: '/terminals', label: 'header.nav.terminals', colorIndex: 14 },
 ];
 
 const { t } = useI18n();
 const mobileNavOpen = ref(false);
+const themesMenuOpen = ref(false);
+const themesMenu = ref(null);
+const themesToggle = ref(null);
+const themesSubmenuId = useId();
+const headerLinks = ref(null);
+let disposeSignature = () => {};
+
+function onThemesPointerEnter(event) {
+    if (event.pointerType === 'mouse') {
+        themesMenuOpen.value = true;
+    }
+}
+
+function onThemesPointerLeave(event) {
+    if (event.pointerType === 'mouse' && !themesMenu.value?.contains(document.activeElement)) {
+        themesMenuOpen.value = false;
+    }
+}
+
+function onThemesFocusout(event) {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+        themesMenuOpen.value = false;
+    }
+}
+
+function closeThemesMenu() {
+    themesMenuOpen.value = false;
+    themesToggle.value?.focus();
+}
+
+async function focusPreviews() {
+    themesMenuOpen.value = true;
+    await nextTick();
+    themesMenu.value?.querySelector('.gogh-header__submenu-link')?.focus();
+}
+
+function onHeaderPointerdown(event) {
+    if (!themesMenu.value?.contains(event.target)) {
+        themesMenuOpen.value = false;
+    }
+}
 const scrolled = ref(false);
 const hidden = ref(false);
 // The light/dark toggle lives in the gallery's filters now; the header still
@@ -125,6 +219,8 @@ const { user, checkAuth } = useAuth();
 const { initFavorites, mergeAfterLogin, mergedThisSession } = useFavorites();
 
 const logoBarColors = GOGH_LOGO_COLORS;
+const signatureColors = logoBarColors.slice(8);
+const logoSignatureGradient = `linear-gradient(90deg, ${signatureColors.map((color, index) => `${color} ${index * 100 / signatureColors.length}% ${(index + 1) * 100 / signatureColors.length}%`).join(', ')})`;
 
 const route = useRoute();
 const { randomLoading, prefetchThemePaths, openRandomTheme } = useRandomTheme();
@@ -134,7 +230,7 @@ let randomKeyTimer = 0;
 // Already on the home page the link would be a no-op, so it scrolls back to
 // the top instead (after the mobile menu has released the page scroll).
 async function onBrandClick(event) {
-    mobileNavOpen.value = false;
+    closeMobileNav();
     if (route.path !== '/') {
         return;
     }
@@ -147,7 +243,7 @@ async function onBrandClick(event) {
 // glides there like the hero's "Browse the collection" instead of jumping,
 // and puts the anchor in the address bar. Other links navigate as usual.
 async function onNavClick(event, link) {
-    mobileNavOpen.value = false;
+    closeMobileNav();
     const [path, hash] = link.to.split('#');
     if (!hash || route.path !== (path || '/')) {
         return;
@@ -188,6 +284,7 @@ function onRandomKeydown(event) {
 
 function closeMobileNav() {
     mobileNavOpen.value = false;
+    themesMenuOpen.value = false;
 }
 
 let lastScrollY = 0;
@@ -215,6 +312,9 @@ function onScroll() {
 
 // The full-screen mobile menu shouldn't let the page scroll behind it.
 watch(mobileNavOpen, (open) => {
+    if (!open) {
+        themesMenuOpen.value = false;
+    }
     if (typeof document === 'undefined') {
         return;
     }
@@ -248,6 +348,7 @@ function mountGithubButtons() {
 }
 
 onMounted(async () => {
+    if (headerLinks.value) disposeSignature = createHeaderSignature(headerLinks.value);
     mountGithubButtons();
     initPageTheme();
     initFavorites();
@@ -256,6 +357,7 @@ onMounted(async () => {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('keydown', onRandomKeydown);
+    window.addEventListener('pointerdown', onHeaderPointerdown);
 
     await checkAuth();
 
@@ -270,8 +372,10 @@ onMounted(async () => {
 });
 
 onBeforeUnmount(() => {
+    disposeSignature();
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('keydown', onRandomKeydown);
+    window.removeEventListener('pointerdown', onHeaderPointerdown);
     clearTimeout(randomKeyTimer);
     document.documentElement.classList.remove('gogh-menu-open');
 });

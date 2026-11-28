@@ -1,0 +1,544 @@
+@use '@/assets/sass/base' as *;
+
+// Moved from pages/index.scss: the collection toolbar (filters, sort,
+// background, search) and its by-Color dialogs, shared by the home and
+// the previews galleries.
+
+.filters {
+    --toolbar-control-height: 44px;
+    display: flex;
+
+    .filters__row--filters {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    // Only the controls scroll on small screens; search stays in reach.
+    .filters__controls {
+        display: flex;
+        flex: 0 1 auto;
+        align-items: center;
+        gap: 20px;
+        min-width: 0;
+        margin-inline-start: auto;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        padding: 4px;
+    }
+
+    :deep(.filters__group) {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 8px;
+
+        &:not(:first-child) {
+            padding-inline-start: 20px;
+            border-inline-start: 1px solid color-mix(in srgb, var(--site-foreground, #0d1926) 20%, transparent);
+        }
+    }
+
+    :deep(.filters__group-scroll) {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    :deep(.filters__group-label) {
+        flex: 0 0 auto;
+        color: var(--site-foreground, #0d1926);
+        opacity: 0.5;
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    :deep(.btn) {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        height: var(--toolbar-control-height);
+        min-height: var(--toolbar-control-height);
+        margin: 0;
+        padding: 0.65rem 1.3rem;
+        font-size: 1.3rem;
+        line-height: 1;
+    }
+
+    :deep(.filter-btn--icon svg) {
+        display: block;
+        flex: 0 0 auto;
+    }
+
+    :deep(.toolbar-button__icon) {
+        display: none;
+        flex: 0 0 auto;
+    }
+}
+
+.theme-search {
+    display: flex;
+    flex: 0 0 var(--toolbar-control-height);
+    align-items: center;
+    width: var(--toolbar-control-height);
+    height: var(--toolbar-control-height);
+    min-width: 0;
+    margin-inline-end: auto;
+    border: 1px solid var(--generator-action-background, #0d1926);
+    background: transparent;
+    color: var(--generator-action-background, #0d1926);
+    transition: flex-basis 0.25s ease, width 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+
+    &.is-expanded {
+        flex-basis: clamp(160px, 28vw, 320px);
+        width: clamp(160px, 28vw, 320px);
+        max-width: calc(100% - 60px);
+        background: var(--generator-action-background, #0d1926);
+        color: var(--generator-action-foreground, #e7e7e7);
+    }
+
+    &:focus-within {
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--generator-action-background, #0d1926) 35%, transparent);
+    }
+
+    :deep(.theme-search__toggle) {
+        width: calc(var(--toolbar-control-height) - 2px);
+        height: calc(var(--toolbar-control-height) - 2px);
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        color: inherit;
+        box-shadow: none;
+    }
+
+    &__input {
+        flex: 1 1 auto;
+        width: 0;
+        min-width: 0;
+        height: 100%;
+        padding: 0 8px 0 0;
+        border: 0;
+        border-radius: 0;
+        outline: none;
+        background: transparent;
+        color: inherit;
+        font-family: inherit;
+        font-size: 1.3rem;
+        font-weight: 500;
+        letter-spacing: 0.005em;
+        appearance: none;
+
+        &::placeholder {
+            color: inherit;
+            opacity: 0.7;
+        }
+
+        &::-webkit-search-cancel-button,
+        &::-webkit-search-decoration {
+            appearance: none;
+        }
+    }
+
+    &__clear {
+        display: inline-flex;
+        flex: 0 0 36px;
+        align-items: center;
+        justify-content: center;
+        align-self: stretch;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            background: color-mix(in srgb, currentColor 15%, transparent);
+        }
+    }
+}
+
+// Keep every control available while making room for the expanded field.
+.gallery__toolbar.is-searching {
+    .filters__controls {
+        gap: 8px;
+    }
+
+    :deep(.filters__group) {
+        gap: 0;
+
+        &:not(:first-child) {
+            padding-inline-start: 8px;
+        }
+    }
+
+    :deep(.filters__group-label),
+    :deep(.toolbar-button__label) {
+        display: none;
+    }
+
+    :deep(.toolbar-button__icon) {
+        display: block;
+    }
+
+    :deep(.filter-btn) {
+        min-width: var(--toolbar-control-height);
+        padding-inline: 10px;
+
+        &::before {
+            display: none;
+        }
+    }
+}
+
+/**
+* ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+* ·······  Filter by color (step 2: pick the value) -- also doubles as the
+* ·······  plain background-color picker, since background is one of the
+* ·······  fields step 1 can pick.
+* ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+*/
+.background-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(5, 8, 12, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: lightbox-backdrop-in 0.2s ease forwards;
+}
+
+.background-lightbox__content {
+    width: min(1600px, 96%);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 32px;
+    background: var(--site-background, #e7e7e7);
+    color: var(--site-foreground, #0d1926);
+    transition: background-color 0.18s ease, color 0.18s ease;
+    animation: lightbox-content-in 0.28s ease forwards;
+}
+
+.background-lightbox__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin: 0 0 24px;
+}
+
+.background-lightbox__title {
+    margin: 0;
+    color: var(--site-foreground, #0d1926);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.background-lightbox__sort {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+
+    .btn {
+        margin: 0;
+    }
+}
+
+.background-lightbox__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 10px;
+}
+
+.background-lightbox__swatch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    padding: 0;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    .background-lightbox__hex {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -22px;
+        display: none;
+        padding: 2px 4px;
+        border-radius: 0;
+        background: #0d1926;
+        color: #ffffff;
+        text-align: center;
+        text-transform: none;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    &:hover,
+    &.active {
+        z-index: 2;
+        border-color: #414141;
+        transform: scale(1.12);
+
+        .background-lightbox__hex {
+            display: block;
+        }
+    }
+
+    &.active {
+        box-shadow: 0 0 0 2px #0d1926;
+    }
+}
+
+// Theme count per swatch -- no background box (would clutter a plain color
+// grid), just adaptive text color + a soft shadow of the opposite tone so it
+// stays legible whether the swatch itself is light or dark.
+.background-lightbox__count {
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.background-lightbox__close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    border: 0;
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    width: 44px;
+    height: 44px;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.background-lightbox__close:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/**
+* ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+* ·······  Filter by color (step 1: pick the field)
+* ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+*/
+.color-filter-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(5, 8, 12, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: lightbox-backdrop-in 0.2s ease forwards;
+}
+
+.color-filter-lightbox__content {
+    width: min(900px, 96%);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 32px;
+    background: var(--site-background, #e7e7e7);
+    transition: background-color 0.18s ease;
+    animation: lightbox-content-in 0.28s ease forwards;
+}
+
+// Mirrors CompactThemeCard's two-row ANSI swatch grid (normal colors on top,
+// bright colors below), with a background cube spanning both rows beside it.
+.color-filter-grid {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+}
+
+.color-filter-grid__ansi {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.color-filter-grid__row {
+    display: flex;
+    flex: 1 1 0;
+    gap: 10px;
+}
+
+.color-filter-cube {
+    flex: 1 1 0;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 2px solid transparent;
+    outline-offset: 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+        z-index: 2;
+        transform: scale(1.08);
+    }
+
+    &.active {
+        z-index: 2;
+        border-color: #414141;
+        box-shadow: 0 0 0 2px #0d1926;
+    }
+}
+
+.color-filter-cube--background {
+    flex: 0 0 auto;
+    width: 68px;
+    aspect-ratio: auto;
+}
+
+.color-filter-lightbox__close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    border: 0;
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    width: 44px;
+    height: 44px;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.color-filter-lightbox__close:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+@keyframes lightbox-backdrop-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes lightbox-content-in {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+// Frame shared by the controls and search.
+.filters {
+    position: relative;
+    max-width: 2100px;
+    margin: 0 auto 40px;
+    padding: 16px;
+    border: 1px solid color-mix(in srgb, var(--site-foreground) 12%, transparent);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--site-foreground) 4%, var(--site-background));
+
+    @include m768 {
+        padding: 16px 20px;
+    }
+}
+
+// Filter dialogs: blur the page behind them.
+.color-filter-lightbox,
+.background-lightbox {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.color-filter-lightbox__content,
+.background-lightbox__content {
+    border-radius: 0;
+}
+
+/**
+* ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+* ·······  Sticky collection toolbar
+* ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+*/
+.gallery__toolbar {
+    position: sticky;
+    // Under the fixed header; up to the top edge while the header is tucked away.
+    top: 84px;
+    z-index: 60;
+    // The frozen height (see updateStuck) is mostly empty space while
+    // stuck: let clicks through it to the cards underneath.
+    pointer-events: none;
+    transition: top 0.6s $ease_out_expo;
+
+    .filters {
+        pointer-events: auto;
+        transition: padding 0.5s $ease_out_expo, background-color 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+}
+
+html:has(.gogh-header.is-hidden) .gallery__toolbar {
+    top: 12px;
+}
+
+.gallery__toolbar.is-stuck {
+    .filters {
+        padding: 8px 10px;
+        border-color: color-mix(in srgb, var(--site-foreground) 18%, transparent);
+        background: color-mix(in srgb, var(--site-background) 80%, transparent);
+        backdrop-filter: blur(16px) saturate(140%);
+        -webkit-backdrop-filter: blur(16px) saturate(140%);
+        box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.45);
+        animation: toolbar-drop 0.6s $ease_out_expo;
+    }
+
+    @include m650 {
+        .filters {
+            --toolbar-control-height: 36px;
+        }
+    }
+
+    .filters__row--filters {
+        gap: 10px;
+    }
+
+    .filters__controls {
+        gap: 14px;
+    }
+
+    :deep(.filters__group):not(:first-child) {
+        padding-inline-start: 14px;
+    }
+
+    :deep(.filters__group-scroll) {
+        gap: 6px;
+    }
+
+}
+
+@keyframes toolbar-drop {
+    from {
+        transform: translateY(-14px);
+        opacity: 0.4;
+    }
+}

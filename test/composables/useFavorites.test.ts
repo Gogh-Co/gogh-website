@@ -119,6 +119,20 @@ describe('useFavorites - optimistic toggling + debounced sync (authenticated)', 
         expect(favorites.value).toEqual(['dracula', 'nord']);
     });
 
+    it('drops a save still waiting when the user signs out', async () => {
+        const putSpy = vi.fn(() => ({ ok: true, data: { favorites: [], gistId: 'g', gistUrl: 'x', updatedAt: 't', createdAt: 't', recreated: false } }));
+        registerEndpoint('/api/favorites', { method: 'PUT', handler: putSpy });
+
+        const { toggleFavorite, initFavorites, resetSyncStateOnLogout, syncState } = useFavorites();
+        initFavorites();
+        toggleFavorite('nord', 42);
+        resetSyncStateOnLogout();
+
+        await new Promise((r) => setTimeout(r, 900));
+        expect(putSpy).not.toHaveBeenCalled();
+        expect(syncState.value).toBe('idle');
+    });
+
     it('sets syncState to "error" and logs it when the PUT fails, without throwing', async () => {
         vi.useFakeTimers();
         registerEndpoint('/api/favorites', {

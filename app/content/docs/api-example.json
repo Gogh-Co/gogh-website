@@ -1,0 +1,150 @@
+{
+    "theme": {
+        "name": "Dracula",
+        "author": "Dracula (https://draculatheme.com/)",
+        "author_name": "Dracula",
+        "author_url": "https://draculatheme.com/",
+        "variant": "dark",
+        "color_01": "#21222C",
+        "color_02": "#FF5555",
+        "color_03": "#50FA7B",
+        "color_04": "#F1FA8C",
+        "color_05": "#BD93F9",
+        "color_06": "#FF79C6",
+        "color_07": "#8BE9FD",
+        "color_08": "#F8F8F2",
+        "color_09": "#6272A4",
+        "color_10": "#FF6E6E",
+        "color_11": "#69FF94",
+        "color_12": "#FFFFA5",
+        "color_13": "#D6ACFF",
+        "color_14": "#FF92DF",
+        "color_15": "#A4FFFF",
+        "color_16": "#FFFFFF",
+        "background": "#282A36",
+        "foreground": "#F8F8F2",
+        "cursor": "#F8F8F2",
+        "hash": "c99d5a43df07a7fac9d402743ad3c57b8a2de94985bc6b9a9be4f92dd38645ed",
+        "hash_bg": "1e83b9df139753735c9d1a908cb2eec5a98a61962c97baf59947b4cdab964b1d"
+    },
+    "contrast": {
+        "theme": "Dracula",
+        "background": "#282A36",
+        "results": [
+            {
+                "Color": "Foreground",
+                "Hex": "#F8F8F2",
+                "Score": "AAA",
+                "Ratio": "13.4"
+            },
+            {
+                "Color": "color_01",
+                "Hex": "#21222C",
+                "Score": "Fail",
+                "Ratio": "1.1"
+            },
+            {
+                "Color": "color_02",
+                "Hex": "#FF5555",
+                "Score": "AA",
+                "Ratio": "4.5"
+            },
+            {
+                "Color": "color_03",
+                "Hex": "#50FA7B",
+                "Score": "AAA",
+                "Ratio": "10.4"
+            },
+            {
+                "Color": "color_04",
+                "Hex": "#F1FA8C",
+                "Score": "AAA",
+                "Ratio": "12.7"
+            },
+            {
+                "Color": "color_05",
+                "Hex": "#BD93F9",
+                "Score": "AA",
+                "Ratio": "5.9"
+            },
+            {
+                "Color": "color_06",
+                "Hex": "#FF79C6",
+                "Score": "AA",
+                "Ratio": "6.0"
+            },
+            {
+                "Color": "color_07",
+                "Hex": "#8BE9FD",
+                "Score": "AAA",
+                "Ratio": "10.3"
+            },
+            {
+                "Color": "color_08",
+                "Hex": "#F8F8F2",
+                "Score": "AAA",
+                "Ratio": "13.4"
+            },
+            {
+                "Color": "color_09",
+                "Hex": "#6272A4",
+                "Score": "AA Large",
+                "Ratio": "3.0"
+            },
+            {
+                "Color": "color_10",
+                "Hex": "#FF6E6E",
+                "Score": "AA",
+                "Ratio": "5.2"
+            },
+            {
+                "Color": "color_11",
+                "Hex": "#69FF94",
+                "Score": "AAA",
+                "Ratio": "11.1"
+            },
+            {
+                "Color": "color_12",
+                "Hex": "#FFFFA5",
+                "Score": "AAA",
+                "Ratio": "13.6"
+            },
+            {
+                "Color": "color_13",
+                "Hex": "#D6ACFF",
+                "Score": "AAA",
+                "Ratio": "7.6"
+            },
+            {
+                "Color": "color_14",
+                "Hex": "#FF92DF",
+                "Score": "AAA",
+                "Ratio": "7.1"
+            },
+            {
+                "Color": "color_15",
+                "Hex": "#A4FFFF",
+                "Score": "AAA",
+                "Ratio": "12.4"
+            },
+            {
+                "Color": "color_16",
+                "Hex": "#FFFFFF",
+                "Score": "AAA",
+                "Ratio": "14.2"
+            },
+            {
+                "Color": "cursor",
+                "Hex": "#F8F8F2",
+                "Score": "AAA",
+                "Ratio": "13.4"
+            }
+        ],
+        "scoreCounts": {
+            "AAA": 12,
+            "Fail": 1,
+            "AA": 4,
+            "AA Large": 1
+        }
+    }
+}

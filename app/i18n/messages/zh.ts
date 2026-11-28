@@ -46,6 +46,8 @@ export default {
         generatorDescription: '在实时预览中设计你自己的终端配色方案，然后导出为可直接使用的 Gogh 主题文件。',
         terminalsTitle: '支持的终端模拟器 - Gogh',
         terminalsDescription: 'Gogh 能为之换肤的所有终端模拟器，从 GNOME Terminal、Tilix、Konsole 到 Alacritty、Kitty、WezTerm 和 iTerm2，并附上各项目的链接。',
+        previewsTitle: '所有终端主题的{kind}预览 - Gogh',
+        previewsDescription: '在一个画廊中浏览 Gogh 的所有终端配色：调色板、Linux 主目录、JavaScript、Python、博客、Omarchy 和 Quickshell 桌面，以及一段 shell 会话。',
         wallpapersTitle: '终端配色壁纸 - Gogh',
         wallpapersDescription: '采用 Gogh 终端调色板的免费桌面壁纸。可全屏预览每一张，并下载原尺寸图片。',
         wcsgTitle: '终端主题的 WCAG 对比度数据 - Gogh',
@@ -56,15 +58,35 @@ export default {
         historyDescription: '终端颜色如何工作，又如何演变：从电传打字机和 ANSI 转义码，到 256 色、真彩色和现代主题，并附有规范链接。',
     },
 
+    docsPage: {
+        title: "文档",
+        intro: "安装终端配色方案、探索主题数据，并贡献自己的调色板。",
+        install: "安装",
+        requirements: "在 Debian / Ubuntu 或 Arch Linux 上，请先安装以下依赖。",
+        selectTheme: "运行安装程序，然后从交互列表中选择主题。",
+        specific: "安装指定主题",
+        guides: "指南",
+        nonInteractive: "非交互式安装",
+        troubleshooting: "故障排除",
+        contributing: "创建并贡献主题",
+        support: "支持的终端",
+        data: "主题数据",
+        readme: "阅读完整 README",
+        source: "基于 Gogh 仓库文档。",
+    },
+
     header: {
         home: 'Gogh 首页',
         primaryNav: '主导航',
         nav: {
+            resources: "工具与文档",
+            docs: 'Docs',
             themes: '主题',
             generator: '生成器',
             wcag: 'WCAG',
             stats: '统计',
             wallpapers: '壁纸',
+            previews: '预览',
             terminals: '终端',
             history: '历史',
         },
@@ -556,6 +578,17 @@ export default {
         screenshotAlt: '{name} 网站截图',
         visit: '访问网站',
         visitAria: '访问 {name} 网站',
+    },
+
+    previewsPage: {
+        title: '预览',
+        sectionsAria: '预览类型',
+        session: '终端里的一天',
+        fullscreen: '全屏',
+        openTheme: '主题页面',
+        close: '关闭全屏预览',
+        previous: '上一个主题',
+        next: '下一个主题',
     },
 
     wallpapersPage: {
