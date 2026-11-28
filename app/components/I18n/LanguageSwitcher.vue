@@ -21,8 +21,7 @@
             @click="open ? close() : show()"
         >
             <img class="language-switcher__flag" :src="FLAGS[locale]" alt="" width="20" height="15">
-            <span class="language-switcher__code" aria-hidden="true">{{ locale.toUpperCase() }}</span>
-            <span class="language-switcher__name" aria-hidden="true">{{ localeInfo.name }}</span>
+            <span v-if="variant === 'footer'" class="language-switcher__name" aria-hidden="true">{{ localeInfo.name }}</span>
             <svg class="language-switcher__caret" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 15.4l-6-6L7.4 8l4.6 4.6L16.6 8L18 9.4z"/></svg>
         </button>
 
@@ -249,13 +248,6 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
-.language-switcher__code {
-    font-family: $font_mono;
-    font-size: 1.1rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-}
-
 .language-switcher__caret {
     opacity: 0.7;
     transition: transform 0.3s $ease_out_expo;
@@ -319,24 +311,25 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
     color: var(--gogh-yellow);
 }
 
-// In the bar: a 40px box like the theme and dice buttons.
+// In the bar: just the flag and caret. Language names live in the list.
 .language-switcher--header {
-    height: 40px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    transition: background-color 0.25s ease, border-color 0.25s ease;
-
-    &:hover,
-    &.is-open {
-        border-color: rgba(255, 255, 255, 0.4);
-        background-color: rgba(255, 255, 255, 0.08);
-    }
+    height: 44px;
 
     .language-switcher__face {
-        padding: 0 10px;
+        min-width: $tap_target_min;
+        padding: 0 8px;
+        gap: 6px;
     }
 
-    .language-switcher__name {
-        display: none;
+    .language-switcher__flag {
+        box-shadow: none;
+        transition: opacity 0.2s ease;
+    }
+
+    .language-switcher__face:hover .language-switcher__flag { opacity: 0.8; }
+
+    .language-switcher__list {
+        border: 0;
     }
 
     // The mobile menu: one more full-width row, and the list opens in place.
@@ -344,12 +337,6 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
         width: 100%;
         height: auto;
         border: 0;
-        border-bottom: 1px solid var(--ink-line);
-
-        &:hover,
-        &.is-open {
-            background-color: transparent;
-        }
 
         .language-switcher__face {
             gap: 10px;
@@ -357,18 +344,6 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
             height: auto;
             min-height: $tap_target_min;
             padding: 11px 4px;
-        }
-
-        .language-switcher__code {
-            display: none;
-        }
-
-        .language-switcher__name {
-            display: inline;
-            flex: 1 1 auto;
-            font-size: 1.5rem;
-            font-weight: 500;
-            text-align: start;
         }
 
         .language-switcher__list {
@@ -394,10 +369,6 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
         }
     }
 
-    .language-switcher__code {
-        display: none;
-    }
-
     .language-switcher__name {
         font-size: 1.4rem;
     }
@@ -406,5 +377,10 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
         top: auto;
         bottom: calc(100% + 8px);
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .language-switcher--header .language-switcher__flag,
+    .language-switcher__caret { transition: none; }
 }
 </style>

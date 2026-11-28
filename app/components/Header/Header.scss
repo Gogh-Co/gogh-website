@@ -318,7 +318,7 @@ $header_height: 72px;
 
 .gogh-header__submenu-surface {
     border: 1px solid rgba(244, 239, 230, 0.12);
-    border-radius: 14px;
+    border-radius: 0;
     background: linear-gradient(135deg, rgba(244, 239, 230, 0.06), transparent 60%), var(--liquid-fill);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
     backdrop-filter: blur(14px) saturate(140%);
@@ -355,12 +355,12 @@ $header_height: 72px;
     }
     72% {
         transform: translateY(0) scale(1.035, 0.96);
-        border-radius: 20px 14px 16px 14px;
+        border-radius: 6px 4px 5px 4px;
     }
     100% {
         opacity: 1;
         transform: translateY(0) scale(1);
-        border-radius: 14px;
+        border-radius: 0;
     }
 }
 
@@ -377,7 +377,7 @@ $header_height: 72px;
 }
 
 @keyframes gogh-liquid-retract {
-    from { opacity: 1; transform: translateY(0) scale(1); border-radius: 14px; }
+    from { opacity: 1; transform: translateY(0) scale(1); border-radius: 0; }
     to { opacity: 0; transform: translateY(-10px) scale(0.06, 0.2); border-radius: 50%; }
 }
 
@@ -572,13 +572,23 @@ $header_height: 72px;
 // button next to "back to top").
 .gogh-header__random {
     position: relative;
+    width: 44px;
+    height: 44px;
+    border: 0;
 
     &:hover {
+        background: transparent;
         transform: none;
     }
 
     &:disabled {
         cursor: progress;
+    }
+
+    @media (max-width: 991.98px) {
+        width: 100%;
+        height: auto;
+        gap: 14px;
     }
 }
 

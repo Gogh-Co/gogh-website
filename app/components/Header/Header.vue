@@ -102,7 +102,7 @@
                         @focus="prefetchThemePaths"
                         @click="openRandomTheme('button', closeMobileNav)"
                     >
-                        <RandomDice />
+                        <RandomDice variant="wireframe" />
                         <span class="gogh-header__theme-toggle-label">{{ t('header.random') }}</span>
 
                         <!-- Keyboard hint hanging under the button, like the

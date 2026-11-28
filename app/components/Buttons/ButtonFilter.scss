@@ -1,28 +1,40 @@
 @use '@/assets/sass/base' as *;
 
-// Pill chips: the active one is filled. A small dot cycles through the Gogh
-// palette on the active chip (the old animated underline, condensed).
-.filter-btn {
+// The active marker reserves its own space, even when a toolbar overrides
+// button padding. Icon-only controls keep their marker below the icon.
+.filter-btn.btn {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 
   &.active {
     background-color: var(--generator-action-background, #0d1926);
     color: var(--generator-action-foreground, #e7e7e7);
-    padding-left: 2.8rem;
-
     &::before {
       content: '';
-      position: absolute;
-      top: 50%;
-      left: 1.2rem;
+      display: block;
+      flex: 0 0 7px;
       width: 7px;
       height: 7px;
-      margin-top: -3.5px;
       border-radius: 0;
       background-color: #FF0883;
       animation: anim-gogh-bg 18s infinite;
     }
   }
+
+  &.filter-btn--icon.active::before {
+    position: absolute;
+    inset-inline-start: calc(50% - 3px);
+    bottom: 4px;
+    width: 6px;
+    height: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-btn.btn.active::before { animation: none; }
 }
 
 @keyframes anim-gogh-bg {
