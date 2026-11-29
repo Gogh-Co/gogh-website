@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import chroma from 'chroma-js';
-import { docsThemeVars, isUsableDocsTheme, pickThemeColors, readableOn, themePalette } from '@/utils/docsTheme';
+import { docsThemeVars, isUsableDocsTheme, pickThemeColors, themePalette } from '@/utils/docsTheme';
 
 const palette = {
     color_01: '#000000', color_02: '#ff5555', color_03: '#50fa7b', color_04: '#f1fa8c',
@@ -9,49 +9,48 @@ const palette = {
     color_13: '#4444dd', color_14: '#ff92df', color_15: '#a4ffff', color_16: '#ffffff',
 };
 const dark = { name: 'Test Dark', background: '#101010', foreground: '#eeeeee', cursor: '#eeeeee', ...palette };
-// A washed-out light theme: its foreground and accents barely read on the background.
-const faint = { name: 'Faint Light', background: '#fafafa', foreground: '#bbbbbb', cursor: '#bbbbbb', ...palette, color_05: '#e0e0ff', color_03: '#ddffdd' };
-
-const TEXT_PAIRS: Array<[string, string, number]> = [
-    ['--docs-ink', '--docs-paper', 7],
-    ['--docs-muted', '--docs-paper', 4.5],
-    ['--docs-strong', '--docs-paper', 4.5],
-    ['--docs-warn', '--docs-paper', 5],
-    ['--docs-accent-ink', '--docs-accent', 4.5],
-    ['--docs-hero-ink', '--docs-hero-bg', 7],
-    ['--docs-code-ink', '--docs-code-bg', 7],
-    ['--docs-code-muted', '--docs-code-bar', 4.5],
-    ['--docs-code-action', '--docs-code-bar', 4.5],
-    ['--docs-hl-string', '--docs-code-bg', 4.5],
-    ['--docs-hl-comment', '--docs-code-bg', 4.5],
-];
+// Y2K Chrome: a light theme whose Blue slot is an orange that barely reads (2.6:1).
+const y2k = {
+    name: 'Y2K Chrome', background: '#F1F5F9', foreground: '#0F172A', cursor: '#0F172A',
+    color_01: '#383F4F', color_02: '#DC2626', color_03: '#15803D', color_04: '#0891B2',
+    color_05: '#F97316', color_06: '#7C3AED', color_07: '#2563EB', color_08: '#475569',
+    color_09: '#A3B1C4', color_10: '#B01E1E', color_11: '#116631', color_12: '#077792',
+    color_13: '#C75C12', color_14: '#632EBE', color_15: '#1E4FBC', color_16: '#0F172A',
+};
 
 describe('docsThemeVars', () => {
-    it.each([dark, faint])('keeps every text colour readable on its surface ($name)', (theme) => {
-        const vars = docsThemeVars(theme);
-        for (const [text, surface, min] of TEXT_PAIRS) {
-            expect(chroma.contrast(vars[text]!, vars[surface]!), `${text} on ${surface}`).toBeGreaterThanOrEqual(min);
-        }
-    });
-
-    it('reads the page on the theme background and declares its colour scheme', () => {
-        expect(docsThemeVars(dark)['--docs-paper']).toBe('#101010');
+    it('uses the theme background and foreground as they are, like its theme page', () => {
+        const vars = docsThemeVars(y2k);
+        expect(vars['--docs-paper']).toBe('#f1f5f9');
+        expect(vars['--docs-ink']).toBe('#0f172a');
+        expect(vars['--docs-hero-bg']).toBe('#f1f5f9');
+        expect(vars['--docs-code-bg']).toBe('#f1f5f9');
+        expect(vars['color-scheme']).toBe('light');
         expect(docsThemeVars(dark)['color-scheme']).toBe('dark');
-        expect(docsThemeVars(faint)['color-scheme']).toBe('light');
     });
 
-    it('prefers the first readable accent (blue, then green)', () => {
-        // Blue #2222aa is unreadable on #101010, so green takes over.
-        expect(docsThemeVars(dark)['--docs-strong']).toBe('#50fa7b');
+    it('paints code tokens with the raw ANSI slots, never adjusted', () => {
+        const vars = docsThemeVars(y2k);
+        expect(vars['--docs-hl-string']).toBe('#15803d');
+        expect(vars['--docs-hl-attr']).toBe('#f97316');
+        expect(vars['--docs-hl-comment']).toBe('#a3b1c4');
+        expect(vars['--docs-code-error']).toBe('#dc2626');
+    });
+
+    it('always takes Blue (color_05) as the accent, even when it barely reads', () => {
+        expect(docsThemeVars(y2k)['--docs-strong']).toBe('#f97316');
+        expect(docsThemeVars(dark)['--docs-accent']).toBe('#2222aa');
+    });
+
+    it('keeps the label on the accent button readable', () => {
+        for (const theme of [dark, y2k]) {
+            const vars = docsThemeVars(theme);
+            expect(chroma.contrast(vars['--docs-accent-ink']!, vars['--docs-accent']!)).toBeGreaterThanOrEqual(3);
+        }
     });
 });
 
 describe('docs theme helpers', () => {
-    it('leaves readable colours untouched and fixes the rest', () => {
-        expect(readableOn('#000000', '#ffffff')).toBe('#000000');
-        expect(chroma.contrast(readableOn('#eeeeee', '#ffffff'), '#ffffff')).toBeGreaterThanOrEqual(4.5);
-    });
-
     it('stores only valid colour fields and validates saved entries', () => {
         const colors = pickThemeColors({ ...dark, author: 'x', cursor: 'not a colour' });
         expect(colors).not.toHaveProperty('author');

@@ -16,6 +16,7 @@
     --docs-strong: #3c7652;
     --docs-soft: #658360;
     --docs-warn: #74572c;
+    --docs-warn-ink: #74572c;
     --docs-accent: #c8edaa;
     --docs-accent-ink: #15251f;
     --docs-hero-bg: #15251f;
@@ -56,8 +57,8 @@
     position: relative;
     max-width: 1400px;
     margin: auto;
-    padding: 60px 24px 0;
-    @include m768 { padding: 80px 48px 0; }
+    padding: 60px 24px 12px;
+    @include m768 { padding: 80px 48px 12px; }
     h1 { max-width: 850px; margin: 0 0 32px; font: 500 clamp(4.8rem, 8vw, 10rem)/0.97 $font_display; letter-spacing: -0.065em; }
 }
 .docs-hero__cta {
@@ -73,7 +74,19 @@
     text-decoration: none;
     &:hover { background: color-mix(in srgb, var(--docs-accent) 75%, var(--docs-hero-ink)); }
 }
-.docs-hero__palette { display: flex; height: 12px; span { flex: 1; } }
+.docs-hero__palette {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    max-width: calc(1400px - 48px);
+    height: 12px;
+    // Overlaps the hero's last 12px so at rest it sits on the hero, as before.
+    margin: -12px 24px 0;
+    @include m768 { max-width: calc(1400px - 96px); margin-inline: 48px; }
+    @media (min-width: 1400px) { margin-inline: auto; }
+    span { flex: 1; }
+}
 .docs-layout {
     display: grid;
     gap: 48px;
@@ -275,7 +288,7 @@
     :deep(blockquote > * + *), :deep(.docs-reference__notice > * + *) { margin-top: 12px; }
     :deep(.docs-reference__notice-label) { display: block; font: 600 1.1rem $font_mono; letter-spacing: 0.06em; }
     :deep(.docs-reference__notice--warning),
-    :deep(.docs-reference__notice--caution) { border-color: color-mix(in srgb, var(--docs-warn) 30%, var(--docs-paper)); background: color-mix(in srgb, var(--docs-warn) 8%, var(--docs-paper)); color: var(--docs-warn); }
+    :deep(.docs-reference__notice--caution) { border-color: color-mix(in srgb, var(--docs-warn) 30%, var(--docs-paper)); background: color-mix(in srgb, var(--docs-warn) 8%, var(--docs-paper)); color: var(--docs-warn-ink); }
 
     :deep(.docs-reference__table-wrap) {
         max-width: 100%;

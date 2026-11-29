@@ -6,9 +6,10 @@
             <div class="docs-hero__inner">
                 <h1>Gogh, documented.</h1>
                 <a class="docs-hero__cta" href="#api">{{ copy.start }} <span aria-hidden="true">↘</span></a>
-                <div class="docs-hero__palette" aria-hidden="true"><span v-for="(color, index) in heroPalette" :key="index" :style="{ backgroundColor: color }"></span></div>
             </div>
         </header>
+        <!-- Outside the hero (its overflow would clip it) so it sticks to the top all the way down. -->
+        <div class="docs-hero__palette" aria-hidden="true"><span v-for="(color, index) in heroPalette" :key="index" :style="{ backgroundColor: color }"></span></div>
 
         <div class="docs-layout">
             <nav class="docs-toc" :aria-label="t('docsPage.title')">
