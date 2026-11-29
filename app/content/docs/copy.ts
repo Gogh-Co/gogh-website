@@ -1,6 +1,8 @@
 export const docsCopy = {
     en: {
         chapterContents: 'In this chapter',
+        themeLabel: 'Read in a theme', themeOriginal: 'Gogh Docs (original)', themeSearch: 'Search themes', themeRandom: 'Random theme',
+        themeLoading: 'Loading themes…', themeError: 'The themes could not be loaded.', themeRetry: 'Try again', themeEmpty: 'No theme matches that name.', themeCount: '{count} themes',
         language: 'en',
         start: 'Explore the API', install: 'Installation', api: 'Public data API', reference: 'Complete reference',
         apiIntro: 'Bring the entire palette collection into your own tools. Read the same files that power Gogh, with a simple GET request.',
@@ -25,6 +27,8 @@ export const docsCopy = {
     },
     es: {
         chapterContents: 'En este capítulo',
+        themeLabel: 'Leer con un tema', themeOriginal: 'Gogh Docs (original)', themeSearch: 'Buscar temas', themeRandom: 'Tema aleatorio',
+        themeLoading: 'Cargando temas…', themeError: 'No se pudieron cargar los temas.', themeRetry: 'Reintentar', themeEmpty: 'Ningún tema coincide con ese nombre.', themeCount: '{count} temas',
         language: 'es',
         start: 'Explorar la API', install: 'Instalación', api: 'API pública de datos', reference: 'Referencia completa',
         apiIntro: 'Lleva toda la colección de paletas a tus herramientas. Consulta los mismos archivos que utiliza Gogh con una sencilla petición GET.',

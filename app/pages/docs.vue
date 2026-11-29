@@ -1,18 +1,19 @@
 <template>
     <Header />
-    <main class="docs-page" :lang="copy.language" @click="copyReferenceCode">
+    <main class="docs-page" :class="{ 'is-themed': docsTheme }" :lang="copy.language" :style="docsThemeStyle" @click="copyReferenceCode">
         <header class="docs-hero">
-            <div class="docs-hero__grid" aria-hidden="true"></div>
+            <DocsBinaryField :palette="heroPalette" />
             <div class="docs-hero__inner">
                 <h1>Gogh, documented.</h1>
                 <a class="docs-hero__cta" href="#api">{{ copy.start }} <span aria-hidden="true">↘</span></a>
-                <div class="docs-hero__palette" aria-hidden="true"><span v-for="color in palette" :key="color" :style="{ backgroundColor: color }"></span></div>
+                <div class="docs-hero__palette" aria-hidden="true"><span v-for="(color, index) in heroPalette" :key="index" :style="{ backgroundColor: color }"></span></div>
             </div>
         </header>
 
         <div class="docs-layout">
             <nav class="docs-toc" :aria-label="t('docsPage.title')">
                 <span class="docs-eyebrow">Gogh / Docs</span>
+                <DocsThemePicker :model-value="docsTheme" :themes="themeList" :loading="themesLoading" :failed="themesFailed" :copy="copy" @update:model-value="chooseTheme" @load="loadThemes" />
                 <a href="#installation"><span>01</span>{{ copy.install }}</a>
                 <a href="#api"><span>02</span>{{ copy.api }}</a>
                 <a href="#reference"><span>03</span>{{ copy.reference }}</a>
@@ -115,6 +116,10 @@
 <script setup>
 import Header from '@/components/Header/Header.vue';
 import DocsCode from '@/components/Docs/DocsCode.vue';
+import DocsThemePicker from '@/components/Docs/DocsThemePicker.vue';
+import DocsBinaryField from '@/components/Docs/DocsBinaryField.vue';
+import { DOCS_THEME_STORAGE_KEY, docsThemeVars, isUsableDocsTheme, pickThemeColors, themePalette } from '@/utils/docsTheme';
+import { fetchThemeList } from '@/utils/themeData';
 import { renderDocsChapter } from '@/utils/docsMarkdown';
 import { docsCopy } from '@/content/docs/copy';
 import apiExample from '@/content/docs/api-example.json';
@@ -175,6 +180,55 @@ const specificInstallExamples = [
     { label: 'macOS · curl / Aci', code: `${macInstall} -- "Aci"` },
     { label: 'Fish / NuShell / Aci', code: `bash -c '${linuxInstall} -- "Aci"'` },
 ];
+
+// The Gogh theme the page is read in (colour fields only), or null for the
+// original palette. The choice is saved with its colours, so a returning
+// reader gets it back without waiting for the theme list.
+const docsTheme = ref(null);
+const docsThemeStyle = computed(() => (docsTheme.value ? docsThemeVars(docsTheme.value) : null));
+const heroPalette = computed(() => (docsTheme.value ? themePalette(docsTheme.value) : palette));
+const themeList = ref(null);
+const themesLoading = ref(false);
+const themesFailed = ref(false);
+
+async function loadThemes() {
+    if (themeList.value || themesLoading.value) return;
+    themesLoading.value = true;
+    themesFailed.value = false;
+    try {
+        const seen = new Set();
+        themeList.value = (await fetchThemeList())
+            .map(pickThemeColors)
+            .filter(theme => isUsableDocsTheme(theme) && !seen.has(theme.name) && seen.add(theme.name))
+            .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+    } catch {
+        themesFailed.value = true;
+    } finally {
+        themesLoading.value = false;
+    }
+}
+
+function chooseTheme(theme) {
+    if ((theme?.name ?? null) === (docsTheme.value?.name ?? null)) return;
+    docsTheme.value = theme;
+    try {
+        if (theme) localStorage.setItem(DOCS_THEME_STORAGE_KEY, JSON.stringify(theme));
+        else localStorage.removeItem(DOCS_THEME_STORAGE_KEY);
+    } catch {
+        // Storage can be unavailable (private browsing); the choice lasts this visit.
+    }
+    trackEvent('Docs theme', { theme: theme?.name || 'original' });
+}
+
+onMounted(() => {
+    try {
+        const saved = JSON.parse(localStorage.getItem(DOCS_THEME_STORAGE_KEY) || 'null');
+        if (isUsableDocsTheme(saved)) docsTheme.value = pickThemeColors(saved);
+    } catch {
+        // A missing or corrupt entry leaves the original palette.
+    }
+});
+
 const schema = computed(() => isContrast.value ? [
     { name: 'theme / background', type: 'string', description: copy.value.resultTheme },
     { name: 'results[]', type: 'array<object>', description: copy.value.results },

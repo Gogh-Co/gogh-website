@@ -1,9 +1,11 @@
 @use '@/assets/sass/base' as *;
+// Colours fall back to the original dark block; the Docs page theme picker
+// overrides them through the --docs-code-* and --docs-hl-* properties.
 .docs-code {
     min-width: 0;
-    border: 1px solid #344250;
-    background: #101923;
-    color: #dce8e4;
+    border: 1px solid var(--docs-code-line, #344250);
+    background: var(--docs-code-bg, #101923);
+    color: var(--docs-code-ink, #dce8e4);
 }
 .docs-code__bar {
     display: flex;
@@ -12,21 +14,21 @@
     gap: 16px;
     min-height: 44px;
     padding-inline-start: 18px;
-    border-bottom: 1px solid #344250;
-    background: #192a35;
-    color: #b5c8ce;
+    border-bottom: 1px solid var(--docs-code-line, #344250);
+    background: var(--docs-code-bar, #192a35);
+    color: var(--docs-code-muted, #b5c8ce);
     font: 1.1rem $font_mono;
     button {
         align-self: stretch;
         padding: 10px 16px;
         border: 0;
-        border-inline-start: 1px solid #344250;
+        border-inline-start: 1px solid var(--docs-code-line, #344250);
         background: transparent;
-        color: #c8edaa;
+        color: var(--docs-code-action, #c8edaa);
         font: inherit;
         cursor: pointer;
-        &:hover { background: #24372c; }
-        &:focus-visible { outline: 2px solid #c8edaa; outline-offset: -3px; }
+        &:hover { background: color-mix(in srgb, var(--docs-code-action, #c8edaa) 14%, var(--docs-code-bar, #192a35)); }
+        &:focus-visible { outline: 2px solid var(--docs-code-action, #c8edaa); outline-offset: -3px; }
     }
 }
 .docs-code pre {
@@ -43,27 +45,27 @@
     font: inherit;
     white-space: pre;
 }
-.docs-code .hljs-comment { color: #97afa7; font-style: italic; }
+.docs-code .hljs-comment { color: var(--docs-hl-comment, #97afa7); font-style: italic; }
 .docs-code .hljs-keyword,
-.docs-code .hljs-selector-tag { color: #c6a6ff; }
+.docs-code .hljs-selector-tag { color: var(--docs-hl-keyword, #c6a6ff); }
 .docs-code .hljs-string,
-.docs-code .hljs-regexp { color: #b9e391; }
+.docs-code .hljs-regexp { color: var(--docs-hl-string, #b9e391); }
 .docs-code .hljs-number,
-.docs-code .hljs-literal { color: #f3ba75; }
+.docs-code .hljs-literal { color: var(--docs-hl-number, #f3ba75); }
 .docs-code .hljs-built_in,
 .docs-code .hljs-title,
-.docs-code .hljs-function .hljs-title { color: #86d7ed; }
+.docs-code .hljs-function .hljs-title { color: var(--docs-hl-title, #86d7ed); }
 .docs-code .hljs-attr,
 .docs-code .hljs-attribute,
-.docs-code .hljs-variable { color: #f1d18a; }
+.docs-code .hljs-variable { color: var(--docs-hl-attr, #f1d18a); }
 .docs-code .hljs-meta,
 .docs-code .hljs-params,
-.docs-code .hljs-subst { color: #b3d9e8; }
+.docs-code .hljs-subst { color: var(--docs-hl-meta, #b3d9e8); }
 
 .docs-code__status {
     display: block;
     padding-inline: 22px;
-    color: #ffb6aa;
+    color: var(--docs-code-error, #ffb6aa);
     font-size: 1.2rem;
     &:empty { display: none; }
 }
