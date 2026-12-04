@@ -410,12 +410,8 @@ onBeforeUnmount(() => {
     display: flex;
     justify-content: center;
     text-align: left;
-    opacity: 0;
-    animation: fade-up 1.1s $ease_out_expo 1.6s forwards;
-
-    .is-ready & {
-        animation: hero-rise 1.2s $ease_out_expo 1.05s forwards;
-    }
+    // Visible from the first paint (never from opacity 0): it only settles.
+    animation: hero-enter 0.9s $ease_out_expo 0.1s both;
 
     :deep(.install-cmd) {
         display: flex;
@@ -434,12 +430,8 @@ onBeforeUnmount(() => {
     justify-content: center;
     gap: 12px;
     margin-top: 24px;
-    opacity: 0;
-    animation: fade-up 1.1s $ease_out_expo 1.7s forwards;
-
-    .is-ready & {
-        animation: hero-rise 1.2s $ease_out_expo 1.2s forwards;
-    }
+    // Visible from the first paint (never from opacity 0): it only settles.
+    animation: hero-enter 0.9s $ease_out_expo 0.18s both;
 }
 
 .hero__cta,
@@ -506,12 +498,8 @@ onBeforeUnmount(() => {
     gap: 16px;
     max-width: 1400px;
     margin: 0 auto;
-    opacity: 0;
-    animation: fade-up 1.1s $ease_out_expo 1.9s forwards;
-
-    .is-ready & {
-        animation: hero-rise 1.4s $ease_out_expo 1.6s forwards;
-    }
+    // Visible from the first paint (never from opacity 0): it only settles.
+    animation: hero-enter 0.9s $ease_out_expo 0.3s both;
 
     @include m768 {
         right: 48px;
@@ -763,29 +751,17 @@ onBeforeUnmount(() => {
     }
 }
 
-// Same as fade-up, under another name so it restarts from the moment the
-// page is interactive instead of carrying on the safety-net timing.
-@keyframes hero-rise {
+// Hero copy and actions settle in place from the first paint: already
+// visible (so they paint with the page), rising a few pixels.
+@keyframes hero-enter {
     from {
-        opacity: 0;
-        transform: translateY(14px);
+        opacity: 0.4;
+        transform: translateY(10px);
     }
 
     to {
         opacity: 1;
         transform: none;
-    }
-}
-
-@keyframes fade-up {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
     }
 }
 

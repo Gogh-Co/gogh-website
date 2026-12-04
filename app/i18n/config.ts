@@ -112,9 +112,9 @@ export function resolveLocale({ query, cookie, languages = [] }: LocaleSources):
 }
 
 // Inline <head> script: runs before the first paint, applies <html lang/dir>
-// right away and hides the English prerender while the visitor's language
-// loads (the CSS below shows the page anyway after a moment, so a failed
-// load never leaves it blank). Mirrors resolveLocale().
+// right away and marks the page (i18n-pending) while the visitor's language
+// loads. The page is not hidden meanwhile: the prerendered text paints at
+// once and is swapped when the messages arrive. Mirrors resolveLocale().
 export function localeBootScript(): string {
     const locales = Object.fromEntries(LOCALES.map((locale) => [locale.code, [locale.htmlLang, locale.dir]]));
     return `(function(){try{var L=${JSON.stringify(locales)};`
@@ -128,5 +128,4 @@ export function localeBootScript(): string {
         + `if(r!==${JSON.stringify(DEFAULT_LOCALE)})h.classList.add(${JSON.stringify(LOCALE_PENDING_CLASS)})}catch(e){}})();`;
 }
 
-export const LOCALE_PENDING_STYLE = `html.${LOCALE_PENDING_CLASS} body{opacity:0;animation:i18n-reveal 0s linear 1.6s forwards}`
-    + '@keyframes i18n-reveal{to{opacity:1}}';
+

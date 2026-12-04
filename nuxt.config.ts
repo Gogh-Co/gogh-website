@@ -2,7 +2,7 @@
 import { themePagePath } from './app/utils/themeSlug'
 import { PREVIEW_ROUTES } from './app/utils/previewKinds'
 import { getThemeDisplayName, normalizeThemes } from './app/utils/themeData'
-import { LOCALE_PENDING_STYLE, localeBootScript } from './app/i18n/config'
+import { localeBootScript } from './app/i18n/config'
 
 const devPort = Number(
   import.meta.env.NUXT_PORT ||
@@ -83,12 +83,6 @@ export default defineNuxtConfig({
           href: '/favicons/favicon.ico',
           sizes: 'any',
         },
-      ],
-
-      style: [
-        // Hides a non-English page until its translation is applied (see
-        // app/i18n/config.ts); shown anyway after a moment.
-        { innerHTML: LOCALE_PENDING_STYLE },
       ],
 
       script: [

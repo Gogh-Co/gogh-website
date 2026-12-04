@@ -351,12 +351,8 @@ onBeforeUnmount(() => {
     font-weight: 500;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    opacity: 0;
-    animation: fade-up 1s $ease_out_expo 1.4s forwards;
-
-    .is-ready & {
-        animation: hero-rise 1.1s $ease_out_expo 0.05s forwards;
-    }
+    // Visible from the first paint (never from opacity 0): it only settles.
+    animation: hero-enter 0.9s $ease_out_expo 0.05s both;
 }
 
 .theme-hero__crumb-link {
@@ -508,14 +504,7 @@ onBeforeUnmount(() => {
     outline-offset: -1px;
     transform-origin: bottom;
     animation: swatch-in 0.9s $ease_out_expo backwards;
-    animation-delay: calc(1.6s + var(--i) * 40ms);
-
-    // Timed from the moment the page is interactive (another keyframes name,
-    // so the animation restarts instead of keeping the safety-net clock).
-    .is-ready & {
-        animation-name: swatch-rise;
-        animation-delay: calc(0.95s + var(--i) * 40ms);
-    }
+    animation-delay: calc(0.1s + var(--i) * 40ms);
 
     &:nth-child(n + 9) {
         height: 12px;
@@ -528,12 +517,8 @@ onBeforeUnmount(() => {
     justify-content: center;
     width: 100%;
     text-align: start;
-    opacity: 0;
-    animation: fade-up 1.1s $ease_out_expo 1.7s forwards;
-
-    .is-ready & {
-        animation: hero-rise 1.2s $ease_out_expo 1.15s forwards;
-    }
+    // Visible from the first paint (never from opacity 0): it only settles.
+    animation: hero-enter 0.9s $ease_out_expo 0.2s both;
 
     :deep(.install-cmd) {
         display: flex;
@@ -588,12 +573,8 @@ onBeforeUnmount(() => {
     font-size: 1.15rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    opacity: 0;
-    animation: fade-up 1.1s $ease_out_expo 1.9s forwards;
-
-    .is-ready & {
-        animation: hero-rise 1.4s $ease_out_expo 1.6s forwards;
-    }
+    // Visible from the first paint (never from opacity 0): it only settles.
+    animation: hero-enter 0.9s $ease_out_expo 0.35s both;
 
     @include m768 {
         right: 48px;
@@ -791,12 +772,12 @@ onBeforeUnmount(() => {
     }
 }
 
-// fade-up and swatch-in under other names, so they restart from the moment
-// the page is interactive instead of carrying on the safety-net timing.
-@keyframes hero-rise {
+// Crumbs, install and footer settle in place from the first paint: already
+// visible (so they paint with the page), rising a few pixels.
+@keyframes hero-enter {
     from {
-        opacity: 0;
-        transform: translateY(14px);
+        opacity: 0.4;
+        transform: translateY(10px);
     }
 
     to {
@@ -814,30 +795,6 @@ onBeforeUnmount(() => {
     to {
         opacity: 1;
         transform: scaleY(1);
-    }
-}
-
-@keyframes swatch-rise {
-    from {
-        opacity: 0;
-        transform: scaleY(0);
-    }
-
-    to {
-        opacity: 1;
-        transform: scaleY(1);
-    }
-}
-
-@keyframes fade-up {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
     }
 }
 
