@@ -5,7 +5,7 @@
         readers. "How it works" and the close button stop the click.
     -->
     <div
-        v-if="!dismissed && !user"
+        v-if="!dismissed && !user && pastHero"
         class="persistence-banner"
         :class="{ 'is-pending': pending }"
         role="note"
@@ -95,6 +95,16 @@ const { mergeAfterLogin } = useFavorites();
 const helpOpen = ref(false);
 const dismissed = ref(false);
 const pending = ref(false);
+// Fixed to the bottom of the screen: it waits until the first screen (the
+// home hero and its controls) has scrolled away, so it never covers them.
+const pastHero = ref(false);
+
+function onScroll() {
+    if (window.scrollY > window.innerHeight * 0.6) {
+        pastHero.value = true;
+        window.removeEventListener('scroll', onScroll);
+    }
+}
 
 // Same flow as the header's AuthControl: once signed in, `user` is set and
 // the banner hides itself (v-if="!user").
@@ -121,6 +131,8 @@ function dismiss() {
 }
 
 onMounted(() => {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     try {
         if (localStorage.getItem(DISMISSED_STORAGE_KEY) === '1') {
             dismissed.value = true;
@@ -129,6 +141,7 @@ onMounted(() => {
         // Ignore storage failures (private browsing, disabled storage, etc.).
     }
 });
+onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
 </script>
 
 <style lang="scss" scoped>

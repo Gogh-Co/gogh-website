@@ -216,6 +216,16 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
         display: inline-block;
     }
 
+    // Phones: the whole command wraps instead of hiding behind a scroll
+    // with no scrollbar.
+    @media (max-width: 420px) {
+        overflow-x: visible;
+        font-size: 1.25rem;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
     @include m768 {
         font-size: 1.5rem;
     }
