@@ -57,31 +57,39 @@ html.lenis body {
     color: var(--ink);
 }
 
-@mixin motion-off {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+// Hovers ease instead of snapping. :where() has zero specificity, so any
+// component that sets its own transition keeps it; this only fills the gaps.
+:where(a, button, [role='button'], summary) {
+    transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+// Less motion (the OS setting, or the header's animations toggle in
+// useMotion.ts) stops ambient keyframe animations: loops, intros, reveals,
+// blinking cursors. CSS transitions are left alone, so hovers, lightboxes,
+// menus and tab/lightbox navigation still ease instead of snapping; these
+// overlays also keep their short open/close keyframes.
+$motion-keep: '.gogh-themes-menu-enter-active, .gogh-themes-menu-leave-active, .background-lightbox, .color-filter-lightbox, .persistence-banner__lightbox, .wallpaper-lightbox';
+
+@mixin less-motion {
+    :not(#{$motion-keep}, :is(#{$motion-keep}) *) {
+        &,
+        &::before,
+        &::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            // A stopped entrance must not wait out its stagger hidden.
+            animation-delay: 0s !important;
+            scroll-behavior: auto !important;
+        }
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        @include motion-off;
-    }
+    @include less-motion;
 }
 
-// The header's animations toggle (useMotion.ts). Delays go too, so nothing
-// waits on a staggered entrance that no longer plays.
 html[data-motion='off'] {
-    *,
-    *::before,
-    *::after {
-        @include motion-off;
-        animation-delay: 0s !important;
-        transition-delay: 0s !important;
-    }
+    @include less-motion;
 
     // Flat backgrounds: no film grain, no painted or code canvases behind
     // the heroes; the theme's plain background color shows instead.
@@ -95,47 +103,6 @@ html[data-motion='off'] {
 
     .history::after {
         content: none !important;
-    }
-
-    // No hover motion: lifts, zooms, nudges and spins stay put. Listed one by
-    // one because a blanket `:hover { transform: none }` would also hit
-    // hovered ancestors (centered panels, GSAP-driven sections) and move them.
-    .gallery .terminal-preview:hover,
-    .gogh-header__theme-toggle:hover,
-    .favorite-button:hover,
-    .theme-page-link:hover,
-    .mini-term:hover,
-    .mini-term:focus-visible,
-    .hero__ghost:hover,
-    .hero__cta:hover svg,
-    .hero__painting:hover .hero__painting-icon,
-    .install-cmd__copy:hover,
-    .bento__card:hover,
-    .terms__card:hover img,
-    .terms__all:hover svg,
-    .gogh-footer__star:hover,
-    .gogh-footer__col a:hover,
-    .gogh-footer__palette span:hover,
-    .gogh-footer__social-link:hover,
-    .color-filter-cube:hover,
-    .chip:hover .chip__swatch,
-    .chip:focus-visible .chip__swatch,
-    .install-dock__button:hover .install-dock__icon,
-    .theme-hero__key-link:hover svg,
-    .persistence-banner__signin:hover,
-    .persistence-banner:hover .persistence-banner__signin,
-    .share-site__toggle:hover svg,
-    .share-buttons__btn:hover,
-    .shot:hover,
-    .picker-btn:hover,
-    .hswatch:hover,
-    .ansi-table__cell:hover,
-    .go-top:hover .go-top__arrow {
-        transform: none !important;
-    }
-
-    .compact-card:hover {
-        box-shadow: none !important;
     }
 }
 
