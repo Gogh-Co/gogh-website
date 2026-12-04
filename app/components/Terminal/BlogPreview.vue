@@ -28,7 +28,7 @@
             </header>
 
             <div class="blog__layout">
-                <main class="blog__main">
+                <div class="blog__main">
                     <article class="blog__post">
                         <div class="blog__meta">Nov 25, 2026 · 6 min read</div>
                         <div class="blog__title">Picking a terminal palette you can live with</div>
@@ -56,7 +56,7 @@
                         <div class="blog__title blog__title--small">Dotfiles that survive a reinstall</div>
                         <div class="blog__text">Symlinks, a bootstrap script and nothing clever. <span class="blog__link">Continue →</span></div>
                     </article>
-                </main>
+                </div>
 
                 <aside class="blog__aside">
                     <section class="blog__card">

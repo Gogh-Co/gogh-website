@@ -912,6 +912,13 @@ $slots: '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', 
     gap: 18px;
     align-items: flex-start;
     margin: 26px 0 0;
+
+    // Phones: the buttons left the chapters a few pixels (none at 320px);
+    // they get a row of their own, under the buttons.
+    @media (max-width: 767px) {
+        flex-wrap: wrap;
+        row-gap: 14px;
+    }
 }
 
 .session__toggle {
@@ -955,12 +962,23 @@ $slots: '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', 
     margin: 0;
     padding: 0;
     list-style: none;
+
+    @media (max-width: 767px) {
+        flex-basis: 100%;
+        order: 1;
+    }
 }
 
 .session__chapter {
     flex-basis: 0;
     min-width: 0;
     margin: 0;
+
+    // 18px plus the 6px gap: even the shortest chapter's tap target is 24px
+    // from the next one (WCAG 2.5.8 spacing).
+    @media (max-width: 767px) {
+        min-width: 18px;
+    }
 }
 
 .session__jump {
@@ -968,6 +986,8 @@ $slots: '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', 
     flex-direction: column;
     gap: 10px;
     width: 100%;
+    // The 2px track sits on top; the rest is tap area (labels hide on phones).
+    min-height: 24px;
     padding: 0 0 4px;
     border: 0;
     background: none;

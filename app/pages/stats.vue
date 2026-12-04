@@ -1,7 +1,7 @@
 <template>
     <Header />
 
-    <div class="gogh-content stats-page">
+    <main class="gogh-content stats-page">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-md-8">
@@ -500,7 +500,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 </template>
 
 <script setup>

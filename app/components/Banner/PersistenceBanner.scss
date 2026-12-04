@@ -75,17 +75,21 @@
 
 .persistence-banner__help {
     display: inline;
-    padding: 0;
+    // Vertical padding on an inline element widens the tap area to 24px
+    // (WCAG 2.5.8) without moving the line; so the underline is a text
+    // decoration, not a border that would follow the padding down.
+    padding: 6px 0;
     border: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--cream) 30%, transparent);
     background: none;
     color: color-mix(in srgb, var(--cream) 85%, transparent);
     font: inherit;
+    text-decoration: underline 1px color-mix(in srgb, var(--cream) 30%, transparent);
+    text-underline-offset: 3px;
     cursor: pointer;
-    transition: color 0.3s ease, border-color 0.3s ease;
+    transition: color 0.3s ease, text-decoration-color 0.3s ease;
 
     &:hover {
-        border-color: var(--gogh-yellow);
+        text-decoration-color: var(--gogh-yellow);
         color: var(--gogh-yellow);
     }
 

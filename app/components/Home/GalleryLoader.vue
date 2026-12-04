@@ -123,14 +123,17 @@ onBeforeUnmount(() => clearInterval(timer));
 }
 
 .gallery-loader__flag {
-    color: #c54133;
+    // Red toward the text color: 6:1 on the light page, 4.7:1 on the dark.
+    color: color-mix(in srgb, #c54133 75%, var(--site-foreground));
 }
 
 .gallery-loader__bits {
     flex: 1 1 auto;
     min-width: 0;
     overflow: hidden;
-    color: color-mix(in srgb, var(--site-foreground) 45%, transparent);
+    // 65% of the text color is the lowest that stays over 4.5:1 on the
+    // light page (here and in the count and status below).
+    color: color-mix(in srgb, var(--site-foreground) 65%, transparent);
     letter-spacing: 0.08em;
     white-space: nowrap;
     text-overflow: clip;
@@ -146,7 +149,7 @@ onBeforeUnmount(() => clearInterval(timer));
 }
 
 .gallery-loader__count {
-    color: color-mix(in srgb, var(--site-foreground) 60%, transparent);
+    color: color-mix(in srgb, var(--site-foreground) 65%, transparent);
     font-variant-numeric: tabular-nums;
 
     b {
@@ -192,7 +195,7 @@ onBeforeUnmount(() => clearInterval(timer));
 
 .gallery-loader__status {
     margin: 0;
-    color: color-mix(in srgb, var(--site-foreground) 55%, transparent);
+    color: color-mix(in srgb, var(--site-foreground) 65%, transparent);
     font-size: 1.15rem;
     font-weight: 500;
     letter-spacing: 0.16em;

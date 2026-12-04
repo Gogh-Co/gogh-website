@@ -1,7 +1,7 @@
 <template>
     <Header />
 
-    <div
+    <main
         class="gogh-content"
         :style="{ '--site-background': siteBackgroundColor }"
     >
@@ -317,7 +317,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 </template>
 
 <script setup>

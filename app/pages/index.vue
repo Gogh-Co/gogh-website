@@ -9,119 +9,119 @@
         <FeatureBento />
         <TerminalsStrip />
         <InstallSteps />
-    </main>
 
-    <div id="themes" class="gogh-content gallery" :style="pageContentStyle">
-        <div class="container-fluid">
-            <header ref="galleryHeader" class="gallery__header">
-                <p class="section-eyebrow gallery__eyebrow"><span>06</span> {{ t('gallery.eyebrow') }}</p>
-                <div class="gallery__heading">
-                    <!-- Hidden for the 100ms setFilter() blanks the filter, so it never flashes "0". -->
-                    <p class="gallery__count" aria-live="polite" :style="{ visibility: filter === '' ? 'hidden' : 'visible' }">
-                        <I18nT keypath="gallery.count" tag="" :params="{ count: filteredThemes.length }">
-                            <template #count><strong ref="galleryCount">{{ n(filteredThemes.length) }}</strong></template>
-                        </I18nT>
-                        <span v-if="filteredThemes.length !== themes.length">{{ t('gallery.ofTotal', { total: themes.length }) }}</span>
-                    </p>
-                </div>
-            </header>
-
-            <PersistenceBanner />
-        </div>
-
-        <GalleryToolbar class="container-fluid" :filters="filters" @popular="setViewMode('compact')" @rewind="scrollToGallery">
-            <div class="filters__group view-toggle" role="group" :aria-label="t('gallery.viewAria')">
-                <span class="filters__group-label">{{ t('gallery.viewLabel') }}</span>
-
-                <div class="filters__group-scroll">
-                    <ButtonFilter :active="viewMode === 'compact'" :aria-label="t('gallery.compact')" :title="t('gallery.compact')" @click="pickViewMode('compact')">
-                        <svg class="toolbar-button__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg>
-                        <span class="toolbar-button__label">{{ t('gallery.compact') }}</span>
-                    </ButtonFilter>
-
-                    <ButtonFilter :active="viewMode === 'detailed'" :aria-label="t('gallery.detailed')" :title="t('gallery.detailed')" @click="pickViewMode('detailed')">
-                        <svg class="toolbar-button__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6h5M6 17h5" /></svg>
-                        <span class="toolbar-button__label">{{ t('gallery.detailed') }}</span>
-                    </ButtonFilter>
-                </div>
-            </div>
-
-            <!-- Infinite scroll on/off; off shows a "Load more" button so the footer stays reachable. -->
-            <div class="filters__group load-toggle" role="group" :aria-label="t('gallery.loadingAria')">
-                <span class="filters__group-label">{{ t('gallery.loadingLabel') }}</span>
-
-                <div class="filters__group-scroll">
-                    <ButtonFilter extra-class="filter-btn--highlight" :active="autoLoad" :aria-pressed="autoLoad" :title="t('gallery.infinite')" @click="toggleAutoLoad">
-                        <svg class="toolbar-button__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18.2 8.4c-2.2 0-3.8 1.8-6.2 3.6s-4 3.6-6.2 3.6a3.6 3.6 0 0 1 0-7.2c2.2 0 3.8 1.8 6.2 3.6s4 3.6 6.2 3.6a3.6 3.6 0 0 0 0-7.2Z" /></svg>
-                        <span class="toolbar-button__label">{{ t('gallery.infinite') }}</span>
-                    </ButtonFilter>
-                </div>
-            </div>
-        </GalleryToolbar>
-
-
-        <br>
-
-        <div v-if="themesError && !themes.length" class="container-fluid">
-            <div class="row">
-                <div class="col-12">
-                    <div class="themes-status themes-status--error" role="alert">
-                        <p>{{ t(themesError) }}</p>
+        <div id="themes" class="gogh-content gallery" :style="pageContentStyle">
+            <div class="container-fluid">
+                <div ref="galleryHeader" class="gallery__header">
+                    <p class="section-eyebrow gallery__eyebrow"><span>06</span> {{ t('gallery.eyebrow') }}</p>
+                    <div class="gallery__heading">
+                        <!-- Hidden for the 100ms setFilter() blanks the filter, so it never flashes "0". -->
+                        <p class="gallery__count" aria-live="polite" :style="{ visibility: filter === '' ? 'hidden' : 'visible' }">
+                            <I18nT keypath="gallery.count" tag="" :params="{ count: filteredThemes.length }">
+                                <template #count><strong ref="galleryCount">{{ n(filteredThemes.length) }}</strong></template>
+                            </I18nT>
+                            <span v-if="filteredThemes.length !== themes.length">{{ t('gallery.ofTotal', { total: themes.length }) }}</span>
+                        </p>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <div class="container-fluid">
-            <div ref="galleryGrid" class="row gallery-grid" :class="{ 'is-animated': galleryReveal.enabled.value }">
-                <template v-for="theme in visibleThemes" :key="getThemeName(theme) || theme.background + theme.foreground">
-                    <div
-                        class="gallery-card"
-                        :class="viewMode === 'compact' ? 'col-6 col-md-4 col-lg-3 col-xl-2' : 'col-12 col-md-6  col-xl-4'"
-                        :style="{ '--card-bg': theme.background, '--card-fg': theme.foreground }"
-                    >
-                        <div
-                            class="terminal-preview"
-                            :class="{ 'terminal-preview--detailed': viewMode === 'detailed' }"
-                        >
-                            <!-- The whole card opens the theme page: a real link
-                                 stretched over it, under the favorite and page buttons. -->
-                            <NuxtLink
-                                class="terminal-preview__link"
-                                :to="themePagePath(getThemeName(theme))"
-                                :aria-label="t('common.themePage', { name: getThemeName(theme) })"
-                            />
-                            <FavoriteButton
-                                :active="isFavorite(getThemeName(theme))"
-                                :theme-name="getThemeName(theme)"
-                                @toggle="onToggleFavorite(theme)"
-                            />
-                            <ThemePageLink :theme-name="getThemeName(theme)" />
-                            <CompactThemeCard v-if="viewMode === 'compact'" :theme="theme" />
-                            <PreviewTerminal v-else :theme="theme" />
+                <PersistenceBanner />
+            </div>
+
+            <GalleryToolbar class="container-fluid" :filters="filters" @popular="setViewMode('compact')" @rewind="scrollToGallery">
+                <div class="filters__group view-toggle" role="group" :aria-label="t('gallery.viewAria')">
+                    <span class="filters__group-label">{{ t('gallery.viewLabel') }}</span>
+
+                    <div class="filters__group-scroll">
+                        <ButtonFilter :active="viewMode === 'compact'" :aria-label="t('gallery.compact')" :title="t('gallery.compact')" @click="pickViewMode('compact')">
+                            <svg class="toolbar-button__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg>
+                            <span class="toolbar-button__label">{{ t('gallery.compact') }}</span>
+                        </ButtonFilter>
+
+                        <ButtonFilter :active="viewMode === 'detailed'" :aria-label="t('gallery.detailed')" :title="t('gallery.detailed')" @click="pickViewMode('detailed')">
+                            <svg class="toolbar-button__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6h5M6 17h5" /></svg>
+                            <span class="toolbar-button__label">{{ t('gallery.detailed') }}</span>
+                        </ButtonFilter>
+                    </div>
+                </div>
+
+                <!-- Infinite scroll on/off; off shows a "Load more" button so the footer stays reachable. -->
+                <div class="filters__group load-toggle" role="group" :aria-label="t('gallery.loadingAria')">
+                    <span class="filters__group-label">{{ t('gallery.loadingLabel') }}</span>
+
+                    <div class="filters__group-scroll">
+                        <ButtonFilter extra-class="filter-btn--highlight" :active="autoLoad" :aria-pressed="autoLoad" :title="t('gallery.infinite')" @click="toggleAutoLoad">
+                            <svg class="toolbar-button__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18.2 8.4c-2.2 0-3.8 1.8-6.2 3.6s-4 3.6-6.2 3.6a3.6 3.6 0 0 1 0-7.2c2.2 0 3.8 1.8 6.2 3.6s4 3.6 6.2 3.6a3.6 3.6 0 0 0 0-7.2Z" /></svg>
+                            <span class="toolbar-button__label">{{ t('gallery.infinite') }}</span>
+                        </ButtonFilter>
+                    </div>
+                </div>
+            </GalleryToolbar>
+
+
+            <br>
+
+            <div v-if="themesError && !themes.length" class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="themes-status themes-status--error" role="alert">
+                            <p>{{ t(themesError) }}</p>
                         </div>
                     </div>
-                </template>
+                </div>
             </div>
 
-            <GalleryLoader
-                v-if="filteredThemes.length"
-                :loaded="visibleThemes.length"
-                :total="filteredThemes.length"
-                :loading="loadingMore"
-                :manual="!autoLoad"
-            />
+            <div class="container-fluid">
+                <div ref="galleryGrid" class="row gallery-grid" :class="{ 'is-animated': galleryReveal.enabled.value }">
+                    <template v-for="theme in visibleThemes" :key="getThemeName(theme) || theme.background + theme.foreground">
+                        <div
+                            class="gallery-card"
+                            :class="viewMode === 'compact' ? 'col-6 col-md-4 col-lg-3 col-xl-2' : 'col-12 col-md-6  col-xl-4'"
+                            :style="{ '--card-bg': theme.background, '--card-fg': theme.foreground }"
+                        >
+                            <div
+                                class="terminal-preview"
+                                :class="{ 'terminal-preview--detailed': viewMode === 'detailed' }"
+                            >
+                                <!-- The whole card opens the theme page: a real link
+                                     stretched over it, under the favorite and page buttons. -->
+                                <NuxtLink
+                                    class="terminal-preview__link"
+                                    :to="themePagePath(getThemeName(theme))"
+                                    :aria-label="t('common.themePage', { name: getThemeName(theme) })"
+                                />
+                                <FavoriteButton
+                                    :active="isFavorite(getThemeName(theme))"
+                                    :theme-name="getThemeName(theme)"
+                                    @toggle="onToggleFavorite(theme)"
+                                />
+                                <ThemePageLink :theme-name="getThemeName(theme)" />
+                                <CompactThemeCard v-if="viewMode === 'compact'" :theme="theme" />
+                                <PreviewTerminal v-else :theme="theme" />
+                            </div>
+                        </div>
+                    </template>
+                </div>
 
-            <div v-if="!autoLoad && nextBatch" class="gallery-more">
-                <Button extra-class="gallery-more__btn" :disabled="loadingMore" @click="loadMore">
-                    {{ t('gallery.loadMore', { count: nextBatch }) }}
-                </Button>
+                <GalleryLoader
+                    v-if="filteredThemes.length"
+                    :loaded="visibleThemes.length"
+                    :total="filteredThemes.length"
+                    :loading="loadingMore"
+                    :manual="!autoLoad"
+                />
+
+                <div v-if="!autoLoad && nextBatch" class="gallery-more">
+                    <Button extra-class="gallery-more__btn" :disabled="loadingMore" @click="loadMore">
+                        {{ t('gallery.loadMore', { count: nextBatch }) }}
+                    </Button>
+                </div>
+
+                <div ref="loadMoreSentinel" class="load-more-sentinel" aria-hidden="true"></div>
             </div>
 
-            <div ref="loadMoreSentinel" class="load-more-sentinel" aria-hidden="true"></div>
         </div>
-
-    </div>
+    </main>
 
     <div id=master-dev style="display:none">
         4d 69 67 75 65 6c 20 44 2e 20 51 75 69 6e 74 65 72 6f 20 2d 20 6d 69 67 75 65 6c 64 61 76 69 64 71 40 67 6d 61 69 6c 2e 63 6f 6d

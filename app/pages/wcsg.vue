@@ -2,7 +2,7 @@
 
     <Header />
 
-    <div class="gogh-content wcsg-page">
+    <main class="gogh-content wcsg-page">
         <div class="container-fluid wcsg-container">
             <div class="row">
                 <div class="col-12">
@@ -128,7 +128,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 </template>
 
 <script setup>

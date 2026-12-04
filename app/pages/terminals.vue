@@ -1,7 +1,7 @@
 <template>
     <Header />
 
-    <div class="gogh-content terminals-page">
+    <main class="gogh-content terminals-page">
         <div class="container-fluid terminals-container">
             <div class="row">
                 <div class="col-12">
@@ -42,7 +42,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 </template>
 
 <script setup>

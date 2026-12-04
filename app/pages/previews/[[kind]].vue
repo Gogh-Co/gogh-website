@@ -1,7 +1,7 @@
 <template>
     <Header />
 
-    <div class="gogh-content previews-page" :style="pageContentStyle">
+    <main class="gogh-content previews-page" :style="pageContentStyle">
         <div class="previews-page__inner">
             <h1 class="page-title">{{ t('previewsPage.title') }}</h1>
 
@@ -71,7 +71,7 @@
                 {{ t('gallery.loaderLoading') }}
             </p>
         </div>
-    </div>
+    </main>
 
     <Teleport to="body">
         <Transition name="lightbox">

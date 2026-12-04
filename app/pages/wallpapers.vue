@@ -1,7 +1,7 @@
 <template>
     <Header />
 
-    <div class="gogh-content wallpapers-page">
+    <main class="gogh-content wallpapers-page">
         <div class="container-fluid wallpapers-container">
             <div class="row">
                 <div class="col-12">
@@ -103,7 +103,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 </template>
 
 <script setup>

@@ -270,7 +270,8 @@ onBeforeUnmount(() => {
     border-radius: 0;
     background: transparent;
     color: var(--fg);
-    opacity: 0.45;
+    // Dimmed, but still readable: 0.6 is 5.8:1 on Dracula (0.45 was 4:1).
+    opacity: 0.6;
     font-size: 1.4rem;
     white-space: nowrap;
     cursor: pointer;
@@ -310,7 +311,6 @@ onBeforeUnmount(() => {
     font-family: $font_default;
     font-size: 1.1rem;
     letter-spacing: 0.04em;
-    opacity: 0.7;
 }
 
 .showcase__progress {

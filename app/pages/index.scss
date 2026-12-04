@@ -209,8 +209,10 @@
     box-shadow: inset 0 0 0 2px #FF0883;
     font-weight: 700;
 
+    // Pink toward the page's text color: 5.2:1 on the dark page, 5.5:1 on
+    // the light one (plain #FF0883 is 3.2:1 on the light page).
     &:not(.active) {
-        color: #FF0883;
+        color: color-mix(in srgb, #FF0883 70%, var(--site-foreground));
     }
 }
 
