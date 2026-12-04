@@ -22,11 +22,21 @@ function isAuthMessage(data: unknown): data is AuthMessage {
     return record['type'] === 'auth_success' || record['type'] === 'auth_error';
 }
 
+let authCheckInFlight: Promise<void> | null = null;
+
 export function useAuth() {
     const user = useState<GoghUser | null>('gogh-auth-user', () => null);
     const authChecked = useState<boolean>('gogh-auth-checked', () => false);
 
-    async function checkAuth(): Promise<void> {
+    // Callers that start together (header and admin page) share one request.
+    function checkAuth(): Promise<void> {
+        authCheckInFlight ??= fetchAuth().finally(() => {
+            authCheckInFlight = null;
+        });
+        return authCheckInFlight;
+    }
+
+    async function fetchAuth(): Promise<void> {
         try {
             const res = await $fetch<
                 { ok: true; authenticated: false } | { ok: true; authenticated: true; user: GoghUser }

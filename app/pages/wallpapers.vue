@@ -86,8 +86,11 @@
             </button>
 
             <div class="wallpaper-lightbox__content" :key="lightboxWallpaper.file">
+                <!-- A full-size JPEG to look at (~120 KB); the PNG (1-2.5 MB) only on Download. -->
                 <img
-                    :src="`/wallpapers/${lightboxWallpaper.file}`"
+                    :src="`/wallpapers/preview/${lightboxWallpaper.thumb}`"
+                    :width="lightboxWallpaper.width"
+                    :height="lightboxWallpaper.height"
                     :alt="t('wallpapersPage.alt', { name: lightboxWallpaper.name })"
                     class="wallpaper-lightbox__image"
                 >

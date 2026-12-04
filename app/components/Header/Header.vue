@@ -231,7 +231,7 @@ const hidden = ref(false);
 // The light/dark toggle lives in the gallery's filters now; the header still
 // applies the saved choice on every page.
 const { initPageTheme } = usePageTheme();
-const { user, checkAuth } = useAuth();
+const { user, authChecked, checkAuth } = useAuth();
 const { initFavorites, mergeAfterLogin, mergedThisSession } = useFavorites();
 
 const logoBarColors = GOGH_LOGO_COLORS;
@@ -379,7 +379,11 @@ onMounted(async () => {
     desktopQuery = window.matchMedia('(min-width: 992px)');
     desktopQuery.addEventListener('change', onDesktopChange);
 
-    await checkAuth();
+    // Every page mounts its own header: ask the Worker once per visit, not on
+    // every navigation (sign-in and sign-out update the state themselves).
+    if (!authChecked.value) {
+        await checkAuth();
+    }
 
     // Covers sessions that never went through AuthControl's own
     // login()-then-mergeAfterLogin() call: the popup-blocked fallback is a
