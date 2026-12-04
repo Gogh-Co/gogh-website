@@ -1,4 +1,6 @@
 <template>
+    <!-- First Tab stop on every page: past the header to the page's <main>. -->
+    <a class="skip-link" href="#main">{{ t('common.skipToContent') }}</a>
     <NuxtLayout>
         <NuxtPage />
     </NuxtLayout>
@@ -13,7 +15,7 @@ import Footer from '@/components/Footer/Footer.vue';
 import GoToTop from '@/components/Buttons/GoToTop.vue';
 
 const { app } = useRuntimeConfig();
-const { localeInfo } = useI18n();
+const { t, localeInfo } = useI18n();
 
 function withBase(path) {
     const base = (app?.baseURL || '/').replace(/\/?$/, '/');

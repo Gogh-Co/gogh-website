@@ -30,6 +30,7 @@ export default {
         notAvailable: 'n/d',
         showMore: 'Afficher plus',
         shownOf: '{shown} sur {total}',
+        skipToContent: 'Aller au contenu',
     },
 
     language: {
@@ -513,7 +514,6 @@ export default {
             yellow: 'Le tag #dotfiles, la bordure de la citation et les nombres du code.',
             red: 'Le code en ligne et les constantes.',
             white: 'La citation mise en exergue.',
-            navAria: 'Navigation du blog d’exemple',
         },
         omarchy: {
             title: 'Bureau Omarchy',
@@ -589,7 +589,7 @@ export default {
         title: 'Terminaux pris en charge',
         screenshotAlt: 'Capture d’écran du site de {name}',
         visit: 'Visiter le site',
-        visitAria: 'Visiter le site de {name}',
+        visitAria: 'Visiter le site: {name}',
     },
 
     previewsPage: {

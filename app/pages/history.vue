@@ -1,7 +1,7 @@
 <template>
     <Header overlay />
 
-    <main ref="root" class="history" :class="{ 'is-calm': !effectsEnabled }" :style="{ '--ambient': ambient }">
+    <main id="main" ref="root" class="history" :class="{ 'is-calm': !effectsEnabled }" :style="{ '--ambient': ambient }">
         <!-- Fixed backdrop: a glow tinted by the chapter in view, plus film grain. -->
         <div class="h-ambient" aria-hidden="true">
             <span class="h-ambient__glow h-ambient__glow--far"></span>

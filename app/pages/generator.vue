@@ -1,7 +1,7 @@
 <template>
     <Header />
 
-    <main
+    <main id="main"
         class="gogh-content"
         :style="{ '--site-background': siteBackgroundColor, '--site-foreground': siteForegroundColor }"
     >
@@ -338,7 +338,7 @@
                 <div class="col-md-6">
                     <div class="generator-card">
                         <h3>{{ t('generator.preview') }}</h3>
-                        <pre><code>{{ generatedTheme }}</code></pre>
+                        <pre tabindex="0"><code>{{ generatedTheme }}</code></pre>
                     </div>
                 </div>
             </div>
@@ -401,6 +401,7 @@ const DEFAULT_FORM = {
 const form = reactive({ ...DEFAULT_FORM });
 const { data: sourceThemesData } = await useAsyncData('generator-source-themes', () => fetchThemeList().catch(() => []), {
     default: () => [],
+    transform: slimThemes,
 });
 const sourceQuery = ref('Argonaut');
 const selectedSourceName = ref('Argonaut');

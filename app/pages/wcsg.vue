@@ -2,7 +2,7 @@
 
     <Header />
 
-    <main class="gogh-content wcsg-page">
+    <main id="main" class="gogh-content wcsg-page">
         <div class="container-fluid wcsg-container">
             <div class="row">
                 <div class="col-12">

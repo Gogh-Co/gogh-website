@@ -30,6 +30,7 @@ export default {
         notAvailable: 'k. A.',
         showMore: 'Mehr anzeigen',
         shownOf: '{shown} von {total}',
+        skipToContent: 'Zum Inhalt springen',
     },
 
     language: {
@@ -514,7 +515,6 @@ export default {
             yellow: 'Der Tag #dotfiles, der Zitatrahmen und Zahlen im Code.',
             red: 'Inline-Code und Konstanten.',
             white: 'Das hervorgehobene Zitat.',
-            navAria: 'Navigation des Beispielblogs',
         },
         omarchy: {
             title: 'Omarchy-Desktop',
@@ -590,7 +590,7 @@ export default {
         title: 'Unterstützte Terminals',
         screenshotAlt: 'Screenshot der Website von {name}',
         visit: 'Website besuchen',
-        visitAria: 'Website von {name} besuchen',
+        visitAria: 'Website besuchen: {name}',
     },
 
     previewsPage: {

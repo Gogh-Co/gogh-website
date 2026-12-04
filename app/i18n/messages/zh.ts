@@ -29,6 +29,7 @@ export default {
         notAvailable: '无',
         showMore: '显示更多',
         shownOf: '{shown} / {total}',
+        skipToContent: '跳到内容',
     },
 
     language: {
@@ -511,7 +512,6 @@ export default {
             yellow: '#dotfiles 标签、引用边框和代码中的数字。',
             red: '行内代码和常量。',
             white: '醒目引文。',
-            navAria: '示例博客导航',
         },
         omarchy: {
             title: 'Omarchy 桌面',
@@ -587,7 +587,7 @@ export default {
         title: '终端支持',
         screenshotAlt: '{name} 网站截图',
         visit: '访问网站',
-        visitAria: '访问 {name} 网站',
+        visitAria: '访问网站: {name}',
     },
 
     previewsPage: {

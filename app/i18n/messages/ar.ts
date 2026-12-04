@@ -35,6 +35,7 @@ export default {
         notAvailable: 'غير متاح',
         showMore: 'عرض المزيد',
         shownOf: '{shown} من {total}',
+        skipToContent: 'انتقل إلى المحتوى',
     },
 
     language: {
@@ -522,7 +523,6 @@ export default {
             yellow: 'الوسم #dotfiles وحد الاقتباس والأرقام في الشيفرة.',
             red: 'الشيفرة المضمّنة والثوابت.',
             white: 'الاقتباس البارز.',
-            navAria: 'التنقل في المدونة التجريبية',
         },
         omarchy: {
             title: 'سطح مكتب Omarchy',
@@ -598,7 +598,7 @@ export default {
         title: 'الطرفيات المدعومة',
         screenshotAlt: 'لقطة شاشة لموقع {name}',
         visit: 'زيارة الموقع',
-        visitAria: 'زيارة موقع {name}',
+        visitAria: 'زيارة الموقع: {name}',
     },
 
     previewsPage: {

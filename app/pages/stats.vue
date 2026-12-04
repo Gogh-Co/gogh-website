@@ -1,7 +1,7 @@
 <template>
     <Header />
 
-    <main class="gogh-content stats-page">
+    <main id="main" class="gogh-content stats-page">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-md-8">

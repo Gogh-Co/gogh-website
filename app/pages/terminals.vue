@@ -1,7 +1,7 @@
 <template>
     <Header />
 
-    <main class="gogh-content terminals-page">
+    <main id="main" class="gogh-content terminals-page">
         <div class="container-fluid terminals-container">
             <div class="row">
                 <div class="col-12">

@@ -1,7 +1,7 @@
 <template>
     <Header overlay />
 
-    <main class="home">
+    <main id="main" class="home">
         <HeroSection :themes="themes" @browse="scrollToGallery" />
         <ThemeMarquee :themes="themes" />
         <ManifestoText />
@@ -356,6 +356,7 @@ watch([filter, searchQuery, colorFilterValue, sortMode, sortDirection, shuffleOr
 
 const { data: themesData } = await useAsyncData('themes', () => fetchData(), {
     default: () => [],
+    transform: slimThemes,
 });
 
 const rawThemes = normalizeThemes(themesData.value);

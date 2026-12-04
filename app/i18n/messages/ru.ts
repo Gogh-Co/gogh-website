@@ -32,6 +32,7 @@ export default {
         notAvailable: 'н/д',
         showMore: 'Показать ещё',
         shownOf: '{shown} из {total}',
+        skipToContent: 'Перейти к содержимому',
     },
 
     language: {
@@ -517,7 +518,6 @@ export default {
             yellow: 'Тег #dotfiles, рамка цитаты и числа в коде.',
             red: 'Встроенный код и константы.',
             white: 'Выносная цитата.',
-            navAria: 'Навигация демонстрационного блога',
         },
         omarchy: {
             title: 'Рабочий стол Omarchy',
@@ -593,7 +593,7 @@ export default {
         title: 'Поддержка терминалов',
         screenshotAlt: 'Скриншот сайта {name}',
         visit: 'Открыть сайт',
-        visitAria: 'Открыть сайт {name}',
+        visitAria: 'Открыть сайт: {name}',
     },
 
     previewsPage: {

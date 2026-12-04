@@ -1,7 +1,7 @@
 <template>
     <Header />
 
-    <main class="gogh-content admin-page" :style="{ '--admin-font-scale': fontScale }">
+    <main id="main" class="gogh-content admin-page" :style="{ '--admin-font-scale': fontScale }">
         <div class="container">
             <div class="admin-header">
                 <h2>Admin</h2>

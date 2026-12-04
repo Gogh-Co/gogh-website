@@ -138,7 +138,7 @@ export function renderDocsChapter(source: string, section: string, copyLabel = '
             code({ text, lang }: Tokens.Code) {
                 const language = docsCodeLanguage(lang);
                 const labels: Record<string, string> = { bash: 'Bash', javascript: 'JavaScript', json: 'JSON', python: 'Python', yaml: 'YAML', plaintext: 'Code' };
-                return `<div class="docs-code"><div class="docs-code__bar"><span>${labels[language]}</span><button type="button" data-docs-copy aria-label="${escapeHtml(copyLabel)}">${escapeHtml(copyLabel)}</button></div><pre dir="ltr"><code class="language-${language}">${highlightDocsCode(text, language)}</code></pre><span class="docs-code__status" role="status"></span></div>\n`;
+                return `<div class="docs-code"><div class="docs-code__bar"><span>${labels[language]}</span><button type="button" data-docs-copy aria-label="${escapeHtml(copyLabel)}">${escapeHtml(copyLabel)}</button></div><pre dir="ltr" tabindex="0"><code class="language-${language}">${highlightDocsCode(text, language)}</code></pre><span class="docs-code__status" role="status"></span></div>\n`;
             },
             html() { return ''; },
             heading(token: Tokens.Heading) {

@@ -83,6 +83,28 @@ $motion-keep: '.gogh-themes-menu-enter-active, .gogh-themes-menu-leave-active, .
     @include less-motion;
 }
 
+// Off screen until focused, then above the fixed header.
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 1000;
+    padding: 10px 16px;
+    background: #121f2a;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 6px;
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+    transform: translateY(calc(-100% - 16px));
+
+    &:focus {
+        transform: none;
+    }
+}
+
 // Forced colors (Windows high contrast) drop box-shadow focus rings and
 // custom colors: give every focused control a system-colored outline.
 @media (forced-colors: active) {

@@ -49,6 +49,15 @@ async function themePageRoutes(): Promise<string[]> {
 export default defineNuxtConfig({
   srcDir: 'app/',
 
+  // Links prefetch on hover/focus, not when scrolled into view: the header
+  // and footer link the home and generator, whose payloads carry the whole
+  // theme list, and every page was downloading them up front.
+  experimental: {
+    defaults: {
+      nuxtLink: { prefetchOn: 'interaction' },
+    },
+  },
+
   devServer: {
     host: 'localhost',
     port: devPort,

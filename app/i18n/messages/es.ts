@@ -30,6 +30,7 @@ export default {
         notAvailable: 'n/d',
         showMore: 'Mostrar más',
         shownOf: '{shown} de {total}',
+        skipToContent: 'Saltar al contenido',
     },
 
     language: {
@@ -513,7 +514,6 @@ export default {
             yellow: 'La etiqueta #dotfiles, el borde de la cita y los números del código.',
             red: 'El código en línea y las constantes.',
             white: 'La cita destacada.',
-            navAria: 'Navegación del blog de ejemplo',
         },
         omarchy: {
             title: 'Escritorio Omarchy',
@@ -589,7 +589,7 @@ export default {
         title: 'Terminales compatibles',
         screenshotAlt: 'Captura del sitio web de {name}',
         visit: 'Visitar sitio',
-        visitAria: 'Visitar el sitio web de {name}',
+        visitAria: 'Visitar sitio: {name}',
     },
 
     previewsPage: {

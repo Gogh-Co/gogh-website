@@ -1,7 +1,7 @@
 <template>
     <Header />
 
-    <main class="gogh-content previews-page" :style="pageContentStyle">
+    <main id="main" class="gogh-content previews-page" :style="pageContentStyle">
         <div class="previews-page__inner">
             <h1 class="page-title">{{ t('previewsPage.title') }}</h1>
 

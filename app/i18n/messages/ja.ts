@@ -29,6 +29,7 @@ export default {
         notAvailable: 'なし',
         showMore: 'さらに表示',
         shownOf: '{total} 件中 {shown} 件',
+        skipToContent: '本文へスキップ',
     },
 
     language: {
@@ -511,7 +512,6 @@ export default {
             yellow: '#dotfiles タグ、引用の枠線、コードの数値。',
             red: 'インラインコードと定数。',
             white: 'プルクオート。',
-            navAria: 'サンプルブログのナビゲーション',
         },
         omarchy: {
             title: 'Omarchy デスクトップ',
@@ -587,7 +587,7 @@ export default {
         title: '対応ターミナル',
         screenshotAlt: '{name} のウェブサイトのスクリーンショット',
         visit: 'サイトを見る',
-        visitAria: '{name} のウェブサイトを見る',
+        visitAria: 'サイトを見る: {name}',
     },
 
     previewsPage: {

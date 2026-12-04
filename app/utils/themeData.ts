@@ -59,6 +59,13 @@ export async function fetchThemeList(): Promise<Record<string, any>[]> {
     throw lastError;
 }
 
+// What the gallery and the generator keep from each theme. The two 64-char
+// hashes and the author URL are a third of the list and only theme pages use
+// them, so they stay out of the page payload every visitor downloads.
+export function slimThemes(list: Record<string, any>[]): Record<string, any>[] {
+    return list.map(({ hash, hash_bg, author_url, ...theme }) => theme);
+}
+
 export function getThemeDisplayName(theme: Record<string, any> | null | undefined): string {
     return (theme?.name || theme?.theme || '').toString();
 }

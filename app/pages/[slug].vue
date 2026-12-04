@@ -3,7 +3,7 @@
          page; light ones keep the solid bar so its light text stays legible. -->
     <Header :overlay="summary.variant === 'dark'" />
 
-    <main class="theme-page" :style="pageContentStyle">
+    <main id="main" class="theme-page" :style="pageContentStyle">
         <ThemeHero
             :theme="theme"
             :theme-name="themeName"

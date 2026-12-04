@@ -29,6 +29,7 @@ export default {
         notAvailable: 't/a',
         showMore: 'Tampilkan lebih banyak',
         shownOf: '{shown} dari {total}',
+        skipToContent: 'Langsung ke konten',
     },
 
     language: {
@@ -511,7 +512,6 @@ export default {
             yellow: 'Tag #dotfiles, garis kutipan, dan angka dalam kode.',
             red: 'Kode sebaris dan konstanta.',
             white: 'Kutipan yang ditonjolkan.',
-            navAria: 'Navigasi blog contoh',
         },
         omarchy: {
             title: 'Desktop Omarchy',
@@ -587,7 +587,7 @@ export default {
         title: 'Dukungan terminal',
         screenshotAlt: 'Tangkapan layar situs web {name}',
         visit: 'Kunjungi situs',
-        visitAria: 'Kunjungi situs web {name}',
+        visitAria: 'Kunjungi situs: {name}',
     },
 
     previewsPage: {

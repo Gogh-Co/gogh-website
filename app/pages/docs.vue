@@ -1,6 +1,6 @@
 <template>
     <Header />
-    <main class="docs-page" :class="{ 'is-themed': docsTheme }" :lang="copy.language" :style="docsThemeStyle" @click="copyReferenceCode">
+    <main id="main" class="docs-page" :class="{ 'is-themed': docsTheme }" :lang="copy.language" :style="docsThemeStyle" @click="copyReferenceCode">
         <header class="docs-hero">
             <DocsBinaryField :palette="heroPalette" />
             <div class="docs-hero__inner">
@@ -70,7 +70,7 @@
                     <p v-if="isContrast" class="docs-callout">{{ copy.wcagNote }}</p>
 
                     <h3>{{ copy.schema }}</h3>
-                    <div class="docs-table-wrap">
+                    <div class="docs-table-wrap" role="region" :aria-label="copy.schema" tabindex="0">
                         <table class="docs-schema">
                             <thead><tr><th>{{ copy.field }}</th><th>{{ copy.type }}</th><th>{{ copy.meaning }}</th></tr></thead>
                             <tbody><tr v-for="field in schema" :key="field.name"><td><code>{{ field.name }}</code></td><td><span>{{ field.type }}</span></td><td>{{ field.description }}</td></tr></tbody>

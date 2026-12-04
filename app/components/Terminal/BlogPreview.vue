@@ -17,15 +17,15 @@
         <!-- A plain blog styled only with the theme's 16 colours, the way
              terminal-inspired static-site themes (Hugo, Jekyll...) do it. -->
         <div class="blog" :style="vars">
-            <header class="blog__header">
+            <div class="blog__header">
                 <span class="blog__logo">~/notes<span class="blog__caret">_</span></span>
-                <nav class="blog__nav" :aria-label="t('previews.blog.navAria')">
+                <div class="blog__nav">
                     <span class="blog__nav-item blog__nav-item--active">Posts</span>
                     <span class="blog__nav-item">Tags</span>
                     <span class="blog__nav-item">About</span>
                     <span class="blog__nav-item blog__nav-item--muted">RSS</span>
-                </nav>
-            </header>
+                </div>
+            </div>
 
             <div class="blog__layout">
                 <div class="blog__main">
@@ -79,13 +79,12 @@
                 </aside>
             </div>
 
-            <footer class="blog__footer">© 2026 notes · built with a static site generator</footer>
+            <div class="blog__footer">© 2026 notes · built with a static site generator</div>
         </div>
     </div>
 </template>
 
 <script setup>
-const { t } = useI18n();
 const props = defineProps({
     theme: {
         type: Object,

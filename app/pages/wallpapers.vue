@@ -1,7 +1,7 @@
 <template>
     <Header />
 
-    <main class="gogh-content wallpapers-page">
+    <main id="main" class="gogh-content wallpapers-page">
         <div class="container-fluid wallpapers-container">
             <div class="row">
                 <div class="col-12">

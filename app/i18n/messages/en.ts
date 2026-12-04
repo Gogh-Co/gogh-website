@@ -34,6 +34,7 @@ export default {
         notAvailable: 'n/a',
         showMore: 'Show more',
         shownOf: '{shown} of {total}',
+        skipToContent: 'Skip to content',
     },
 
     language: {
@@ -526,7 +527,6 @@ export default {
             yellow: 'The #dotfiles tag, the quote border and numbers in code.',
             red: 'Inline code and constants.',
             white: 'The pull quote.',
-            navAria: 'Sample blog navigation',
         },
         omarchy: {
             title: 'Omarchy desktop',
@@ -603,7 +603,7 @@ export default {
         title: 'Terminal Support',
         screenshotAlt: '{name} website screenshot',
         visit: 'Visit site',
-        visitAria: 'Visit {name} website',
+        visitAria: 'Visit site: {name}',
     },
 
     previewsPage: {
