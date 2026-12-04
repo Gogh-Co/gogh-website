@@ -9,6 +9,7 @@ export const RESERVED_THEME_SLUGS = new Set([
     'docs',
     'favicons',
     'generator',
+    'history',
     'gogh',
     'previews',
     'stats',
@@ -18,7 +19,20 @@ export const RESERVED_THEME_SLUGS = new Set([
     'wcsg',
 ]);
 
+// Names whose normal slug collides with another theme's. The other theme
+// keeps the path it already had; these get a fixed one of their own.
+// (Dark Plus and Dark+ both slug to dark-plus.) The build fails on any new
+// collision (see nuxt.config.ts).
+const SLUG_OVERRIDES: Record<string, string> = {
+    'Dark+': 'darkplus',
+};
+
 export function themeSlug(name: unknown): string {
+    const override = SLUG_OVERRIDES[String(name ?? '')];
+    if (override) {
+        return override;
+    }
+
     const slug = String(name ?? '')
         .normalize('NFKD')
         .replace(/[̀-ͯ]/g, '')

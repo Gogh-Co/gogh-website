@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { themePagePath } from './app/utils/themeSlug'
+import { PREVIEW_ROUTES } from './app/utils/previewKinds'
 import { getThemeDisplayName, normalizeThemes } from './app/utils/themeData'
 import { LOCALE_PENDING_STYLE, localeBootScript } from './app/i18n/config'
 
@@ -18,22 +19,31 @@ const THEMES_RAW_URL = 'https://raw.githubusercontent.com/Gogh-Co/Gogh/master/da
 // of them. If GitHub is unreachable the build still succeeds, and the
 // crawler picks up whatever theme pages the gallery and prev/next links reach.
 async function themePageRoutes(): Promise<string[]> {
+  let names: string[]
   try {
     const response = await fetch(THEMES_RAW_URL, { signal: AbortSignal.timeout(20000) })
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`)
     }
 
-    return [...new Set(
-      normalizeThemes(await response.json())
-        .map(getThemeDisplayName)
-        .filter(Boolean)
-        .map(themePagePath),
-    )]
+    names = normalizeThemes(await response.json()).map(getThemeDisplayName).filter(Boolean)
   } catch (error) {
     console.warn(`[gogh] Could not list themes for prerendering: ${(error as Error).message}`)
     return []
   }
+
+  // Two themes on one path would leave one of them unreachable: stop the
+  // release instead (add the newcomer to SLUG_OVERRIDES in themeSlug.ts).
+  const owners = new Map<string, string>()
+  for (const name of names) {
+    const path = themePagePath(name)
+    const owner = owners.get(path)
+    if (owner && owner !== name) {
+      throw new Error(`[gogh] Themes "${owner}" and "${name}" both map to ${path}`)
+    }
+    owners.set(path, name)
+  }
+  return [...owners.keys()]
 }
 
 export default defineNuxtConfig({
@@ -154,9 +164,9 @@ export default defineNuxtConfig({
         ...(nitroConfig.prerender.routes ?? []),
         '/sitemap.xml',
         '/themes',
-        // Its only link sits in the header's v-if submenu, so the crawler
-        // never finds it; its own tabs then lead to every /previews/<kind>/.
-        '/previews/',
+        // The header's only link to them sits in a v-if submenu, so the
+        // crawler would never find them.
+        ...PREVIEW_ROUTES,
         ...(await themePageRoutes()),
       ]
     },

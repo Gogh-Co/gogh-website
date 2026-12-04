@@ -10,8 +10,13 @@ describe('themeSlug', () => {
     });
 
     it('keeps "+" apart from the base name', () => {
-        expect(themeSlug('Dark+')).toBe('dark-plus');
+        expect(themeSlug('Vs Code Dark+')).toBe('vs-code-dark-plus');
         expect(themeSlug('Vs Code Light+')).toBe('vs-code-light-plus');
+    });
+
+    it('gives Dark+ its own path, apart from Dark Plus', () => {
+        expect(themeSlug('Dark Plus')).toBe('dark-plus');
+        expect(themeSlug('Dark+')).toBe('darkplus');
     });
 
     it('strips accents', () => {

@@ -1,5 +1,6 @@
 import { getThemeDisplayName } from '../../app/utils/themeData';
 import { themePagePath } from '../../app/utils/themeSlug';
+import { PREVIEW_ROUTES } from '../../app/utils/previewKinds';
 
 // Prerendered at generate time (see nuxt.config.ts): the hand-maintained
 // static pages plus one entry per theme page, so search engines find all
@@ -12,8 +13,8 @@ const STATIC_PAGES = [
     { path: '/generator/', lastmod: '2026-09-04', changefreq: 'monthly', priority: '0.8' },
     { path: '/stats/', lastmod: '2026-09-04', changefreq: 'monthly', priority: '0.6' },
     { path: '/wcsg/', lastmod: '2026-09-04', changefreq: 'monthly', priority: '0.6' },
-    ...['palette', 'home', 'javascript', 'python', 'blog', 'omarchy', 'quickshell', 'session']
-        .map((kind) => ({ path: `/previews/${kind}/`, lastmod: '2026-11-28', changefreq: 'monthly', priority: '0.5' })),
+    { path: '/history/', lastmod: '2026-12-04', changefreq: 'monthly', priority: '0.7' },
+    ...PREVIEW_ROUTES.map((path) => ({ path, lastmod: '2026-11-28', changefreq: 'monthly', priority: '0.5' })),
     { path: '/wallpapers/', lastmod: '2026-09-04', changefreq: 'monthly', priority: '0.5' },
     { path: '/terminals/', lastmod: '2026-09-04', changefreq: 'monthly', priority: '0.5' },
 ];
