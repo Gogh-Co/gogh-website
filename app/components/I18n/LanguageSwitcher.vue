@@ -20,7 +20,9 @@
             :title="t('language.choose')"
             @click="open ? close() : show()"
         >
-            <img class="language-switcher__flag" :src="FLAGS[locale]" alt="" width="20" height="15">
+            <!-- In the header bar only the code shows; the flags live in the list. -->
+            <span v-if="variant === 'header'" class="language-switcher__code">{{ locale }}</span>
+            <img v-else class="language-switcher__flag" :src="FLAGS[locale]" alt="" width="20" height="15">
             <span v-if="variant === 'footer'" class="language-switcher__name" aria-hidden="true">{{ localeInfo.name }}</span>
             <svg class="language-switcher__caret" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 15.4l-6-6L7.4 8l4.6 4.6L16.6 8L18 9.4z"/></svg>
         </button>
@@ -50,6 +52,7 @@
             >
                 <img class="language-switcher__flag" :src="FLAGS[option.code]" alt="" width="20" height="15" loading="lazy">
                 <span class="language-switcher__option-name">{{ option.name }}</span>
+                <span v-if="variant === 'header'" class="language-switcher__option-code" aria-hidden="true">{{ option.code }}</span>
                 <svg v-if="option.code === locale" class="language-switcher__check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m9.55 18l-5.7-5.7l1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"/></svg>
             </li>
         </ul>
@@ -252,7 +255,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
     opacity: 0.7;
     transition: transform 0.3s $ease_out_expo;
 
-    .is-open & {
+    .language-switcher.is-open & {
         transform: rotate(180deg);
     }
 }
@@ -311,26 +314,73 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
     color: var(--gogh-yellow);
 }
 
-// In the bar: just the flag and caret. Language names live in the list.
+// In the bar: the terminal-style code ("en") and caret. Flags and names live
+// in the list, where the current language is marked with a prompt ">".
 .language-switcher--header {
     height: 44px;
 
     .language-switcher__face {
         min-width: $tap_target_min;
-        padding: 0 8px;
+        padding: 0 12px;
         gap: 6px;
+    }
+
+    .language-switcher__code {
+        color: var(--gogh-cyan);
+        font: 400 1.25rem/1 $font_mono;
+    }
+
+    .language-switcher__caret {
+        width: 12px;
+        height: 12px;
     }
 
     .language-switcher__flag {
         box-shadow: none;
-        transition: opacity 0.2s ease;
     }
-
-    .language-switcher__face:hover .language-switcher__flag { opacity: 0.8; }
 
     .language-switcher__list {
-        border: 0;
+        top: calc(100% + 7px);
+        inset-inline-end: -1px;
+        min-width: 236px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
     }
+
+    .language-switcher__option {
+        gap: 10px;
+        min-height: 34px;
+        padding: 0 10px;
+        color: var(--muted);
+        // Names in the UI face; the bar around it is mono.
+        font: 400 1.3rem/1.2 $font_default;
+
+        // Prompt marker on the current language, an empty slot on the others.
+        &::before {
+            content: '';
+            flex: 0 0 auto;
+            width: 1ch;
+            color: var(--gogh-yellow);
+            font: 500 1.25rem/1 $font_mono;
+        }
+
+        &.is-selected {
+            color: var(--cream);
+            font-weight: 400;
+
+            &::before { content: '>'; }
+        }
+
+        &.is-active { color: var(--cream); }
+    }
+
+    .language-switcher__option-code {
+        color: rgba(244, 239, 230, 0.38);
+        font: 400 1.25rem/1 $font_mono;
+
+        .is-selected & { color: var(--gogh-cyan); }
+    }
+
+    .language-switcher__check { display: none; }
 
     // The mobile menu: one more full-width row, and the list opens in place.
     @media (max-width: 991.98px) {
@@ -380,7 +430,6 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .language-switcher--header .language-switcher__flag,
     .language-switcher__caret { transition: none; }
 }
 </style>

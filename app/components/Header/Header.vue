@@ -91,47 +91,42 @@
                 </div>
 
                 <div class="gogh-header__tools">
-                    <button
-                        type="button"
-                        class="gogh-header__theme-toggle gogh-header__wireframe-button gogh-header__random wireframe-icon-host random-dice-host"
-                        :class="{ 'is-loading': randomLoading, 'is-pressed': randomKeyPressed }"
-                        :aria-label="t('header.randomAria')"
-                        aria-keyshortcuts="r"
-                        :aria-busy="randomLoading"
-                        :disabled="randomLoading"
-                        @pointerenter="prefetchThemePaths"
-                        @focus="prefetchThemePaths"
-                        @click="openRandomTheme('button', closeMobileNav)"
-                    >
-                        <RandomDice variant="wireframe" />
-                        <span class="gogh-header__theme-toggle-label">{{ t('header.random') }}</span>
+                    <!-- Desktop: one terminal-style status line ([r] random │ ✦ on │ en).
+                         The mobile menu shows each control as a labelled row instead. -->
+                    <div class="gogh-header__console">
+                        <button
+                            type="button"
+                            class="gogh-header__theme-toggle gogh-header__wireframe-button gogh-header__console-cell gogh-header__random wireframe-icon-host random-dice-host"
+                            :class="{ 'is-loading': randomLoading, 'is-pressed': randomKeyPressed }"
+                            :aria-label="t('header.randomAria')"
+                            :title="t('header.random')"
+                            aria-keyshortcuts="r"
+                            :aria-busy="randomLoading"
+                            :disabled="randomLoading"
+                            @pointerenter="prefetchThemePaths"
+                            @focus="prefetchThemePaths"
+                            @click="openRandomTheme('button', closeMobileNav)"
+                        >
+                            <RandomDice variant="wireframe" />
+                            <span class="gogh-header__theme-toggle-label">{{ t('header.random') }}</span>
+                            <span class="gogh-header__console-text" aria-hidden="true"><kbd class="gogh-header__console-key">[r]</kbd> random</span>
+                        </button>
 
-                        <!-- Keyboard hint hanging under the button, like the
-                             hero's scroll cue: a long hairline arrow from the
-                             R keycap up to the die, with a light running up
-                             it. The keycap presses in with R. -->
-                        <span class="gogh-header__random-hint" aria-hidden="true">
-                            <span class="gogh-header__random-arrow">
-                                <svg class="gogh-header__random-arrowhead" xmlns="http://www.w3.org/2000/svg" width="9" height="5" viewBox="0 0 9 5"><path fill="none" stroke="currentColor" stroke-width="1" d="M.5 4.5l4-4l4 4"/></svg>
-                                <span class="gogh-header__random-line"></span>
-                            </span>
-                            <kbd class="gogh-header__random-key">R</kbd>
-                        </span>
-                    </button>
+                        <!-- Site-wide animations switch (useMotion.ts); applying it reloads the page. -->
+                        <button
+                            type="button"
+                            class="gogh-header__theme-toggle gogh-header__wireframe-button gogh-header__console-cell wireframe-icon-host"
+                            :aria-label="motionOff ? t('header.motionOn') : t('header.motionOff')"
+                            :title="motionOff ? t('header.motionOn') : t('header.motionOff')"
+                            @click="setMotionOff(!motionOff)"
+                        >
+                            <MotionStar :off="motionOff" />
+                            <span class="gogh-header__theme-toggle-label">{{ motionOff ? t('header.motionOn') : t('header.motionOff') }}</span>
+                            <span class="gogh-header__console-text" aria-hidden="true">{{ motionOff ? 'off' : 'on' }}</span>
+                        </button>
 
-                    <!-- Site-wide animations switch (useMotion.ts); applying it reloads the page. -->
-                    <button
-                        type="button"
-                        class="gogh-header__theme-toggle gogh-header__wireframe-button wireframe-icon-host"
-                        :aria-label="motionOff ? t('header.motionOn') : t('header.motionOff')"
-                        :title="motionOff ? t('header.motionOn') : t('header.motionOff')"
-                        @click="setMotionOff(!motionOff)"
-                    >
-                        <MotionStar :off="motionOff" />
-                        <span class="gogh-header__theme-toggle-label">{{ motionOff ? t('header.motionOn') : t('header.motionOff') }}</span>
-                    </button>
-
-                    <LanguageSwitcher />
+                        <LanguageSwitcher class="gogh-header__console-cell" />
+                    </div>
 
                     <AuthControl />
                 </div>
@@ -299,7 +294,7 @@ function onRandomKeydown(event) {
         return;
     }
     event.preventDefault();
-    // Press the R keycap in the hint for a beat.
+    // Light up the [r] cell for a beat.
     randomKeyPressed.value = true;
     clearTimeout(randomKeyTimer);
     randomKeyTimer = setTimeout(() => {
