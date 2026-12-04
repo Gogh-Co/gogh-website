@@ -32,7 +32,7 @@
                         @pointerenter="onThemesPointerEnter"
                         @pointerleave="onThemesPointerLeave"
                         @focusout="onThemesFocusout"
-                        @keydown.esc.stop.prevent="closeThemesMenu"
+                        @keydown.esc="closeThemesMenu"
                         @keydown.down.prevent="focusPreviews"
                     >
                         <div class="gogh-header__themes-heading">
@@ -210,7 +210,14 @@ function onThemesFocusout(event) {
     }
 }
 
-function closeThemesMenu() {
+// Escape closes the submenu first; with it already closed, the key goes on
+// to close the mobile menu.
+function closeThemesMenu(event) {
+    if (!themesMenuOpen.value) {
+        return;
+    }
+    event.stopPropagation();
+    event.preventDefault();
     themesMenuOpen.value = false;
     themesToggle.value?.focus();
 }
