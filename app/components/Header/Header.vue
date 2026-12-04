@@ -156,7 +156,6 @@
 </template>
 
 <script setup>
-import githubButtonsScript from '@/assets/static/buttons.js?raw';
 import AuthControl from '@/components/Auth/AuthControl.vue';
 import LanguageSwitcher from '@/components/I18n/LanguageSwitcher.vue';
 import MotionStar from '@/components/Buttons/MotionStar.vue';
@@ -338,34 +337,8 @@ watch(mobileNavOpen, (open) => {
     setPageScrollLocked(open);
 });
 
-function mountGithubButtons() {
-    if (typeof document === 'undefined') {
-        return;
-    }
-
-    // The buttons.js library only scans the DOM for `.github-button`
-    // anchors once, when its script executes. Header re-mounts on every
-    // client-side navigation (it lives in each page, not app.vue) and
-    // pages render their own `.github-button` anchors, so the old script
-    // must be removed and re-injected each time to force a re-scan —
-    // otherwise those anchors are left untransformed.
-    const scriptId = 'github-buttons-inline';
-    const existingScript = document.getElementById(scriptId);
-
-    if (existingScript) {
-        existingScript.remove();
-    }
-
-    const script = document.createElement('script');
-    script.id = scriptId;
-    script.type = 'text/javascript';
-    script.text = githubButtonsScript;
-    document.body.appendChild(script);
-}
-
 onMounted(async () => {
     if (headerLinks.value) disposeSignature = createHeaderSignature(headerLinks.value);
-    mountGithubButtons();
     initPageTheme();
     initFavorites();
     motionOff.value = motionOffByUser();

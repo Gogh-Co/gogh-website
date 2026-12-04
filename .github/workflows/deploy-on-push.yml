@@ -19,8 +19,11 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
-      - run: npm install
+      - run: npm ci
+      - run: npm test
       - run: npm run generate
+      # Every sitemap URL must exist as a static page (no 404s on deploy).
+      - run: node scripts/check-output.mjs
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
