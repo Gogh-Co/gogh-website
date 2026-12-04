@@ -25,7 +25,7 @@
 
             <div class="docs-article">
                 <section id="installation" class="docs-section">
-                    <span class="docs-eyebrow">01 / MAKE IT YOURS</span>
+                    <span class="docs-eyebrow">{{ copy.eyebrowInstall }}</span>
                     <h2>{{ copy.install }}</h2>
                     <p>{{ copy.prerequisites }}</p>
                     <DocsCode label="Debian / Ubuntu" language="bash" code="sudo apt-get install dconf-cli uuid-runtime" :failure-message="copy.copyFailed" />
@@ -37,7 +37,7 @@
                 </section>
 
                 <section id="api" class="docs-section docs-api">
-                    <span class="docs-eyebrow">02 / DATA FOR YOUR IDEAS</span>
+                    <span class="docs-eyebrow">{{ copy.eyebrowApi }}</span>
                     <h2>{{ copy.api }}</h2>
                     <p class="docs-lead">{{ copy.apiIntro }}</p>
                     <div class="docs-api__badges"><span>{{ copy.noKey }}</span><span>{{ copy.readOnly }}</span><span>{{ copy.formats }}</span></div>
@@ -78,7 +78,7 @@
                     </div>
 
                     <div class="docs-api__subsection">
-                        <span class="docs-eyebrow">GITHUB REST API</span>
+                        <span class="docs-eyebrow">{{ copy.eyebrowGithub }}</span>
                         <h3>{{ copy.github }}</h3>
                         <p>{{ copy.githubIntro }}</p>
                         <DocsCode label="cURL / GitHub Contents API" language="bash" :code="githubCode" :failure-message="copy.copyFailed" />
@@ -95,14 +95,15 @@
                 </section>
 
                 <section id="reference" class="docs-section docs-reference">
-                    <span class="docs-eyebrow">03 / THE COMPLETE REFERENCE</span>
+                    <span class="docs-eyebrow">{{ copy.eyebrowReference }}</span>
                     <h2>{{ copy.reference }}</h2>
                     <p>{{ copy.referenceIntro }}</p>
                     <section v-for="(chapter, index) in chapters" :id="chapter.id" :key="chapter.id" class="docs-chapter" :aria-labelledby="`${chapter.id}-title`">
                         <h3 :id="`${chapter.id}-title`" class="docs-chapter__heading"><span class="docs-chapter__number">{{ String(index + 1).padStart(2, '0') }}</span><span>{{ chapter.title }}</span></h3>
                         <nav v-if="chapter.outline.length" class="docs-chapter__toc" :aria-label="chapter.title">
                             <span class="docs-eyebrow">{{ copy.chapterContents }}</span>
-                            <div><a v-for="item in chapter.outline" :key="item.id" :href="`#${item.id}`">{{ item.label }}</a></div>
+                            <!-- Headings of the English reference below. -->
+                            <div lang="en"><a v-for="item in chapter.outline" :key="item.id" :href="`#${item.id}`">{{ item.label }}</a></div>
                         </nav>
                         <!-- GitHub layout markup is normalized; only safe semantic HTML is rendered. -->
                         <div class="docs-reference__body" lang="en" v-html="chapter.html"></div>

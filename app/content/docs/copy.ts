@@ -1,6 +1,7 @@
 export const docsCopy = {
     en: {
         chapterContents: 'In this chapter',
+        eyebrowInstall: '01 / MAKE IT YOURS', eyebrowApi: '02 / DATA FOR YOUR IDEAS', eyebrowGithub: 'GITHUB REST API', eyebrowReference: '03 / THE COMPLETE REFERENCE',
         themeLabel: 'Read in a theme', themeOriginal: 'Gogh Docs (original)', themeSearch: 'Search themes', themeRandom: 'Random theme',
         themeLoading: 'Loading themes…', themeError: 'The themes could not be loaded.', themeRetry: 'Try again', themeEmpty: 'No theme matches that name.', themeCount: '{count} themes',
         language: 'en',
@@ -27,6 +28,7 @@ export const docsCopy = {
     },
     es: {
         chapterContents: 'En este capítulo',
+        eyebrowInstall: '01 / HAZLO TUYO', eyebrowApi: '02 / DATOS PARA TUS IDEAS', eyebrowGithub: 'API REST DE GITHUB', eyebrowReference: '03 / LA REFERENCIA COMPLETA',
         themeLabel: 'Leer con un tema', themeOriginal: 'Gogh Docs (original)', themeSearch: 'Buscar temas', themeRandom: 'Tema aleatorio',
         themeLoading: 'Cargando temas…', themeError: 'No se pudieron cargar los temas.', themeRetry: 'Reintentar', themeEmpty: 'Ningún tema coincide con ese nombre.', themeCount: '{count} temas',
         language: 'es',
