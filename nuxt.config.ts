@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { themePagePath } from './app/utils/themeSlug'
 import { PREVIEW_ROUTES } from './app/utils/previewKinds'
-import { getThemeDisplayName, normalizeThemes } from './app/utils/themeData'
+import { getThemeDisplayName, normalizeThemes, THEME_CATALOGUE_PATH } from './app/utils/themeData'
 import { localeBootScript } from './app/i18n/config'
 
 const devPort = Number(
@@ -49,9 +49,7 @@ async function themePageRoutes(): Promise<string[]> {
 export default defineNuxtConfig({
   srcDir: 'app/',
 
-  // Links prefetch on hover/focus, not when scrolled into view: the header
-  // and footer link the home and generator, whose payloads carry the whole
-  // theme list, and every page was downloading them up front.
+  // Prefetch on intent to keep unrelated routes out of the initial requests.
   experimental: {
     defaults: {
       nuxtLink: { prefetchOn: 'interaction' },
@@ -167,6 +165,7 @@ export default defineNuxtConfig({
         ...(nitroConfig.prerender.routes ?? []),
         '/sitemap.xml',
         '/themes',
+        THEME_CATALOGUE_PATH,
         // The header's only link to them sits in a v-if submenu, so the
         // crawler would never find them.
         ...PREVIEW_ROUTES,

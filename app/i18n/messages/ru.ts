@@ -28,6 +28,7 @@ export default {
             many: '{count} тем',
             other: '{count} темы',
         },
+        loadingThemes: 'Загрузка тем…',
         fetchThemesError: 'Не удалось загрузить темы с GitHub.',
         notAvailable: 'н/д',
         showMore: 'Показать ещё',

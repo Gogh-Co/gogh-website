@@ -42,8 +42,8 @@
 </template>
 
 <script setup>
-const props = defineProps({
-    themes: {
+defineProps({
+    rows: {
         type: Array,
         default: () => [],
     },
@@ -52,8 +52,6 @@ const props = defineProps({
 const { t } = useI18n();
 
 const SWATCH_KEYS = Array.from({ length: 8 }, (_, index) => `color_${String(index + 1).padStart(2, '0')}`);
-const ROW_COUNT = 2;
-const PER_ROW = 14;
 
 const root = ref(null);
 let gsapContext = null;
@@ -62,21 +60,6 @@ function shortName(name) {
     const value = String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
     return value.length > 14 ? `${value.slice(0, 13)}…` : value;
 }
-
-// Popular themes first (they're the ones people recognise), then fill with
-// a stable slice of the rest so SSR and the client render the same rows.
-const rows = computed(() => {
-    const valid = props.themes.filter((theme) => theme?.name && theme.background);
-    if (!valid.length) {
-        return [];
-    }
-    const popular = valid.filter((theme) => theme.popular);
-    const rest = valid.filter((theme) => !theme.popular);
-    const stride = Math.max(1, Math.floor(rest.length / (ROW_COUNT * PER_ROW)));
-    const pool = [...popular, ...rest.filter((_, index) => index % stride === 0)];
-
-    return Array.from({ length: ROW_COUNT }, (_, rowIndex) => pool.filter((_, index) => index % ROW_COUNT === rowIndex).slice(0, PER_ROW));
-});
 
 onMounted(() => {
     if (prefersReducedMotion()) {

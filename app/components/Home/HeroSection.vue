@@ -99,6 +99,7 @@
 import StarryCanvas from './StarryCanvas.vue';
 import CodeReveal from './CodeReveal.vue';
 import InstallCommand from './InstallCommand.vue';
+import { HOME_HERO_THEMES } from '@/utils/homeThemes';
 
 const props = defineProps({
     themes: {
@@ -109,10 +110,6 @@ const props = defineProps({
 
 const emit = defineEmits(['browse']);
 const { t } = useI18n();
-
-// Dark themes only: the hero copy is light, so it has to stay readable on
-// every background in the rotation.
-const ROTATION = ['Gogh', 'Dracula', 'TokyoNight Storm', 'Catppuccin Mocha', 'Gruvbox Dark', 'Nord', 'Rose Pine', 'Synthwave 84', 'Kanagawa Wave'];
 
 // Used until (or if) the theme list loads: the "Gogh" theme itself.
 const FALLBACK_THEME = {
@@ -165,7 +162,7 @@ function onStickyScroll() {
 
 const rotation = computed(() => {
     const byName = new Map(props.themes.map((theme) => [String(theme.name || theme.theme || ''), theme]));
-    const found = ROTATION.map((name) => byName.get(name)).filter(Boolean);
+    const found = HOME_HERO_THEMES.map((name) => byName.get(name)).filter(Boolean);
     return found.length ? found : [FALLBACK_THEME];
 });
 

@@ -78,6 +78,8 @@
 </template>
 
 <script setup>
+import { HOME_SHOWCASE_THEMES } from '@/utils/homeThemes';
+
 const props = defineProps({
     themes: {
         type: Array,
@@ -86,8 +88,6 @@ const props = defineProps({
 });
 
 const { t } = useI18n();
-
-const SHOWCASE = ['Dracula', 'Nord', 'Gruvbox Dark', 'Catppuccin Mocha', 'Github Light', 'Rose Pine', 'TokyoNight Storm', 'Kanagawa Wave'];
 
 const FALLBACK = [{
     name: 'Gogh',
@@ -106,7 +106,7 @@ let gsapContext = null;
 
 const showcaseThemes = computed(() => {
     const byName = new Map(props.themes.map((theme) => [String(theme.name || ''), theme]));
-    const found = SHOWCASE.map((name) => byName.get(name)).filter(Boolean);
+    const found = HOME_SHOWCASE_THEMES.map((name) => byName.get(name)).filter(Boolean);
     return found.length ? found : FALLBACK;
 });
 

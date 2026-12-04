@@ -2,10 +2,10 @@
     <Header overlay />
 
     <main id="main" class="home">
-        <HeroSection :themes="themes" @browse="scrollToGallery" />
-        <ThemeMarquee :themes="themes" />
+        <HeroSection :themes="editorialThemes.featured" @browse="scrollToGallery" />
+        <ThemeMarquee :rows="editorialThemes.marqueeRows" />
         <ManifestoText />
-        <ThemeShowcase :themes="themes" />
+        <ThemeShowcase :themes="editorialThemes.featured" />
         <FeatureBento />
         <TerminalsStrip />
         <InstallSteps />
@@ -16,11 +16,11 @@
                     <p class="section-eyebrow gallery__eyebrow"><span>06</span> {{ t('gallery.eyebrow') }}</p>
                     <div class="gallery__heading">
                         <!-- Hidden for the 100ms setFilter() blanks the filter, so it never flashes "0". -->
-                        <p class="gallery__count" aria-live="polite" :style="{ visibility: filter === '' ? 'hidden' : 'visible' }">
-                            <I18nT keypath="gallery.count" tag="" :params="{ count: filteredThemes.length }">
-                                <template #count><strong ref="galleryCount">{{ n(filteredThemes.length) }}</strong></template>
+                        <p class="gallery__count" aria-live="polite" :style="{ visibility: filter === '' || !resultsReady ? 'hidden' : 'visible' }">
+                            <I18nT keypath="gallery.count" tag="" :params="{ count: resultCount }">
+                                <template #count><strong ref="galleryCount">{{ n(resultCount) }}</strong></template>
                             </I18nT>
-                            <span v-if="filteredThemes.length !== themes.length">{{ t('gallery.ofTotal', { total: themes.length }) }}</span>
+                            <span v-if="resultCount !== totalThemes">{{ t('gallery.ofTotal', { total: totalThemes }) }}</span>
                         </p>
                     </div>
                 </div>
@@ -28,7 +28,7 @@
                 <PersistenceBanner />
             </div>
 
-            <GalleryToolbar class="container-fluid" :filters="filters" @popular="setViewMode('compact')" @rewind="scrollToGallery">
+            <GalleryToolbar class="container-fluid" :filters="filters" @focusin="loadCatalogue" @pointerdown="loadCatalogue" @popular="setViewMode('compact')" @rewind="scrollToGallery">
                 <div class="filters__group view-toggle" role="group" :aria-label="t('gallery.viewAria')">
                     <span class="filters__group-label">{{ t('gallery.viewLabel') }}</span>
 
@@ -61,11 +61,15 @@
 
             <br>
 
-            <div v-if="themesError && !themes.length" class="container-fluid">
+            <div v-if="catalogueLoading && !resultsReady" class="container-fluid themes-status" role="status">
+                {{ t('common.loadingThemes') }}
+            </div>
+            <div v-if="themesError" class="container-fluid">
                 <div class="row">
                     <div class="col-12">
-                        <div class="themes-status themes-status--error" role="alert">
-                            <p>{{ t(themesError) }}</p>
+                        <div class="themes-status themes-status--error">
+                            <p role="alert">{{ t('common.fetchThemesError') }}</p>
+                            <Button type="button" @click="loadCatalogue">{{ t('stats.tryAgain') }}</Button>
                         </div>
                     </div>
                 </div>
@@ -104,15 +108,15 @@
                 </div>
 
                 <GalleryLoader
-                    v-if="filteredThemes.length"
+                    v-if="visibleThemes.length && !themesError"
                     :loaded="visibleThemes.length"
-                    :total="filteredThemes.length"
-                    :loading="loadingMore"
+                    :total="resultCount"
+                    :loading="loadingMore || catalogueLoading"
                     :manual="!autoLoad"
                 />
 
                 <div v-if="!autoLoad && nextBatch" class="gallery-more">
-                    <Button extra-class="gallery-more__btn" :disabled="loadingMore" @click="loadMore">
+                    <Button extra-class="gallery-more__btn" :disabled="loadingMore || catalogueLoading" @click="loadMore">
                         {{ t('gallery.loadMore', { count: nextBatch }) }}
                     </Button>
                 </div>
@@ -173,6 +177,8 @@ import TerminalsStrip from '@/components/Home/TerminalsStrip.vue';
 import InstallSteps from '@/components/Home/InstallSteps.vue';
 import GalleryLoader from '@/components/Home/GalleryLoader.vue';
 import I18nT from '@/components/I18nT';
+import { HOME_GALLERY_PAGE_SIZE as THEMES_PAGE_SIZE, homeThemeSnapshot } from '@/utils/homeThemes';
+import { loadThemeCatalogue } from '@/utils/themeData';
 
 const smoothScroll = useSmoothScroll();
 const galleryHeader = ref(null);
@@ -183,6 +189,7 @@ const loadingMore = ref(false);
 let galleryMotion = null;
 
 function scrollToGallery() {
+    loadCatalogue();
     scrollToTarget('#themes', 0);
 }
 
@@ -227,8 +234,6 @@ watch(user, (value) => {
     if (value) showFavoritesBanner.value = false;
 });
 
-const THEMES_PAGE_SIZE = 60;
-
 const VIEW_MODE_STORAGE_KEY = 'gogh-gallery-view-mode';
 
 const PAGE_THEME_DARK_STYLE = {
@@ -240,8 +245,19 @@ const PAGE_THEME_DARK_STYLE = {
     '--code-block-foreground': '#e7e7e7',
 };
 
-const themes = ref([]);
-const themesError = ref('');
+const { data: snapshot } = await useAsyncData('home-theme-snapshot', async () => {
+    const catalogue = await loadThemeCatalogue();
+    return homeThemeSnapshot(classifyThemes(catalogue));
+}, { default: () => homeThemeSnapshot([]) });
+
+const catalogue = shallowRef(null);
+let catalogueRequest = null;
+const catalogueLoading = ref(false);
+const themesError = ref(false);
+const themes = computed(() => catalogue.value ?? snapshot.value.gallery);
+const editorialThemes = computed(() => snapshot.value.total || !catalogue.value
+    ? snapshot.value
+    : homeThemeSnapshot(catalogue.value));
 const viewMode = ref('compact');
 const { pageTheme } = usePageTheme();
 const filters = useThemeFilters(themes);
@@ -249,16 +265,47 @@ const { filter, searchQuery, sortMode, sortDirection, shuffleOrder, colorFilterV
 const visibleCount = ref(THEMES_PAGE_SIZE);
 const loadMoreSentinel = ref(null);
 let loadMoreObserver = null;
+let catalogueObserver = null;
 
-async function fetchData() {
-    try {
-        const remoteThemes = await fetchThemeList();
-        themesError.value = '';
-        return remoteThemes;
-    } catch {
-        themesError.value = 'common.fetchThemesError';
-        return [];
+function loadCatalogue() {
+    if (catalogue.value) return;
+    if (catalogueRequest) return catalogueRequest;
+
+    catalogueLoading.value = true;
+    themesError.value = false;
+    catalogueRequest = loadThemeCatalogue()
+        .then((list) => {
+            catalogue.value = classifyThemes(list);
+        })
+        .catch(() => {
+            themesError.value = true;
+        })
+        .finally(() => {
+            catalogueRequest = null;
+            catalogueLoading.value = false;
+        });
+    return catalogueRequest;
+}
+
+const unfiltered = computed(() => filter.value === 'all' && !searchQuery.value && !colorFilterValue.value);
+const resultsReady = computed(() => !!catalogue.value || (
+    !!snapshot.value.total && unfiltered.value && sortMode.value === 'alphabetical' && sortDirection.value === 'asc'
+));
+const totalThemes = computed(() => catalogue.value?.length ?? snapshot.value.total);
+const resultCount = computed(() => unfiltered.value ? totalThemes.value : filteredThemes.value.length);
+
+function loadCatalogueNearGallery() {
+    if (!snapshot.value.total || useRoute().hash === '#themes' || typeof IntersectionObserver === 'undefined') {
+        loadCatalogue();
+        return;
     }
+
+    catalogueObserver = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        catalogueObserver.disconnect();
+        loadCatalogue();
+    }, { rootMargin: '0px 0px 500px 0px' });
+    if (galleryHeader.value) catalogueObserver.observe(galleryHeader.value);
 }
 
 // The view buttons themselves (setViewMode also runs for the Popular filter).
@@ -289,8 +336,8 @@ function getThemeName(theme) {
     return (theme?.name || theme?.theme || '').toString();
 }
 
-const visibleThemes = computed(() => filteredThemes.value.slice(0, visibleCount.value));
-const nextBatch = computed(() => Math.min(THEMES_PAGE_SIZE, filteredThemes.value.length - visibleThemes.value.length));
+const visibleThemes = computed(() => resultsReady.value ? filteredThemes.value.slice(0, visibleCount.value) : []);
+const nextBatch = computed(() => Math.min(THEMES_PAGE_SIZE, resultCount.value - visibleThemes.value.length));
 
 // Infinite scroll can be switched off from the toolbar (remembered per browser).
 const AUTO_LOAD_STORAGE_KEY = 'gogh-gallery-autoload';
@@ -315,9 +362,14 @@ const LOAD_DECODE_MS = 450;
 let sentinelInView = false;
 let loadMoreTimer = null;
 
-function loadMore() {
-    if (loadingMore.value || visibleCount.value >= filteredThemes.value.length) {
+async function loadMore() {
+    if (loadingMore.value || !nextBatch.value || themesError.value) {
         return;
+    }
+    if (!catalogue.value) {
+        const countBeforeLoading = visibleCount.value;
+        await loadCatalogue();
+        if (!catalogue.value || loadingMore.value || visibleCount.value !== countBeforeLoading || !nextBatch.value) return;
     }
     const grow = () => {
         visibleCount.value = Math.min(visibleCount.value + THEMES_PAGE_SIZE, filteredThemes.value.length);
@@ -346,22 +398,13 @@ watch([filter, colorFilterValue, sortMode, sortDirection, viewMode, shuffleOrder
 });
 
 // The theme count decodes from binary whenever the result set changes.
-watch(() => filteredThemes.value.length, () => {
+watch(resultCount, () => {
     nextTick(() => binaryDecode(galleryCount.value, { duration: 520 }));
 });
 
 watch([filter, searchQuery, colorFilterValue, sortMode, sortDirection, shuffleOrder], () => {
     visibleCount.value = THEMES_PAGE_SIZE;
 });
-
-const { data: themesData } = await useAsyncData('themes', () => fetchData(), {
-    default: () => [],
-    transform: slimThemes,
-});
-
-const rawThemes = normalizeThemes(themesData.value);
-
-themes.value = classifyThemes(rawThemes);
 
 onMounted(() => {
     smoothScroll.start();
@@ -411,11 +454,7 @@ onMounted(() => {
         // Ignore storage failures (private browsing, disabled storage, etc.).
     }
 
-    if (!themes.value.length) {
-        fetchData().then((clientThemes) => {
-            themes.value = classifyThemes(clientThemes);
-        });
-    }
+    loadCatalogueNearGallery();
 
     if (loadMoreSentinel.value && typeof IntersectionObserver !== 'undefined') {
         loadMoreObserver = new IntersectionObserver((entries) => {
@@ -434,6 +473,7 @@ onUnmounted(() => {
     setPageScrollLocked(false);
     smoothScroll.stop();
     loadMoreObserver?.disconnect();
+    catalogueObserver?.disconnect();
 });
 </script>
 

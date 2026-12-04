@@ -25,6 +25,7 @@ export default {
         themesCount: {
             other: '{count} 件のテーマ',
         },
+        loadingThemes: 'テーマを読み込み中…',
         fetchThemesError: 'GitHub からテーマデータを取得できませんでした。',
         notAvailable: 'なし',
         showMore: 'さらに表示',

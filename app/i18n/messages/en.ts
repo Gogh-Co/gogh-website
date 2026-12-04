@@ -30,6 +30,7 @@ export default {
             one: '{count} theme',
             other: '{count} themes',
         },
+        loadingThemes: 'Loading themes…',
         fetchThemesError: 'Could not fetch theme data from GitHub.',
         notAvailable: 'n/a',
         showMore: 'Show more',

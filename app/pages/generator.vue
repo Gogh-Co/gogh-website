@@ -57,6 +57,7 @@
                             <div class="theme-source-combobox">
                                 <input
                                     id="theme-source-search"
+                                    ref="sourceInput"
                                     v-model="sourceQuery"
                                     type="search"
                                     role="combobox"
@@ -84,30 +85,37 @@
                                 </button>
                                 <div
                                     v-if="sourceMenuOpen"
-                                    id="theme-source-options"
                                     class="theme-source-options"
-                                    role="listbox"
                                 >
-                                    <button
-                                        v-for="(theme, index) in filteredSourceThemes"
-                                        :id="`theme-source-option-${index}`"
-                                        :key="theme.name"
-                                        type="button"
-                                        role="option"
-                                        :aria-selected="theme.name === selectedSourceName"
-                                        tabindex="-1"
-                                        :class="{ 'is-active': index === activeSourceIndex }"
-                                        @mousedown.prevent
-                                        @click="selectSourceTheme(theme)"
-                                    >
-                                        <span
-                                            class="theme-source-swatch"
-                                            :style="{ backgroundColor: sanitizeHex(theme.background) }"
-                                            aria-hidden="true"
-                                        ></span>
-                                        {{ theme.name }}
-                                    </button>
-                                    <p v-if="!filteredSourceThemes.length" class="theme-source-empty">
+                                    <div id="theme-source-options" role="listbox" :aria-busy="sourceLoading">
+                                        <button
+                                            v-for="(theme, index) in filteredSourceThemes"
+                                            :id="`theme-source-option-${index}`"
+                                            :key="theme.name"
+                                            type="button"
+                                            role="option"
+                                            :aria-selected="theme.name === selectedSourceName"
+                                            tabindex="-1"
+                                            :class="{ 'is-active': index === activeSourceIndex }"
+                                            @mousedown.prevent
+                                            @click="selectSourceTheme(theme)"
+                                        >
+                                            <span
+                                                class="theme-source-swatch"
+                                                :style="{ backgroundColor: sanitizeHex(theme.background) }"
+                                                aria-hidden="true"
+                                            ></span>
+                                            {{ theme.name }}
+                                        </button>
+                                    </div>
+                                    <p v-if="sourceLoading" class="theme-source-empty" role="status">
+                                        {{ t('common.loadingThemes') }}
+                                    </p>
+                                    <template v-else-if="sourceError">
+                                        <p class="theme-source-empty" role="alert">{{ t('common.fetchThemesError') }}</p>
+                                        <button type="button" @click="retrySourceThemes">{{ t('stats.tryAgain') }}</button>
+                                    </template>
+                                    <p v-else-if="!filteredSourceThemes.length" class="theme-source-empty" role="status">
                                         {{ t('generator.noThemes') }}
                                     </p>
                                 </div>
@@ -399,10 +407,10 @@ const DEFAULT_FORM = {
 };
 
 const form = reactive({ ...DEFAULT_FORM });
-const { data: sourceThemesData } = await useAsyncData('generator-source-themes', () => fetchThemeList().catch(() => []), {
-    default: () => [],
-    transform: slimThemes,
-});
+const sourceThemes = shallowRef([]);
+const sourceInput = ref(null);
+const sourceLoading = ref(false);
+const sourceError = ref(false);
 const sourceQuery = ref('Argonaut');
 const selectedSourceName = ref('Argonaut');
 const sourceMenuOpen = ref(false);
@@ -434,7 +442,6 @@ const colorKeys = Array.from({ length: 16 }, (_, i) =>
   `color_${String(i + 1).padStart(2, '0')}`
 );
 const persistedColorKeys = [...colorKeys, 'background', 'foreground', 'cursor'];
-const sourceThemes = computed(() => Array.isArray(sourceThemesData.value) ? sourceThemesData.value : []);
 const filteredSourceThemes = computed(() => {
     const query = sourceQuery.value.trim().toLocaleLowerCase();
     if (!query || query === selectedSourceName.value.toLocaleLowerCase()) {
@@ -558,8 +565,36 @@ function clearRequiredError() {
   showRequiredError.value = false;
 }
 
+async function loadSourceThemes() {
+    if (sourceThemes.value.length || sourceLoading.value) return;
+
+    sourceLoading.value = true;
+    sourceError.value = false;
+    try {
+        sourceThemes.value = await loadThemeCatalogue();
+        if (sourceMenuOpen.value) {
+            const matches = filteredSourceThemes.value;
+            if (sourceQuery.value.trim().toLowerCase() === selectedSourceName.value.toLowerCase()) {
+                activeSourceIndex.value = matches.findIndex((theme) => theme.name === selectedSourceName.value);
+            } else {
+                activeSourceIndex.value = matches.length ? 0 : -1;
+            }
+        }
+    } catch {
+        sourceError.value = true;
+    } finally {
+        sourceLoading.value = false;
+    }
+}
+
+function retrySourceThemes() {
+    sourceInput.value?.focus();
+    loadSourceThemes();
+}
+
 function openSourceMenu() {
     sourceMenuOpen.value = true;
+    loadSourceThemes();
     activeSourceIndex.value = filteredSourceThemes.value.findIndex(
         (theme) => theme.name === selectedSourceName.value
     );
@@ -581,6 +616,7 @@ function toggleSourceMenu() {
 
 function onSourceInput() {
     sourceMenuOpen.value = true;
+    if (!sourceError.value) loadSourceThemes();
     activeSourceIndex.value = filteredSourceThemes.value.length ? 0 : -1;
 }
 

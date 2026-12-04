@@ -25,6 +25,7 @@ export default {
         themesCount: {
             other: '{count} tema',
         },
+        loadingThemes: 'Memuat tema…',
         fetchThemesError: 'Tidak dapat mengambil data tema dari GitHub.',
         notAvailable: 't/a',
         showMore: 'Tampilkan lebih banyak',

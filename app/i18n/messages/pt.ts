@@ -26,6 +26,7 @@ export default {
             one: '{count} tema',
             other: '{count} temas',
         },
+        loadingThemes: 'Carregando temas…',
         fetchThemesError: 'Não foi possível obter os temas do GitHub.',
         notAvailable: 'n/d',
         showMore: 'Mostrar mais',

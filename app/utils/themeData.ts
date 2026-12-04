@@ -7,6 +7,7 @@
 import { themePagePath } from './themeSlug';
 
 const THEMES_API_PATH = '/api/themes';
+export const THEME_CATALOGUE_PATH = '/theme-catalogue.json';
 const GITHUB_THEMES_RAW_URL = 'https://raw.githubusercontent.com/Gogh-Co/Gogh/master/data/themes-min.json';
 const GITHUB_THEMES_CONTENTS_API = 'https://api.github.com/repos/Gogh-Co/Gogh/contents/data/themes-min.json?ref=master';
 
@@ -59,11 +60,32 @@ export async function fetchThemeList(): Promise<Record<string, any>[]> {
     throw lastError;
 }
 
-// What the gallery and the generator keep from each theme. The two 64-char
-// hashes and the author URL are a third of the list and only theme pages use
-// them, so they stay out of the page payload every visitor downloads.
+// Only theme detail pages need the hashes and author URL.
 export function slimThemes(list: Record<string, any>[]): Record<string, any>[] {
     return list.map(({ hash, hash_bg, author_url, ...theme }) => theme);
+}
+
+let cataloguePromise: Promise<Record<string, any>[]> | undefined;
+
+export function loadThemeCatalogue(): Promise<Record<string, any>[]> {
+    if (import.meta.server) {
+        return fetchThemeList().then(slimThemes);
+    }
+
+    cataloguePromise ??= $fetch(THEME_CATALOGUE_PATH, { timeout: 6000 })
+        .then((response) => {
+            const themes = normalizeThemes(response);
+            if (!themes.length) throw new Error('Theme catalogue is empty');
+            return themes;
+        })
+        // During a rolling deployment, an older edge may lack this asset.
+        .catch(() => fetchThemeList().then(slimThemes))
+        .catch((error) => {
+            cataloguePromise = undefined;
+            throw error;
+        });
+
+    return cataloguePromise;
 }
 
 export function getThemeDisplayName(theme: Record<string, any> | null | undefined): string {

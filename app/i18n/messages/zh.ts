@@ -25,6 +25,7 @@ export default {
         themesCount: {
             other: '{count} 个主题',
         },
+        loadingThemes: '正在加载主题…',
         fetchThemesError: '无法从 GitHub 获取主题数据。',
         notAvailable: '无',
         showMore: '显示更多',

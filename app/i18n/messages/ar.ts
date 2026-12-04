@@ -31,6 +31,7 @@ export default {
             many: '{count} سمة',
             other: '{count} سمة',
         },
+        loadingThemes: 'جارٍ تحميل السمات…',
         fetchThemesError: 'تعذّر جلب بيانات السمات من GitHub.',
         notAvailable: 'غير متاح',
         showMore: 'عرض المزيد',
