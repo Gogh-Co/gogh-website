@@ -1,7 +1,7 @@
 <template>
     <Header />
 
-    <div class="gogh-content admin-page" :style="{ '--admin-font-scale': fontScale }">
+    <main class="gogh-content admin-page" :style="{ '--admin-font-scale': fontScale }">
         <div class="container">
             <div class="admin-header">
                 <h2>Admin</h2>
@@ -103,14 +103,11 @@
                 </section>
             </div>
         </div>
-    </div>
-
-    <Footer />
+    </main>
 </template>
 
 <script setup>
 import Header from '@/components/Header/Header.vue';
-import Footer from '@/components/Footer/Footer.vue';
 
 useSeoMeta({ title: 'Gogh - Admin', robots: 'noindex, nofollow' });
 

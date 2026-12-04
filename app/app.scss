@@ -114,7 +114,9 @@ html[data-motion='off'] {
 // a plain `.gogh-content p` here, and can win on load order alone.
 .gogh-content.gogh-content {
     padding: 33px 0;
-    min-height: 200vh;
+    // A screen tall at least, so in-page anchors (#themes) can reach the top;
+    // beyond that the content sets the height.
+    min-height: 100vh;
     background-color: var(--site-background, #e7e7e7);
     color: var(--site-foreground, #595647);
     transition: background-color 0.18s ease, color 0.18s ease;
