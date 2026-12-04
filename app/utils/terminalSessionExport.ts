@@ -425,13 +425,3 @@ export async function exportHackerVideo(theme: Record<string, any>, themeName: s
     return videoResult(output, extension, `gogh-${slug}-hacker`);
 }
 
-export function saveBlob({ blob, filename }: SessionExportResult) {
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 10_000);
-}

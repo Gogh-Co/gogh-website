@@ -112,8 +112,11 @@
                             </div>
                         </div>
                     </div>
-                    <p v-if="showRequiredError" class="required-note">
+                    <p v-if="showRequiredError" id="generator-required-note" class="required-note" role="alert">
                         {{ t('generator.requiredNote') }}
+                    </p>
+                    <p v-if="hexErrorKeys.length" id="generator-hex-error" class="required-note" role="alert">
+                        {{ t('generator.invalidHex') }} ({{ hexErrorKeys.join(', ') }})
                     </p>
                 </div>
             </div>
@@ -130,7 +133,10 @@
                                     id="name"
                                     v-model="form.name"
                                     type="text"
+                                    required
                                     :class="{ 'input-error': showRequiredError && isNameInvalid }"
+                                    :aria-invalid="showRequiredError && isNameInvalid"
+                                    :aria-describedby="showRequiredError && isNameInvalid ? 'generator-required-note' : undefined"
                                     @input="clearRequiredError"
                                 >
                             </div>
@@ -141,7 +147,10 @@
                                     id="author"
                                     v-model="form.author"
                                     type="text"
+                                    required
                                     :class="{ 'input-error': showRequiredError && isAuthorInvalid }"
+                                    :aria-invalid="showRequiredError && isAuthorInvalid"
+                                    :aria-describedby="showRequiredError && isAuthorInvalid ? 'generator-required-note' : undefined"
                                     @input="clearRequiredError"
                                 >
                             </div>
@@ -180,7 +189,10 @@
                                             v-model="form[key]"
                                             type="text"
                                             placeholder="#RRGGBB"
-                                            @blur="normalizeColorField(key)"
+                                            :class="{ 'input-error': hexError(key) }"
+                                        :aria-invalid="hexError(key)"
+                                        :aria-describedby="hexError(key) ? 'generator-hex-error' : undefined"
+                                        @blur="normalizeColorField(key)"
                                         >
                                     </div>
                                 </div>
@@ -210,7 +222,10 @@
                                             v-model="form[key]"
                                             type="text"
                                             placeholder="#RRGGBB"
-                                            @blur="normalizeColorField(key)"
+                                            :class="{ 'input-error': hexError(key) }"
+                                        :aria-invalid="hexError(key)"
+                                        :aria-describedby="hexError(key) ? 'generator-hex-error' : undefined"
+                                        @blur="normalizeColorField(key)"
                                         >
                                     </div>
                                 </div>
@@ -241,7 +256,10 @@
                                         v-model="form.background"
                                         type="text"
                                         placeholder="#RRGGBB"
-                                        @blur="normalizeColorField('background')"
+                                        :class="{ 'input-error': hexError('background') }"
+                                    :aria-invalid="hexError('background')"
+                                    :aria-describedby="hexError('background') ? 'generator-hex-error' : undefined"
+                                    @blur="normalizeColorField('background')"
                                     >
                                 </div>
                             </div>
@@ -269,7 +287,10 @@
                                         v-model="form.foreground"
                                         type="text"
                                         placeholder="#RRGGBB"
-                                        @blur="normalizeColorField('foreground')"
+                                        :class="{ 'input-error': hexError('foreground') }"
+                                    :aria-invalid="hexError('foreground')"
+                                    :aria-describedby="hexError('foreground') ? 'generator-hex-error' : undefined"
+                                    @blur="normalizeColorField('foreground')"
                                     >
                                 </div>
                             </div>
@@ -297,7 +318,10 @@
                                         v-model="form.cursor"
                                         type="text"
                                         placeholder="#RRGGBB"
-                                        @blur="normalizeColorField('cursor')"
+                                        :class="{ 'input-error': hexError('cursor') }"
+                                    :aria-invalid="hexError('cursor')"
+                                    :aria-describedby="hexError('cursor') ? 'generator-hex-error' : undefined"
+                                    @blur="normalizeColorField('cursor')"
                                     >
                                 </div>
                             </div>
@@ -324,6 +348,7 @@
 import Header from '@/components/Header/Header.vue';
 import GeneratorTerminal from '@/components/Terminal/GeneratorTerminal.vue';
 import themeTemplate from '../../theme-template.yml?raw';
+import { saveBlob } from '@/utils/saveBlob';
 import Button from '@/components/Buttons/Button.vue';
 
 const { t } = useI18n();
@@ -419,8 +444,23 @@ const activeSourceOptionId = computed(() =>
 const colorKeysLeft = computed(() => colorKeys.slice(0, 8));
 const colorKeysRight = computed(() => colorKeys.slice(8));
 
+const HEX = /^#?[0-9a-fA-F]{6}$/;
+// Fields left with a value that is not a color: shown as errors (once the
+// visitor leaves the field or tries to download) instead of turning black.
+const touchedHex = reactive(new Set());
+
+function hexError(key) {
+  return touchedHex.has(key) && !HEX.test(String(form[key] ?? '').trim());
+}
+
+const hexErrorKeys = computed(() => [...touchedHex].filter((key) => hexError(key)));
+
 function normalizeColorField(key) {
-  form[key] = sanitizeHex(form[key]);
+  const value = String(form[key] ?? '').trim();
+  touchedHex.add(key);
+  if (HEX.test(value)) {
+    form[key] = sanitizeHex(value);
+  }
 }
 
 function sanitizeHex(value) {
@@ -455,12 +495,9 @@ const generatedTheme = computed(() => {
     map[`COLOR_${String(index + 1).padStart(2, '0')}`] = sanitizeHex(form[key]);
   });
 
-  let output = themeTemplate;
-  for (const [token, value] of Object.entries(map)) {
-    output = output.replaceAll(`__${token}__`, value);
-  }
-
-  return output;
+  // One pass with a function: user text is inserted literally (no "$&"
+  // patterns) and is never scanned again for tokens.
+  return themeTemplate.replace(/__([A-Z0-9_]+)__/g, (token, key) => (Object.hasOwn(map, key) ? map[key] : token));
 });
 
 const previewTheme = computed(() => ({
@@ -585,20 +622,23 @@ function resetTheme() {
 }
 
 function downloadTheme() {
-  if (!canDownload.value) {
-    showRequiredError.value = true;
+  [...colorKeys, 'background', 'foreground', 'cursor'].forEach((key) => normalizeColorField(key));
+  showRequiredError.value = !canDownload.value;
+
+  // Focus the first field to fix, in page order.
+  const firstInvalid = [
+    isNameInvalid.value && 'name',
+    isAuthorInvalid.value && 'author',
+    ...hexErrorKeys.value,
+  ].find(Boolean);
+  if (!canDownload.value || hexErrorKeys.value.length) {
+    if (firstInvalid) {
+      document.getElementById(firstInvalid)?.focus();
+    }
     return;
   }
 
-  showRequiredError.value = false;
-
-  const blob = new Blob([generatedTheme.value], { type: 'text/yaml;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = downloadFileName.value;
-  link.click();
-  URL.revokeObjectURL(url);
+  saveBlob({ blob: new Blob([generatedTheme.value], { type: 'text/yaml;charset=utf-8' }), filename: downloadFileName.value });
   trackEvent('Download', { kind: 'generator' });
 }
 

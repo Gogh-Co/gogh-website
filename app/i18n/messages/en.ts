@@ -583,6 +583,7 @@ export default {
         toggleList: 'Toggle theme list',
         noThemes: 'No themes found',
         requiredNote: '* Change Name and Author from the default values to download.',
+        invalidHex: 'Use a 6-digit hex color, like #1E1E2E.',
         themeData: 'Theme data',
         name: 'Name',
         author: 'Author',

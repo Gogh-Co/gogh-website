@@ -569,6 +569,7 @@ export default {
         toggleList: 'Mostrar u ocultar la lista de temas',
         noThemes: 'No se encontraron temas',
         requiredNote: '* Cambia el nombre y el autor de los valores por defecto para poder descargar.',
+        invalidHex: 'Usa un color hexadecimal de 6 dígitos, como #1E1E2E.',
         themeData: 'Datos del tema',
         name: 'Nombre',
         author: 'Autor',

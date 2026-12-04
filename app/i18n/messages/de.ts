@@ -570,6 +570,7 @@ export default {
         toggleList: 'Theme-Liste ein- oder ausblenden',
         noThemes: 'Keine Themes gefunden',
         requiredNote: '* Ändere Name und Autor gegenüber den Standardwerten, um herunterzuladen.',
+        invalidHex: 'Verwende eine 6-stellige Hex-Farbe, z. B. #1E1E2E.',
         themeData: 'Theme-Daten',
         name: 'Name',
         author: 'Autor',

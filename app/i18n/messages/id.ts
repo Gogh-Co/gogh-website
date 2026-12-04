@@ -567,6 +567,7 @@ export default {
         toggleList: 'Tampilkan atau sembunyikan daftar tema',
         noThemes: 'Tema tidak ditemukan',
         requiredNote: '* Ubah Nama dan Pembuat dari nilai bawaan untuk mengunduh.',
+        invalidHex: 'Gunakan warna heksadesimal 6 digit, seperti #1E1E2E.',
         themeData: 'Data tema',
         name: 'Nama',
         author: 'Pembuat',

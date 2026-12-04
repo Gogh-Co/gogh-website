@@ -567,6 +567,7 @@ export default {
         toggleList: '显示或隐藏主题列表',
         noThemes: '没有找到主题',
         requiredNote: '* 请修改默认的名称和作者后再下载。',
+        invalidHex: '请使用 6 位十六进制颜色，例如 #1E1E2E。',
         themeData: '主题信息',
         name: '名称',
         author: '作者',

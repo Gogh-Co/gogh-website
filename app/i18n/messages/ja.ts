@@ -567,6 +567,7 @@ export default {
         toggleList: 'テーマ一覧の表示を切り替える',
         noThemes: 'テーマが見つかりません',
         requiredNote: '* ダウンロードするには、名前と作者をデフォルト値から変更してください。',
+        invalidHex: '#1E1E2E のような6桁の16進カラーを使ってください。',
         themeData: 'テーマ情報',
         name: '名前',
         author: '作者',
