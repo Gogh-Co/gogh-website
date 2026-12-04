@@ -38,8 +38,10 @@
                             {{ t('common.darkThemes') }}
                         </ButtonFilter>
 
-                        <ButtonFilter :active="selected === 'background' || filter === 'background'"
-                            @click="setBackground(); toggleFilterBackground();">
+                        <!-- Opening the picker keeps the current filter until a color is chosen. -->
+                        <ButtonFilter :active="selected === 'background'"
+                            aria-haspopup="dialog"
+                            @click="toggleFilterBackground()">
                             {{ t('wcsg.byBackground') }}
                         </ButtonFilter>
 
@@ -125,7 +127,9 @@
                             class="background-lightbox__swatch"
                             :class="{ active: filter === item.toLowerCase() }"
                             :style="'background-color:' + item"
-                            @click="setFilter(item); toggleFilterBackground(false);"
+                            :aria-label="item.toLowerCase()"
+                            :aria-pressed="filter === item.toLowerCase()"
+                            @click="setBackground(item); toggleFilterBackground(false);"
                         >
                             <span>{{ item.toLowerCase() }}</span>
                         </button>
@@ -222,9 +226,9 @@ function setFilter(value) {
     filter.value = value.toLowerCase()
 }
 
-function setBackground() {
+function setBackground(color) {
     selected.value = 'background'
-    filter.value = 'background'
+    setFilter(color)
 }
 
 function resetMenuSelected() {

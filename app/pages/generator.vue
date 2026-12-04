@@ -95,8 +95,10 @@
                                         type="button"
                                         role="option"
                                         :aria-selected="theme.name === selectedSourceName"
+                                        tabindex="-1"
                                         :class="{ 'is-active': index === activeSourceIndex }"
-                                        @mousedown.prevent="selectSourceTheme(theme)"
+                                        @mousedown.prevent
+                                        @click="selectSourceTheme(theme)"
                                     >
                                         <span
                                             class="theme-source-swatch"
@@ -594,6 +596,13 @@ function moveSourceOption(direction) {
 
     activeSourceIndex.value = (activeSourceIndex.value + direction + count) % count;
 }
+
+// Arrow keys move through a long list: keep the active option on screen.
+watch(activeSourceIndex, (index) => {
+    if (index >= 0) {
+        nextTick(() => document.getElementById(`theme-source-option-${index}`)?.scrollIntoView({ block: 'nearest' }));
+    }
+});
 
 function selectActiveSource() {
     const theme = filteredSourceThemes.value[activeSourceIndex.value];
