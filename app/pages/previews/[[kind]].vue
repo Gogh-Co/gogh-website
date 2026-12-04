@@ -121,7 +121,7 @@
                 </Transition>
 
                 <!-- Install command for the theme on screen; follows the arrows. -->
-                <InstallCommand class="lightbox__install" :class="{ 'lightbox__install--wide': kind.wide }" tone="solid" :theme-name="lightboxName" place="previews-lightbox" />
+                <InstallCommand class="lightbox__install" tone="solid" :theme-name="lightboxName" place="previews-lightbox" />
 
                 <button type="button" class="lightbox__arrow lightbox__arrow--next" :aria-label="t('previewsPage.next')" @click="stepLightbox(1)">
                     &#8250;
@@ -584,7 +584,7 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     transition: transform 0.5s $ease-out;
 
     @media (hover: none) {
-        display: none;
+        transform: none;
     }
 }
 
@@ -658,32 +658,39 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 2000;
     inset: 0;
     display: flex;
-    // Preview above, install command below; the stage shrinks to fit.
+    // Bar on top, preview below it, install command last; the stage shrinks
+    // to fit the screen. Too short a screen (landscape phones) scrolls the
+    // dialog while the bar, with Close, stays pinned.
     flex-direction: column;
     gap: 16px;
     align-items: center;
-    justify-content: center;
-    padding: 72px 16px 24px;
+    padding: 0 16px 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: rgba(6, 10, 14, 0.9);
     backdrop-filter: blur(10px);
     color: #fff;
 
     @include m768 {
-        padding: 80px 88px 32px;
+        padding: 0 88px 32px;
     }
 }
 
 .lightbox__bar {
-    position: absolute;
+    position: sticky;
     top: 0;
-    right: 0;
-    left: 0;
+    z-index: 2;
+    flex: 0 0 auto;
+    align-self: stretch;
     display: flex;
     gap: 12px;
     align-items: center;
+    margin: 0 -16px;
     padding: 14px 16px;
+    background: rgba(6, 10, 14, 0.85);
 
     @include m768 {
+        margin: 0 -88px;
         padding: 18px 28px;
     }
 }
@@ -779,6 +786,9 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
 .lightbox__stage {
     width: min(1100px, 100%);
+    // Centered in the room left under the bar (auto margins collapse to 0
+    // when the dialog has to scroll).
+    margin-top: auto;
     max-height: 100%;
     min-height: 0;
     overflow: auto;
@@ -788,20 +798,18 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 // Desktops are 1100 x 620 mockups: as wide as the screen allows while the
 // whole picture still fits in the height.
 .lightbox__stage--wide {
-    // 120px for the bar and padding, 120px more for the install command.
-    width: min(1500px, 100%, calc((100vh - 240px) * 1.75));
+    // 120px for the bar and padding, 120px more for the install command;
+    // never narrower than 480px (short screens scroll instead).
+    width: min(1500px, 100%, max(480px, calc((100vh - 240px) * 1.75)));
 }
 
-// As wide as the preview above it (same widths as the stage), with the
-// Linux / macOS tabs centered over the command.
+// Its own width, not the preview's (which shrinks with the screen height),
+// with the Linux / macOS tabs centered over the command.
 .lightbox .lightbox__install {
     flex: 0 0 auto;
     width: min(1100px, 100%);
     max-width: none;
-
-    &--wide {
-        width: min(1500px, 100%, calc((100vh - 240px) * 1.75));
-    }
+    margin-bottom: auto;
 
     :deep(.install-cmd__tabs) {
         display: grid;
