@@ -12,18 +12,20 @@
             <div class="row wallpapers-grid">
                 <div v-for="(wallpaper, index) in wallpapers" :key="wallpaper.file" class="col-12 col-md-6 col-lg-4">
                     <div class="wallpaper-card">
-                        <img
-                            :src="`/wallpapers/thumbs/${wallpaper.thumb}`"
-                            :alt="t('wallpapersPage.previewAlt', { name: wallpaper.name })"
-                            loading="lazy"
-                            class="wallpaper-card__image"
-                            role="button"
-                            tabindex="0"
+                        <button
+                            type="button"
+                            class="wallpaper-card__trigger"
                             :aria-label="t('wallpapersPage.viewFull', { name: wallpaper.name })"
+                            aria-haspopup="dialog"
                             @click="openWallpaperLightbox(index)"
-                            @keydown.enter.prevent="openWallpaperLightbox(index)"
-                            @keydown.space.prevent="openWallpaperLightbox(index)"
                         >
+                            <img
+                                :src="`/wallpapers/thumbs/${wallpaper.thumb}`"
+                                :alt="t('wallpapersPage.previewAlt', { name: wallpaper.name })"
+                                loading="lazy"
+                                class="wallpaper-card__image"
+                            >
+                        </button>
 
                         <div class="wallpaper-card__footer">
                             <div class="wallpaper-card__meta">
@@ -48,7 +50,12 @@
 
         <div
             v-if="lightboxWallpaper"
+            ref="lightboxRoot"
             class="wallpaper-lightbox"
+            role="dialog"
+            aria-modal="true"
+            :aria-label="lightboxWallpaper.name"
+            tabindex="-1"
             @click.self="closeWallpaperLightbox"
         >
             <button
@@ -149,6 +156,9 @@ const lightboxWallpaper = computed(() => (
 function trackWallpaperDownload(wallpaper) {
     trackEvent('Download', { kind: 'wallpaper', file: wallpaper?.file });
 }
+
+const lightboxRoot = ref(null);
+useFocusTrap(lightboxRoot);
 
 function openWallpaperLightbox(index) {
     lightboxIndex.value = index;

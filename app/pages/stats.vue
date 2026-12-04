@@ -555,6 +555,8 @@ const currentPage = ref(1);
 
 const selectedTheme = ref(null);
 const detailModalRef = ref(null);
+// Tab stays in the detail; closing it returns focus to the row that opened it.
+useFocusTrap(detailModalRef);
 const copyMessage = ref('');
 
 const detailPaletteKeysLeft = COLOR_KEYS.slice(0, 8);

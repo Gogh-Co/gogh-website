@@ -98,7 +98,12 @@
 
         <div
             v-if="filterBackgroundVisible"
+            ref="backgroundDialog"
             class="background-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="wcsg-background-title"
+            tabindex="-1"
             @click.self="toggleFilterBackground(false)"
         >
             <button
@@ -111,7 +116,7 @@
             </button>
 
             <div class="background-lightbox__content">
-                <h3 class="background-lightbox__title">{{ t('wcsg.backgroundTitle') }}</h3>
+                <h3 id="wcsg-background-title" class="background-lightbox__title">{{ t('wcsg.backgroundTitle') }}</h3>
 
                 <div class="background-lightbox__grid">
                     <template v-for="item in themeBackgrounds" :key="item">
@@ -239,6 +244,9 @@ function toggleFilterBackground(force) {
 function clearSearchQuery() {
     searchQuery.value = ''
 }
+
+const backgroundDialog = ref(null)
+useFocusTrap(backgroundDialog)
 
 function onWindowKeydown(event) {
     if (event.key === 'Escape' && filterBackgroundVisible.value) {

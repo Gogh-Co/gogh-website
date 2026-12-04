@@ -124,7 +124,12 @@
     <Teleport to="body">
         <div
             v-if="colorFilterFieldMenuOpen"
+            ref="colorFieldDialog"
             class="color-filter-lightbox"
+            role="dialog"
+            aria-modal="true"
+            :aria-label="t('gallery.colorFilterAria')"
+            tabindex="-1"
             data-lenis-prevent
             @click.self="closeColorFilterFieldMenu"
         >
@@ -172,7 +177,12 @@
 
         <div
             v-if="colorFilterValueMenuOpen"
+            ref="colorValueDialog"
             class="background-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="gallery-color-filter-title"
+            tabindex="-1"
             data-lenis-prevent
             @click.self="closeColorFilterValueMenu"
         >
@@ -187,7 +197,7 @@
 
             <div class="background-lightbox__content">
                 <div class="background-lightbox__header">
-                    <h3 class="background-lightbox__title">{{ t('gallery.colorFilterTitle', colorFilterFieldLabel) }}</h3>
+                    <h3 id="gallery-color-filter-title" class="background-lightbox__title">{{ t('gallery.colorFilterTitle', colorFilterFieldLabel) }}</h3>
 
                     <div class="background-lightbox__sort" role="group" :aria-label="t('gallery.sortSwatches')">
                         <ButtonFilter :active="colorFilterValueSortMode === 'color'" @click="setColorFilterValueSortMode('color')">
@@ -360,6 +370,11 @@ function onScroll() {
         requestAnimationFrame(updateStuck);
     }
 }
+
+const colorFieldDialog = ref(null);
+const colorValueDialog = ref(null);
+useFocusTrap(colorFieldDialog);
+useFocusTrap(colorValueDialog);
 
 function onKeydown(event) {
     if (event.key !== 'Escape') {

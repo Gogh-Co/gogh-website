@@ -62,8 +62,8 @@
         banner's own small box instead of covering the viewport.
     -->
     <Teleport to="body">
-        <div v-if="helpOpen" class="persistence-banner__lightbox" @click.self="helpOpen = false">
-            <div class="persistence-banner__lightbox-content" role="dialog" aria-modal="true" aria-labelledby="persistence-help-title">
+        <div v-if="helpOpen" class="persistence-banner__lightbox" @click.self="helpOpen = false" @keydown.esc="helpOpen = false">
+            <div ref="helpDialog" class="persistence-banner__lightbox-content" role="dialog" aria-modal="true" aria-labelledby="persistence-help-title" tabindex="-1">
                 <button
                     type="button"
                     class="persistence-banner__lightbox-close"
@@ -93,6 +93,8 @@ const DISMISSED_STORAGE_KEY = 'gogh-persistence-banner-dismissed';
 const { user, login } = useAuth();
 const { mergeAfterLogin } = useFavorites();
 const helpOpen = ref(false);
+const helpDialog = ref(null);
+useFocusTrap(helpDialog);
 const dismissed = ref(false);
 const pending = ref(false);
 // Fixed to the bottom of the screen: it waits until the first screen (the

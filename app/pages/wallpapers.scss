@@ -19,6 +19,20 @@
     background: #ffffff;
 }
 
+// The thumbnail opens the lightbox: a real button around the image.
+.wallpaper-card__trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -4px;
+    }
+}
+
 .wallpaper-card__image {
     display: block;
     width: 100%;

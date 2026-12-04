@@ -77,6 +77,7 @@
         <Transition name="lightbox">
             <div
                 v-if="lightboxTheme"
+                ref="lightboxRoot"
                 class="lightbox"
                 role="dialog"
                 aria-modal="true"
@@ -290,6 +291,8 @@ watch(sentinel, (element) => {
 const lightboxIndex = ref(null);
 const lightboxDirection = ref('next');
 const lightboxCloseButton = ref(null);
+const lightboxRoot = ref(null);
+useFocusTrap(lightboxRoot);
 const lightboxTheme = computed(() => (lightboxIndex.value === null ? null : filteredThemes.value[lightboxIndex.value] ?? null));
 const lightboxName = computed(() => getThemeDisplayName(lightboxTheme.value));
 let lightboxOpener = null;

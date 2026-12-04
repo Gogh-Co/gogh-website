@@ -284,7 +284,8 @@ function onRandomKeydown(event) {
     if (event.target instanceof Element && event.target.closest(RANDOM_KEY_OWNERS)) {
         return;
     }
-    if (document.querySelector('[aria-modal="true"], .color-filter-lightbox')) {
+    // Any open overlay owns the keyboard (lightboxes, the color filter, menus).
+    if (document.querySelector('[aria-modal="true"], [role="dialog"], dialog[open], .color-filter-lightbox')) {
         return;
     }
     event.preventDefault();
