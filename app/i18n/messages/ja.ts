@@ -597,6 +597,7 @@ export default {
         session: 'シェルの一日',
         fullscreen: '全画面',
         openTheme: 'テーマページ',
+        variants: 'バリエーション',
         close: '全画面プレビューを閉じる',
         previous: '前のテーマ',
         next: '次のテーマ',

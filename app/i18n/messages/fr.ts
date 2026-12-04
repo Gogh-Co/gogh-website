@@ -599,6 +599,7 @@ export default {
         session: 'Une journée dans le shell',
         fullscreen: 'Plein écran',
         openTheme: 'Page du thème',
+        variants: 'Variantes',
         close: 'Fermer l’aperçu plein écran',
         previous: 'Thème précédent',
         next: 'Thème suivant',

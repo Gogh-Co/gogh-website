@@ -20,43 +20,61 @@
                 </NuxtLink>
             </nav>
 
-            <!-- Same toolbar as the home gallery, minus its Compact / Detailed view. -->
-            <GalleryToolbar :filters="filters" @rewind="scrollToTabs" />
+            <!-- Variants: one theme in every preview kind. -->
+            <template v-if="isVariants">
+                <div v-if="variantTheme" class="previews-page__variants-head">
+                    <h2 class="previews-page__variants-name">{{ variantName }}</h2>
+                    <NuxtLink class="previews-page__tab" :to="themePagePath(variantName)">{{ t('previewsPage.openTheme') }}</NuxtLink>
+                </div>
+                <p v-else-if="error" class="previews-page__status">{{ t('common.fetchThemesError') }}</p>
+                <p v-else-if="data" class="previews-page__status">{{ t('generator.noThemes') }}</p>
+            </template>
 
-            <p v-if="data" class="previews-page__count" aria-live="polite">
+            <!-- Same toolbar as the home gallery, minus its Compact / Detailed view. -->
+            <GalleryToolbar v-if="!isVariants" :filters="filters" @rewind="scrollToTabs" />
+
+            <p v-if="data && !isVariants" class="previews-page__count" aria-live="polite">
                 {{ t('common.themesCount', { count: filteredThemes.length }) }}
                 <span v-if="filteredThemes.length !== themes.length">{{ t('gallery.ofTotal', { total: themes.length }) }}</span>
             </p>
 
-            <p v-if="error" class="previews-page__status">{{ t('common.fetchThemesError') }}</p>
-            <p v-else-if="data && filter && !filteredThemes.length" class="previews-page__status">{{ t('generator.noThemes') }}</p>
+            <template v-if="!isVariants">
+                <p v-if="error" class="previews-page__status">{{ t('common.fetchThemesError') }}</p>
+                <p v-else-if="data && filter && !filteredThemes.length" class="previews-page__status">{{ t('generator.noThemes') }}</p>
+            </template>
 
             <!-- Switching tabs slides the old gallery out and the new one in,
                  from the side the new tab sits on. -->
             <Transition :name="`previews-slide-${direction}`" mode="out-in">
             <div :key="kind.id" class="previews-page__grid" :class="{ 'previews-page__grid--wide': kind.wide }">
-                <div v-for="(theme, index) in visibleThemes" :key="getThemeDisplayName(theme)" class="shot" :style="{ '--i': index % BATCH }">
+                <div v-for="(item, index) in visibleItems" :key="itemKey(item)" class="shot" :style="{ '--i': index % BATCH }">
                     <!-- Picture only: the live preview can't be focused or clicked. -->
                     <div class="shot__stage" aria-hidden="true" inert>
-                        <component :is="kind.component" :theme="theme" v-bind="kind.props" />
+                        <component :is="item.kind.component" :theme="item.theme" v-bind="item.kind.props" />
                     </div>
                     <!-- Shown on hover or keyboard focus; always on touch screens. -->
                     <div class="shot__overlay">
-                        <span class="shot__name">{{ getThemeDisplayName(theme) }}</span>
-                        <div class="shot__actions">
-                            <button
-                                type="button"
-                                class="shot__action"
-                                :aria-label="`${t('previewsPage.fullscreen')}: ${getThemeDisplayName(theme)}`"
-                                @click="openLightbox(index, $event)"
-                            >
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h7v2H5v5H3zm11 0h7v7h-2V5h-5zM3 14h2v5h5v2H3zm16 0h2v7h-7v-2h5z" /></svg>
-                                {{ t('previewsPage.fullscreen') }}
-                            </button>
+                        <!-- Covers the card: a click anywhere but the actions opens the lightbox. -->
+                        <button
+                            type="button"
+                            class="shot__open"
+                            :aria-label="`${t('previewsPage.fullscreen')}: ${itemLabel(item)}`"
+                            @click="openLightbox(index, $event)"
+                        ></button>
+                        <span class="shot__name">{{ itemLabel(item) }}</span>
+                        <div v-if="!isVariants" class="shot__actions">
                             <NuxtLink
                                 class="shot__action"
-                                :to="themePagePath(getThemeDisplayName(theme))"
-                                :aria-label="t('common.themePage', { name: getThemeDisplayName(theme) })"
+                                :to="variantsPath(item.theme)"
+                                :aria-label="`${t('previewsPage.variants')}: ${getThemeDisplayName(item.theme)}`"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h8v8h-8zm2 2v4h4v-4z" /></svg>
+                                {{ t('previewsPage.variants') }}
+                            </NuxtLink>
+                            <NuxtLink
+                                class="shot__action"
+                                :to="themePagePath(getThemeDisplayName(item.theme))"
+                                :aria-label="t('common.themePage', { name: getThemeDisplayName(item.theme) })"
                             >
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2" /></svg>
                                 {{ t('previewsPage.openTheme') }}
@@ -67,7 +85,7 @@
             </div>
             </Transition>
 
-            <p v-if="!error && (!data || visibleCount < filteredThemes.length)" ref="sentinel" class="previews-page__status">
+            <p v-if="!error && (!data || visibleCount < items.length)" ref="sentinel" class="previews-page__status">
                 {{ t('gallery.loaderLoading') }}
             </p>
         </div>
@@ -85,8 +103,11 @@
                 @click.self="closeLightbox"
             >
                 <header class="lightbox__bar">
-                    <span class="lightbox__name">{{ lightboxName }}</span>
-                    <span class="lightbox__count">{{ lightboxIndex + 1 }} / {{ filteredThemes.length }}</span>
+                    <span class="lightbox__name">{{ itemLabel(lightboxItem) }}</span>
+                    <span class="lightbox__count">{{ lightboxIndex + 1 }} / {{ items.length }}</span>
+                    <NuxtLink v-if="!isVariants" class="lightbox__btn" :to="variantsPath(lightboxTheme)">
+                        {{ t('previewsPage.variants') }}
+                    </NuxtLink>
                     <NuxtLink class="lightbox__btn" :to="themePagePath(lightboxName)">
                         {{ t('previewsPage.openTheme') }}
                     </NuxtLink>
@@ -108,14 +129,14 @@
                 <Transition :name="`lightbox-step-${lightboxDirection}`" mode="out-in">
                     <!-- data-lenis-prevent: a tall preview scrolls here, not the page. -->
                     <div
-                        :key="lightboxName"
+                        :key="itemKey(lightboxItem)"
                         class="lightbox__stage"
-                        :class="{ 'lightbox__stage--wide': kind.wide }"
+                        :class="{ 'lightbox__stage--wide': lightboxKind.wide }"
                         data-lenis-prevent
                         @click.self="closeLightbox"
                     >
                         <div class="lightbox__frame" inert>
-                            <component :is="kind.component" :theme="lightboxTheme" v-bind="kind.props" />
+                            <component :is="lightboxKind.component" :theme="lightboxTheme" v-bind="lightboxKind.props" />
                         </div>
                     </div>
                 </Transition>
@@ -155,6 +176,8 @@ const KINDS = [
     { id: 'quickshell', label: 'previews.quickshell.title', component: markRaw(QuickshellPreview), wide: true },
     { id: 'session', label: 'previewsPage.session', component: markRaw(SessionPoster), wide: true },
 ];
+// /previews/variants/?theme=<slug>: not a tab, one theme in every kind above.
+const VARIANTS = { id: 'variants', label: 'previewsPage.variants', wide: true };
 const BATCH = 24;
 
 // One page instance for every tab, so switching tabs keeps the filters and
@@ -162,30 +185,14 @@ const BATCH = 24;
 definePageMeta({ key: 'previews' });
 
 const route = useRoute();
-const requested = computed(() => KINDS.find((item) => item.id === (route.params.kind || 'palette')));
+const requested = computed(() => [...KINDS, VARIANTS].find((item) => item.id === (route.params.kind || 'palette')));
 if (!requested.value) {
     throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true });
 }
 const kind = computed(() => requested.value ?? KINDS[0]);
+const isVariants = computed(() => kind.value === VARIANTS);
 
 const { t } = useI18n();
-const title = () => t('meta.previewsTitle', { kind: t(kind.value.label) });
-const description = () => t('meta.previewsDescription');
-const pageUrl = computed(() => canonicalUrl(`/previews/${kind.value.id}/`));
-
-useSeoMeta({
-    title,
-    description,
-    ogTitle: title,
-    ogDescription: description,
-    ogUrl: pageUrl,
-    twitterTitle: title,
-    twitterDescription: description,
-});
-useHead({
-    link: [{ rel: 'canonical', href: pageUrl }],
-});
-
 // Browser only: the full ~1,200-theme list is too big for every page's payload.
 const { data, error } = useLazyAsyncData('previews-themes', async () => (await fetchThemeList())
     .filter((theme) => getThemeDisplayName(theme))
@@ -208,16 +215,55 @@ const pageContentStyle = computed(() => (pageTheme.value === 'dark'
     }
     : { '--site-background': '#EFEBE3', '--site-foreground': '#0d1926' }));
 
+// What the grid shows: every filtered theme in the tab's kind, or on the
+// variants page one theme in every kind.
+const variantTheme = computed(() => {
+    const slug = String(route.query.theme || '').toLowerCase();
+    return isVariants.value && slug ? themes.value.find((theme) => themeSlug(getThemeDisplayName(theme)) === slug) ?? null : null;
+});
+const variantName = computed(() => getThemeDisplayName(variantTheme.value));
+const items = computed(() => {
+    if (isVariants.value) {
+        return variantTheme.value ? KINDS.map((item) => ({ theme: variantTheme.value, kind: item })) : [];
+    }
+    return filteredThemes.value.map((theme) => ({ theme, kind: kind.value }));
+});
+// After variantName: the title names the theme on the variants page.
+const title = () => t('meta.previewsTitle', {
+    kind: isVariants.value ? [variantName.value, t(VARIANTS.label)].filter(Boolean).join(' · ') : t(kind.value.label),
+});
+const description = () => t('meta.previewsDescription');
+const pageUrl = computed(() => canonicalUrl(`/previews/${kind.value.id}/`));
+
+useSeoMeta({
+    title,
+    description,
+    ogTitle: title,
+    ogDescription: description,
+    ogUrl: pageUrl,
+    twitterTitle: title,
+    twitterDescription: description,
+    // One page per theme behind a query string: the theme page is the one to index.
+    robots: () => (isVariants.value ? 'noindex' : undefined),
+});
+useHead({
+    link: [{ rel: 'canonical', href: pageUrl }],
+});
+
+const itemLabel = (item) => (isVariants.value ? t(item.kind.label) : getThemeDisplayName(item.theme));
+const itemKey = (item) => `${item.kind.id}:${getThemeDisplayName(item.theme)}`;
+const variantsPath = (theme) => ({ path: '/previews/variants/', query: { theme: themeSlug(getThemeDisplayName(theme)) } });
+
 // Infinite scroll: one batch more each time the status line nears the viewport.
 const visibleCount = ref(BATCH);
-const visibleThemes = computed(() => filteredThemes.value.slice(0, visibleCount.value));
+const visibleItems = computed(() => items.value.slice(0, visibleCount.value));
 const sentinel = ref(null);
 let observer = null;
 let inView = false;
 let timer = null;
 
 function loadMore() {
-    if (timer || visibleCount.value >= filteredThemes.value.length) {
+    if (timer || visibleCount.value >= items.value.length) {
         return;
     }
     visibleCount.value += BATCH;
@@ -256,7 +302,10 @@ let tabsObserver = null;
 
 function moveIndicator() {
     const active = tabsEl.value?.querySelector('.is-active');
-    if (active) {
+    if (!active) {
+        // The variants page has no tab of its own.
+        indicatorStyle.value = { ...indicatorStyle.value, opacity: 0 };
+    } else {
         indicatorStyle.value = {
             width: `${active.offsetWidth}px`,
             height: `${active.offsetHeight}px`,
@@ -293,7 +342,9 @@ const lightboxDirection = ref('next');
 const lightboxCloseButton = ref(null);
 const lightboxRoot = ref(null);
 useFocusTrap(lightboxRoot);
-const lightboxTheme = computed(() => (lightboxIndex.value === null ? null : filteredThemes.value[lightboxIndex.value] ?? null));
+const lightboxItem = computed(() => (lightboxIndex.value === null ? null : items.value[lightboxIndex.value] ?? null));
+const lightboxTheme = computed(() => lightboxItem.value?.theme ?? null);
+const lightboxKind = computed(() => lightboxItem.value?.kind ?? kind.value);
 const lightboxName = computed(() => getThemeDisplayName(lightboxTheme.value));
 let lightboxOpener = null;
 
@@ -320,7 +371,7 @@ function closeLightbox() {
 }
 
 function stepLightbox(step) {
-    const total = filteredThemes.value.length;
+    const total = items.value.length;
     if (lightboxIndex.value === null || !total) {
         return;
     }
@@ -348,6 +399,8 @@ watch(lightboxTheme, (theme) => {
         closeLightbox();
     }
 });
+// The lightbox's Variants link stays on this page instance: close it there.
+watch(() => route.fullPath, closeLightbox);
 
 onMounted(() => window.addEventListener('keydown', onLightboxKeydown));
 
@@ -574,7 +627,32 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
 }
 
+// The card's click target, under the name and the actions.
+.shot__open {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -4px;
+    }
+}
+
+.shot__actions {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
 .shot__name {
+    position: relative;
+    pointer-events: none;
     font-family: $font_mono;
     font-size: 1.5rem;
     letter-spacing: 0.04em;
@@ -586,13 +664,6 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     @media (hover: none) {
         transform: none;
     }
-}
-
-.shot__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
 }
 
 .shot__action {
@@ -609,7 +680,6 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     letter-spacing: 0.06em;
     text-decoration: none;
     text-transform: uppercase;
-    cursor: pointer;
     transform: translateY(14px);
     transition: transform 0.5s $ease-out, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 
@@ -629,6 +699,22 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
         color: #0d1926;
         outline: none;
     }
+}
+
+.previews-page__variants-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 24px;
+}
+
+// Doubled up to beat the site-wide heading margins.
+.previews-page .previews-page__variants-name {
+    margin: 0;
+    font-family: $font_mono;
+    font-size: 2.4rem;
 }
 
 .shot:hover,
@@ -683,6 +769,8 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     flex: 0 0 auto;
     align-self: stretch;
     display: flex;
+    // Two links and Close: on a phone the buttons drop under the name.
+    flex-wrap: wrap;
     gap: 12px;
     align-items: center;
     margin: 0 -16px;

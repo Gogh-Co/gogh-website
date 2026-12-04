@@ -608,6 +608,7 @@ export default {
         session: 'يوم في الطرفية',
         fullscreen: 'ملء الشاشة',
         openTheme: 'صفحة السمة',
+        variants: 'الأنماط',
         close: 'إغلاق المعاينة بملء الشاشة',
         previous: 'السمة السابقة',
         next: 'السمة التالية',

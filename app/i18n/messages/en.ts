@@ -613,6 +613,7 @@ export default {
         session: 'A day in the shell',
         fullscreen: 'Full screen',
         openTheme: 'Theme page',
+        variants: 'Variants',
         close: 'Close full screen preview',
         previous: 'Previous theme',
         next: 'Next theme',

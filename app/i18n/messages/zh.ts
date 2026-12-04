@@ -597,6 +597,7 @@ export default {
         session: '终端里的一天',
         fullscreen: '全屏',
         openTheme: '主题页面',
+        variants: '变体',
         close: '关闭全屏预览',
         previous: '上一个主题',
         next: '下一个主题',

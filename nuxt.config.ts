@@ -170,6 +170,8 @@ export default defineNuxtConfig({
         // The header's only link to them sits in a v-if submenu, so the
         // crawler would never find them.
         ...PREVIEW_ROUTES,
+        // Reached with ?theme=<slug>; kept out of PREVIEW_ROUTES (the sitemap).
+        '/previews/variants/',
         ...(await themePageRoutes()),
       ]
     },

@@ -597,6 +597,7 @@ export default {
         session: 'Sehari di shell',
         fullscreen: 'Layar penuh',
         openTheme: 'Halaman tema',
+        variants: 'Varian',
         close: 'Tutup pratinjau layar penuh',
         previous: 'Tema sebelumnya',
         next: 'Tema berikutnya',

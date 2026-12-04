@@ -600,6 +600,7 @@ export default {
         session: 'Ein Tag in der Shell',
         fullscreen: 'Vollbild',
         openTheme: 'Theme-Seite',
+        variants: 'Varianten',
         close: 'Vollbildvorschau schließen',
         previous: 'Vorheriges Theme',
         next: 'Nächstes Theme',
