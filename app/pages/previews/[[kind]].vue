@@ -119,6 +119,9 @@
                     </div>
                 </Transition>
 
+                <!-- Install command for the theme on screen; follows the arrows. -->
+                <InstallCommand class="lightbox__install" :class="{ 'lightbox__install--wide': kind.wide }" tone="solid" :theme-name="lightboxName" place="previews-lightbox" />
+
                 <button type="button" class="lightbox__arrow lightbox__arrow--next" :aria-label="t('previewsPage.next')" @click="stepLightbox(1)">
                     &#8250;
                 </button>
@@ -131,6 +134,7 @@
 import { markRaw } from 'vue';
 import Header from '@/components/Header/Header.vue';
 import GalleryToolbar from '@/components/Gallery/GalleryToolbar.vue';
+import InstallCommand from '@/components/Home/InstallCommand.vue';
 import PreviewTerminal from '@/components/Terminal/PreviewTerminal.vue';
 import HomePreviewTerminal from '@/components/Terminal/HomePreviewTerminal.vue';
 import CodePreviewTerminal from '@/components/Terminal/CodePreviewTerminal.vue';
@@ -651,6 +655,9 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 2000;
     inset: 0;
     display: flex;
+    // Preview above, install command below; the stage shrinks to fit.
+    flex-direction: column;
+    gap: 16px;
     align-items: center;
     justify-content: center;
     padding: 72px 16px 24px;
@@ -770,6 +777,7 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 .lightbox__stage {
     width: min(1100px, 100%);
     max-height: 100%;
+    min-height: 0;
     overflow: auto;
     overscroll-behavior: contain;
 }
@@ -777,7 +785,26 @@ $ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 // Desktops are 1100 x 620 mockups: as wide as the screen allows while the
 // whole picture still fits in the height.
 .lightbox__stage--wide {
-    width: min(1500px, 100%, calc((100vh - 120px) * 1.75));
+    // 120px for the bar and padding, 120px more for the install command.
+    width: min(1500px, 100%, calc((100vh - 240px) * 1.75));
+}
+
+// As wide as the preview above it (same widths as the stage), with the
+// Linux / macOS tabs centered over the command.
+.lightbox .lightbox__install {
+    flex: 0 0 auto;
+    width: min(1100px, 100%);
+    max-width: none;
+
+    &--wide {
+        width: min(1500px, 100%, calc((100vh - 240px) * 1.75));
+    }
+
+    :deep(.install-cmd__tabs) {
+        display: grid;
+        width: fit-content;
+        margin: 0 auto 10px;
+    }
 }
 
 .lightbox__frame {
