@@ -32,6 +32,8 @@ export default {
         },
         fetchThemesError: 'Could not fetch theme data from GitHub.',
         notAvailable: 'n/a',
+        showMore: 'Show more',
+        shownOf: '{shown} of {total}',
     },
 
     language: {

@@ -90,11 +90,21 @@
             </div>
 
             <div class="row">
-                <template v-for="(theme, index) in filteredThemes" :key="index">
+                <template v-for="(theme, index) in visibleThemes" :key="index">
                         <div class="col-sm-6 col-md-6 col-lg-4 col-xl-3">
                             <WcsgThemeCard :theme="theme" />
                         </div>
                 </template>
+            </div>
+
+            <!-- Cards mount in pages: every theme at once is ~190k elements. -->
+            <div v-if="filteredThemes.length" class="wcsg-more">
+                <p class="wcsg-more__count" aria-live="polite">
+                    {{ t('common.shownOf', { shown: visibleThemes.length, total: filteredThemes.length }) }}
+                </p>
+                <ButtonFilter v-if="visibleThemes.length < filteredThemes.length" @click="themeLimit += THEME_PAGE">
+                    {{ t('common.showMore') }}
+                </ButtonFilter>
             </div>
         </div>
 
@@ -141,7 +151,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import Header from '@/components/Header/Header.vue'
 import WcsgThemeCard from '@/components/Wcsg/WcsgThemeCard.vue'
 import ButtonFilter from '@/components/Buttons/ButtonFilter.vue'
@@ -291,6 +301,11 @@ const filteredThemes = computed(() => {
         return (theme.background || '').toLowerCase() === filter.value
     })
 })
+
+const THEME_PAGE = 24
+const themeLimit = ref(THEME_PAGE)
+const visibleThemes = computed(() => filteredThemes.value.slice(0, themeLimit.value))
+watch([filter, searchQuery], () => { themeLimit.value = THEME_PAGE })
 
 onMounted(() => {
   // raw.githubusercontent.com serves text/plain, so parse it here.

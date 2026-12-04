@@ -349,3 +349,15 @@
 .wcsg-download-row {
     text-align: center;
 }
+
+.wcsg-more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0 40px;
+
+    &__count {
+        margin: 0;
+    }
+}

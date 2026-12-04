@@ -27,6 +27,8 @@ export default {
         },
         fetchThemesError: 'GitHub からテーマデータを取得できませんでした。',
         notAvailable: 'なし',
+        showMore: 'さらに表示',
+        shownOf: '{total} 件中 {shown} 件',
     },
 
     language: {

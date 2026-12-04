@@ -27,6 +27,8 @@ export default {
         },
         fetchThemesError: '无法从 GitHub 获取主题数据。',
         notAvailable: '无',
+        showMore: '显示更多',
+        shownOf: '{shown} / {total}',
     },
 
     language: {

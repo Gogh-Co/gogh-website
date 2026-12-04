@@ -357,7 +357,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="entry in allColorUsage" :key="entry.value">
+                                <tr v-for="entry in visibleColorUsage" :key="entry.value">
                                     <td>
                                         <span class="color-swatch" :style="{ backgroundColor: entry.value }"></span>
                                     </td>
@@ -368,6 +368,14 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+
+                    <!-- Rows mount in pages: every color at once is tens of thousands of elements. -->
+                    <div class="table-footer">
+                        <span class="table-footer__count" aria-live="polite">{{ t('common.shownOf', { shown: visibleColorUsage.length, total: allColorUsage.length }) }}</span>
+                        <Button v-if="visibleColorUsage.length < allColorUsage.length" class="btn" type="button" @click="colorLimit += COLOR_PAGE">
+                            {{ t('common.showMore') }}
+                        </Button>
                     </div>
                 </div>
             </template>
@@ -554,6 +562,8 @@ const duplicatesFilter = ref('all');
 const sortBy = ref('name-asc');
 const pageSize = ref(25);
 const currentPage = ref(1);
+const COLOR_PAGE = 100;
+const colorLimit = ref(COLOR_PAGE);
 
 const selectedTheme = ref(null);
 const detailModalRef = ref(null);
@@ -806,6 +816,7 @@ const allColorUsage = computed(() => {
         }))
         .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
 });
+const visibleColorUsage = computed(() => allColorUsage.value.slice(0, colorLimit.value));
 
 const backgroundClassCounts = computed(() => {
     const light = themes.value.filter((theme) => theme.backgroundClass === 'light').length;

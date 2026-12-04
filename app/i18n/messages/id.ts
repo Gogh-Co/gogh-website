@@ -27,6 +27,8 @@ export default {
         },
         fetchThemesError: 'Tidak dapat mengambil data tema dari GitHub.',
         notAvailable: 't/a',
+        showMore: 'Tampilkan lebih banyak',
+        shownOf: '{shown} dari {total}',
     },
 
     language: {

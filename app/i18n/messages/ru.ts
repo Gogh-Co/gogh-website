@@ -30,6 +30,8 @@ export default {
         },
         fetchThemesError: 'Не удалось загрузить темы с GitHub.',
         notAvailable: 'н/д',
+        showMore: 'Показать ещё',
+        shownOf: '{shown} из {total}',
     },
 
     language: {

@@ -28,6 +28,8 @@ export default {
         },
         fetchThemesError: 'Não foi possível obter os temas do GitHub.',
         notAvailable: 'n/d',
+        showMore: 'Mostrar mais',
+        shownOf: '{shown} de {total}',
     },
 
     language: {

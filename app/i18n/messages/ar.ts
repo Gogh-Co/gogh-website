@@ -33,6 +33,8 @@ export default {
         },
         fetchThemesError: 'تعذّر جلب بيانات السمات من GitHub.',
         notAvailable: 'غير متاح',
+        showMore: 'عرض المزيد',
+        shownOf: '{shown} من {total}',
     },
 
     language: {
