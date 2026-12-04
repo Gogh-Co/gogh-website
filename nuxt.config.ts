@@ -110,6 +110,9 @@ export default defineNuxtConfig({
 
   vite: {
     build: {
+      // Never base64 fonts into the CSS: each subset (math, symbols, greek...)
+      // is only fetched when a page shows its characters.
+      assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
       modulePreload: {
         polyfill: false,
       },
@@ -132,7 +135,9 @@ export default defineNuxtConfig({
     css: {
       preprocessorOptions: {
         scss: {
-          silenceDeprecations: ['legacy-js-api'],
+          // 'import': Bootstrap 5's Sass sources only work through @import (see _bootstrap.scss).
+          silenceDeprecations: ['legacy-js-api', 'import'],
+          quietDeps: true,
         },
       },
     },
@@ -149,6 +154,9 @@ export default defineNuxtConfig({
         ...(nitroConfig.prerender.routes ?? []),
         '/sitemap.xml',
         '/themes',
+        // Its only link sits in the header's v-if submenu, so the crawler
+        // never finds it; its own tabs then lead to every /previews/<kind>/.
+        '/previews/',
         ...(await themePageRoutes()),
       ]
     },

@@ -226,16 +226,15 @@ const heroStyle = computed(() => ({
     '--hero-cursor': safeHex(props.theme.cursor) || foreground.value,
 }));
 
-// The same reveal as the home hero. Everything stays hidden until the page
-// is interactive. Then a soft field of bits surfaces from the background
-// around the name (CodeReveal's intro) and, out of it, each word comes up
-// already written in bits: out of focus and faint, it sharpens in place and
-// its letters settle one by one. The meta line decodes alongside; the
-// swatches, the install command and the footer follow, timed
-// from that same moment. If the page takes too long to become interactive,
-// CSS shows it all as plain text on its own; then there is no decode, so
-// real text is never swapped for bits.
-// Word N surfaces at 150ms + N * 180ms (see .is-ready CSS).
+// The same reveal as the home hero. The name is painted with the first frame
+// (it is the page's Largest Contentful Paint): out of focus and faint, each
+// word sharpens in place on its own (CSS, .theme-hero__word). If the page
+// becomes interactive while they are still surfacing, a soft field of bits
+// rises around the name (CodeReveal's intro), the words turn to bits and
+// their letters settle one by one. The meta line decodes alongside; the
+// swatches, the install command and the footer follow, timed from that same
+// moment. Once a word has settled it is never swapped for bits again.
+// Word N surfaces at N * 180ms (see .theme-hero__word CSS).
 const TITLE_DECODE = { delay: 700, stagger: 180, duration: 1100 };
 // 'waiting' | 'ready' (intro + decode) | 'shown' (already visible as text)
 const reveal = ref('waiting');
@@ -243,11 +242,12 @@ let releaseWords = null;
 
 onMounted(() => {
     const reduced = prefersReducedMotion();
-    const alreadyShown = !!title.value && parseFloat(getComputedStyle(title.value).opacity) > 0.01;
+    const words = [...(title.value?.querySelectorAll('.theme-hero__word') ?? [])];
+    const alreadyShown = !words.some((word) => word.getAnimations?.().some((animation) => animation.playState === 'running'));
     if (alreadyShown) {
         reveal.value = 'shown';
     } else if (!reduced) {
-        releaseWords = decodeWords([...(title.value?.querySelectorAll('.theme-hero__word') ?? [])], TITLE_DECODE);
+        releaseWords = decodeWords(words, TITLE_DECODE);
         binaryDecode(eyebrow.value, { delay: 450, duration: 900, order: 'random', rate: 70 });
     }
     if (!alreadyShown) {
@@ -423,7 +423,6 @@ onBeforeUnmount(() => {
     line-height: 0.88;
     letter-spacing: -0.045em;
     overflow-wrap: anywhere;
-    opacity: 0;
 }
 
 // The link takes over the heading's line layout; on hover the name warms
@@ -449,45 +448,26 @@ onBeforeUnmount(() => {
     }
 }
 
-// Name and meta line: hidden until the page is interactive (.is-ready).
-.theme-hero__eyebrow,
-.theme-hero__title {
-    // Safety net: if the page is not interactive by then, show them as text.
+// Meta line: hidden until the page is interactive (.is-ready).
+.theme-hero__eyebrow {
+    // Safety net: if the page is not interactive by then, show it as text.
     animation: fade-in 0.6s ease 1.4s forwards;
 }
 
-// Interactive in time: the meta line fades in while it decodes, and each
-// word of the name surfaces from the background on its own: out of focus,
-// faint and a touch large, it sharpens where it stands while still written
-// in bits (see onMounted). No rise.
-.is-ready {
-    .theme-hero__eyebrow {
-        animation: fade-in 0.9s ease 0.1s forwards;
-    }
-
-    .theme-hero__title {
-        animation: none;
-        opacity: 1;
-    }
-
-    .theme-hero__word {
-        animation: word-surface 1.5s $ease_out_expo calc(150ms + var(--i) * 180ms) both;
-    }
+// Interactive in time: the meta line fades in while it decodes.
+.is-ready .theme-hero__eyebrow {
+    animation: fade-in 0.9s ease 0.1s forwards;
 }
 
-// The safety net already showed them (.is-shown): keep them, no decode.
-.is-shown {
-    .theme-hero__eyebrow,
-    .theme-hero__title {
-        animation: none;
-        opacity: 1;
-    }
+// The name had already settled (.is-shown): show the meta line, no decode.
+.is-shown .theme-hero__eyebrow {
+    animation: none;
+    opacity: 1;
 }
 
-// Without JavaScript there is no reveal: show them as they are.
+// Without JavaScript there is no reveal: show it as it is.
 @media (scripting: none) {
-    .theme-hero__eyebrow,
-    .theme-hero__title {
+    .theme-hero__eyebrow {
         animation: none;
         opacity: 1;
     }
@@ -505,6 +485,10 @@ onBeforeUnmount(() => {
     display: inline-flex;
     justify-content: center;
     white-space: nowrap;
+    // Surfaces from the first paint, with or without JavaScript: out of
+    // focus, faint and a touch large, it sharpens where it stands. Never from
+    // opacity 0, so the name counts as painted right away (LCP). No rise.
+    animation: word-surface 1.5s $ease_out_expo calc(var(--i) * 180ms) both;
 }
 
 .theme-hero__swatches {
@@ -791,13 +775,13 @@ onBeforeUnmount(() => {
 
 @keyframes word-surface {
     from {
-        opacity: 0;
+        opacity: 0.3;
         filter: blur(0.07em);
         transform: scale(1.05);
     }
 
     35% {
-        opacity: 0.55;
+        opacity: 0.6;
     }
 
     to {
@@ -842,12 +826,6 @@ onBeforeUnmount(() => {
     to {
         opacity: 1;
         transform: scaleY(1);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .is-ready .theme-hero__word {
-        animation: fade-in 0.6s ease both;
     }
 }
 

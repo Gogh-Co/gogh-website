@@ -198,31 +198,31 @@ watch(activeThemeName, () => {
     }
 });
 
-// "Gogh" and "terminal schemes" stay hidden until the page is interactive.
-// Then a soft field of bits surfaces from the code wall around the title
-// (CodeReveal's intro) and, out of it, each word comes up already written in
-// bits: out of focus and faint, it sharpens in place, and once it is clear
-// its letters settle one by one, in no particular order. The install
+// "Gogh" and "terminal schemes" are painted with the first frame (they are
+// the page's Largest Contentful Paint): out of focus and faint, each word
+// sharpens in place on its own (CSS, .hero__word). If the page becomes
+// interactive while they are still surfacing, a soft field of bits rises from
+// the code wall around the title (CodeReveal's intro), the words turn to bits
+// and their letters settle one by one, in no particular order; the install
 // command, the buttons and the footer follow, timed from that same moment.
-// If the page takes too long to become interactive, CSS shows the title as
-// plain text on its own; then there is no decode, so real text is never
-// swapped for bits.
+// Once a word has settled it is never swapped for bits again.
 const title = ref(null);
 // 'waiting' | 'ready' (intro + decode) | 'shown' (already visible as text)
 const reveal = ref('waiting');
-// Each word starts decoding once it is mostly in focus (see .is-ready CSS:
-// word N surfaces at 150ms + N * 180ms).
+// Word N surfaces at N * 180ms (see .hero__word CSS).
 const TITLE_DECODE = { delay: 700, stagger: 180, duration: 1100 };
 let releaseWords = null;
 
 function revealTitle() {
-    if (title.value && parseFloat(getComputedStyle(title.value).opacity) > 0.01) {
+    // Word by word (the heading also holds visually hidden text).
+    const words = [...(title.value?.querySelectorAll('.hero__word') ?? [])];
+    const surfacing = words.some((word) => word.getAnimations?.().some((animation) => animation.playState === 'running'));
+    if (!surfacing) {
         reveal.value = 'shown';
         return;
     }
     if (!prefersReducedMotion()) {
-        // Word by word (the heading also holds visually hidden text).
-        releaseWords = decodeWords([...(title.value?.querySelectorAll('.hero__word') ?? [])], TITLE_DECODE);
+        releaseWords = decodeWords(words, TITLE_DECODE);
     }
     reveal.value = 'ready';
 }
@@ -342,36 +342,6 @@ onBeforeUnmount(() => {
     font-weight: 400;
     line-height: 0.84;
     letter-spacing: -0.04em;
-    opacity: 0;
-    // Safety net: if the page is not interactive by then, show it as text.
-    animation: title-show 0.6s ease 1.4s forwards;
-}
-
-// Interactive in time (.is-ready): the title itself is shown, and each word
-// surfaces from the background on its own: out of focus, faint and a touch
-// large, it sharpens where it stands while still written in bits (see
-// revealTitle). No rise.
-.is-ready .hero__title {
-    animation: none;
-    opacity: 1;
-
-    .hero__word {
-        animation: word-surface 1.5s $ease_out_expo calc(150ms + var(--i) * 180ms) both;
-    }
-}
-
-// The safety net already showed it (.is-shown): keep it, no decode.
-.is-shown .hero__title {
-    animation: none;
-    opacity: 1;
-}
-
-// Without JavaScript there is no reveal: show it as it is.
-@media (scripting: none) {
-    .hero__title {
-        animation: none;
-        opacity: 1;
-    }
 }
 
 // "terminal schemes": a thin, colored line under the heavy wordmark.
@@ -394,10 +364,14 @@ onBeforeUnmount(() => {
 
 // Centred and unwrapped, so while its width is held (during the decode) the
 // bits overflow evenly on both sides instead of pushing the layout.
+// Each word surfaces from the first paint, with or without JavaScript: out
+// of focus, faint and a touch large, it sharpens where it stands. Never from
+// opacity 0, so the text counts as painted right away (LCP). No rise.
 .hero__word {
     display: inline-flex;
     justify-content: center;
     white-space: nowrap;
+    animation: word-surface 1.5s $ease_out_expo calc(var(--i) * 180ms) both;
 }
 
 .hero__brand {
@@ -771,21 +745,15 @@ onBeforeUnmount(() => {
     }
 }
 
-@keyframes title-show {
-    to {
-        opacity: 1;
-    }
-}
-
 @keyframes word-surface {
     from {
-        opacity: 0;
+        opacity: 0.3;
         filter: blur(0.07em);
         transform: scale(1.05);
     }
 
     35% {
-        opacity: 0.55;
+        opacity: 0.6;
     }
 
     to {
@@ -806,12 +774,6 @@ onBeforeUnmount(() => {
     to {
         opacity: 1;
         transform: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .is-ready .hero__title .hero__word {
-        animation: title-show 0.6s ease both;
     }
 }
 

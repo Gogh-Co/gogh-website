@@ -1,0 +1,24 @@
+// Bootstrap 5, only the parts the site uses: reboot, grid, tables, buttons,
+// cards, helpers and utilities (about half of bootstrap.min.css). Same order
+// as bootstrap/scss/bootstrap.scss. Using a component that is left out
+// (modal, nav, dropdown, forms, alert, badge...) means adding its import here.
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/images';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/tables';
+@import 'bootstrap/scss/buttons';
+@import 'bootstrap/scss/transitions';
+@import 'bootstrap/scss/card';
+
+@import 'bootstrap/scss/helpers';
+@import 'bootstrap/scss/utilities/api';

@@ -2,35 +2,30 @@
 @use './assets/sass/_reset' as *;
 @use './assets/sass/_base' as *;
 @use './assets/sass/wireframe-icon';
+@use 'sass:meta';
 
-@import '@fontsource/roboto/latin-300.css';
-@import '@fontsource/roboto/latin-ext-300.css';
-@import '@fontsource/roboto/latin-400.css';
-@import '@fontsource/roboto/latin-ext-400.css';
-@import '@fontsource/roboto/latin-700.css';
-@import '@fontsource/roboto/latin-ext-700.css';
-@import '@fontsource/roboto/latin-900.css';
-@import '@fontsource/roboto/latin-ext-900.css';
-@import '@fontsource/roboto/latin-100.css';
-@import '@fontsource/roboto/latin-200.css';
-@import '@fontsource/roboto/latin-500.css';
-@import '@fontsource/roboto/latin-600.css';
-@import '@fontsource/roboto/latin-800.css';
-// Cyrillic for the Russian translation; unicode-range keeps browsers from
-// downloading these unless a page actually shows Cyrillic text.
-@import '@fontsource/roboto/cyrillic-100.css';
-@import '@fontsource/roboto/cyrillic-300.css';
-@import '@fontsource/roboto/cyrillic-400.css';
-@import '@fontsource/roboto/cyrillic-500.css';
-@import '@fontsource/roboto/cyrillic-700.css';
-@import '@fontsource/roboto/cyrillic-900.css';
+// Roboto by weight: each file declares every subset (latin, latin-ext,
+// cyrillic for the Russian translation...) with its unicode-range, so
+// browsers download only the subsets a page shows. The per-subset files
+// (latin-400.css, cyrillic-400.css) have no unicode-range: with them, every
+// subset of each weight in use downloads, Cyrillic included.
+@import '@fontsource/roboto/100.css';
+@import '@fontsource/roboto/200.css';
+@import '@fontsource/roboto/300.css';
+@import '@fontsource/roboto/400.css';
+@import '@fontsource/roboto/500.css';
+@import '@fontsource/roboto/600.css';
+@import '@fontsource/roboto/700.css';
+@import '@fontsource/roboto/800.css';
+@import '@fontsource/roboto/900.css';
 @import '@fontsource/roboto-mono/latin-400.css';
 @import '@fontsource/roboto-mono/latin-500.css';
 // Bold and italic for the terminal mock-ups (prompts, comments); browsers
 // only download them where a page uses them.
 @import '@fontsource/roboto-mono/latin-700.css';
 @import '@fontsource/roboto-mono/latin-400-italic.css';
-@import 'bootstrap/dist/css/bootstrap.min.css';
+// Only the Bootstrap parts in use; members stay out of this file's scope.
+@include meta.load-css('./assets/sass/bootstrap');
 
 /**
 * ::::::: Smooth scroll (Lenis) + global motion preferences
