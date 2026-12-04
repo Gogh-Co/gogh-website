@@ -181,57 +181,6 @@ const selected = ref('')
 const filterBackgroundVisible = ref(false)
 const searchQuery = ref('')
 
-function normalizeHexColor(value) {
-    if (typeof value !== 'string') {
-        return ''
-    }
-
-    const trimmed = value.trim()
-    const withHash = trimmed.startsWith('#') ? trimmed : `#${trimmed}`
-
-    if (/^#[0-9a-fA-F]{6}$/.test(withHash)) {
-        return withHash.toUpperCase()
-    }
-
-    if (/^#[0-9a-fA-F]{3}$/.test(withHash)) {
-        const [r, g, b] = withHash.slice(1)
-        return `#${r}${r}${g}${g}${b}${b}`.toUpperCase()
-    }
-
-    return ''
-}
-
-function channelToLinear(channelValue) {
-    const normalized = channelValue / 255
-    if (normalized <= 0.04045) {
-        return normalized / 12.92
-    }
-
-    return ((normalized + 0.055) / 1.055) ** 2.4
-}
-
-function relativeLuminance(hex) {
-    const normalized = normalizeHexColor(hex)
-    if (!normalized) {
-        return 0
-    }
-
-    const rgbHex = normalized.slice(1)
-    const red = Number.parseInt(rgbHex.slice(0, 2), 16)
-    const green = Number.parseInt(rgbHex.slice(2, 4), 16)
-    const blue = Number.parseInt(rgbHex.slice(4, 6), 16)
-
-    const linearRed = channelToLinear(red)
-    const linearGreen = channelToLinear(green)
-    const linearBlue = channelToLinear(blue)
-
-    return (0.2126 * linearRed) + (0.7152 * linearGreen) + (0.0722 * linearBlue)
-}
-
-function classifyBackground(backgroundHex) {
-    return relativeLuminance(backgroundHex) >= 0.5 ? 'light' : 'dark'
-}
-
 function setFilter(value) {
     filter.value = value.toLowerCase()
 }
@@ -271,7 +220,8 @@ function onWindowKeydown(event) {
 const themedData = computed(() => data.value.map((theme) => ({
     ...theme,
     background: normalizeHexColor(theme.background),
-    category: classifyBackground(theme.background),
+    // Same Light / Dark as the gallery: the theme's variant, else its background.
+    category: themeVariant(theme),
 })))
 
 const themeBackgrounds = computed(() => {

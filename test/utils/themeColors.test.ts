@@ -58,3 +58,24 @@ describe('helpers', () => {
         expect(describeColor('#1e2a4a')).toMatch(/dark .*blue|dark .*indigo/);
     });
 });
+
+describe('shared normalization and light/dark', () => {
+    it('normalizes hex colors the same way everywhere', async () => {
+        const { normalizeHexColor, hexLuminance } = await import('@/utils/themeColors');
+        expect(normalizeHexColor(' abc ')).toBe('#AABBCC');
+        expect(normalizeHexColor('#a1b2c3')).toBe('#A1B2C3');
+        expect(normalizeHexColor('red')).toBe('');
+        expect(hexLuminance('#FFFFFF')).toBeCloseTo(1);
+        expect(hexLuminance('nope')).toBe(0);
+    });
+
+    it('classifies by the theme variant first, the background otherwise', async () => {
+        const { classifyThemes } = await import('@/composables/useThemeFilters');
+        const [declared, computed] = classifyThemes([
+            { name: 'Hot Dog Stand', variant: 'dark', background: '#EA3323' },
+            { name: 'No variant', background: '#F5F5F5' },
+        ]);
+        expect(declared!.category).toBe('dark');
+        expect(computed!.category).toBe('light');
+    });
+});

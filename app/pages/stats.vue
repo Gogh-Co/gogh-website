@@ -590,26 +590,6 @@ function normalizeString(value) {
     return typeof value === 'string' ? value.trim() : '';
 }
 
-function normalizeHexColor(value) {
-    if (typeof value !== 'string') {
-        return '';
-    }
-
-    const trimmed = value.trim();
-    const withHash = trimmed.startsWith('#') ? trimmed : `#${trimmed}`;
-
-    if (/^#[0-9a-fA-F]{3}$/.test(withHash)) {
-        const [r, g, b] = withHash.slice(1);
-        return `#${r}${r}${g}${g}${b}${b}`.toUpperCase();
-    }
-
-    if (/^#[0-9a-fA-F]{6}$/.test(withHash)) {
-        return withHash.toUpperCase();
-    }
-
-    return '';
-}
-
 function normalizeTheme(theme) {
     const normalized = {
         ...theme,
@@ -627,41 +607,14 @@ function normalizeTheme(theme) {
     });
 
     normalized.backgroundClass = classifyBackground(normalized.background);
-    normalized.backgroundLuminance = relativeLuminance(normalized.background);
+    normalized.backgroundLuminance = hexLuminance(normalized.background);
 
     return normalized;
 }
 
-function channelToLinear(channelValue) {
-    const normalized = channelValue / 255;
-    if (normalized <= 0.04045) {
-        return normalized / 12.92;
-    }
-
-    return ((normalized + 0.055) / 1.055) ** 2.4;
-}
-
-function relativeLuminance(hex) {
-    const normalized = normalizeHexColor(hex);
-    if (!normalized) {
-        return 0;
-    }
-
-    const rgbHex = normalized.slice(1);
-    const red = Number.parseInt(rgbHex.slice(0, 2), 16);
-    const green = Number.parseInt(rgbHex.slice(2, 4), 16);
-    const blue = Number.parseInt(rgbHex.slice(4, 6), 16);
-
-    const linearRed = channelToLinear(red);
-    const linearGreen = channelToLinear(green);
-    const linearBlue = channelToLinear(blue);
-
-    return (0.2126 * linearRed) + (0.7152 * linearGreen) + (0.0722 * linearBlue);
-}
-
 function classifyBackground(backgroundHex) {
     // Deterministic threshold: luminance >= 0.5 => light, otherwise dark.
-    return relativeLuminance(backgroundHex) >= 0.5 ? 'light' : 'dark';
+    return hexLuminance(backgroundHex) >= 0.5 ? 'light' : 'dark';
 }
 
 async function loadThemes(forceRefresh = false) {

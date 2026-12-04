@@ -77,6 +77,34 @@ export function contrastLevel(ratio: number | null): 'AAA' | 'AA' | 'AA Large' |
     return 'Low';
 }
 
+// '#abc', 'abc' or '#aabbcc' -> '#AABBCC'; '' for anything that is not a
+// hex color. The one normalization the gallery, Stats and WCAG pages share.
+export function normalizeHexColor(value: unknown): string {
+    if (typeof value !== 'string') {
+        return '';
+    }
+
+    const trimmed = value.trim();
+    const withHash = trimmed.startsWith('#') ? trimmed : `#${trimmed}`;
+
+    if (/^#[0-9a-fA-F]{3}$/.test(withHash)) {
+        const [r, g, b] = withHash.slice(1);
+        return `#${r}${r}${g}${g}${b}${b}`.toUpperCase();
+    }
+
+    if (/^#[0-9a-fA-F]{6}$/.test(withHash)) {
+        return withHash.toUpperCase();
+    }
+
+    return '';
+}
+
+// WCAG relative luminance, 0 for a missing color.
+export function hexLuminance(value: unknown): number {
+    const hex = normalizeHexColor(value);
+    return hex ? chroma(hex).luminance() : 0;
+}
+
 export function isLightColor(value: unknown): boolean {
     const hex = safeHex(value);
     return hex ? chroma(hex).luminance() > 0.18 : false;

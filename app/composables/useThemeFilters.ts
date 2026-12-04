@@ -1,4 +1,5 @@
 import chroma from 'chroma-js';
+import { isLightColor, normalizeHexColor, themeVariant } from '@/utils/themeColors';
 import type { Ref } from 'vue';
 
 // The collection's filters (All / Light / Dark / Popular / Favorites / by
@@ -97,54 +98,14 @@ function getThemeName(theme: Theme | null | undefined): string {
     return (theme?.name || theme?.theme || '').toString();
 }
 
-function lightOrDark(color: string): 'light' | 'dark' {
-    let r: number;
-    let g: number;
-    let b: number;
-    const rgb = color.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*(\d+(?:\.\d+)?))?\)$/);
-    if (rgb) {
-        r = Number(rgb[1]);
-        g = Number(rgb[2]);
-        b = Number(rgb[3]);
-    } else {
-        // Hex, short or long: http://gist.github.com/983661
-        const value = +('0x' + color.slice(1).replace(color.length < 5 ? /./g : /$^/, '$&$&'));
-        r = value >> 16;
-        g = (value >> 8) & 255;
-        b = value & 255;
-    }
-    // HSP (Highly Sensitive Poo) equation from http://alienryderflex.com/hsp.html
-    const hsp = Math.sqrt(0.299 * (r * r) + 0.587 * (g * g) + 0.114 * (b * b));
-    return hsp > 127.5 ? 'light' : 'dark';
-}
-
 // Adds what the filters read: light/dark `category` and the `popular` flag.
 export function classifyThemes(list: Theme[]): Theme[] {
     return list.map((theme) => ({
         ...theme,
-        category: lightOrDark(String(theme.background || '#000000')),
+        // The theme's own variant when it declares one (all of Gogh's do).
+        category: themeVariant(theme),
         popular: POPULAR_THEME_NAMES.has(getThemeName(theme)),
     }));
-}
-
-function normalizeHexColor(value: unknown): string {
-    if (typeof value !== 'string') {
-        return '';
-    }
-
-    const trimmed = value.trim();
-    const withHash = trimmed.startsWith('#') ? trimmed : `#${trimmed}`;
-
-    if (/^#[0-9a-fA-F]{3}$/.test(withHash)) {
-        const [r, g, b] = withHash.slice(1);
-        return `#${r}${r}${g}${g}${b}${b}`.toUpperCase();
-    }
-
-    if (/^#[0-9a-fA-F]{6}$/.test(withHash)) {
-        return withHash.toUpperCase();
-    }
-
-    return '';
 }
 
 // Cached per hex value (many themes/slots share the exact same hex), so sorting
@@ -331,7 +292,7 @@ export function useThemeFilters(themes: Ref<Theme[]>) {
             .map(([hex, count]) => {
                 // Adaptive contrast (the same light/dark check as the category
                 // filter) so the count reads on any swatch, without a box.
-                const isLight = lightOrDark(hex) === 'light';
+                const isLight = isLightColor(hex);
                 return {
                     hex,
                     count,
