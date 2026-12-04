@@ -6,6 +6,7 @@
                 <span class="motion-star__face motion-star__face--back"></span>
                 <span v-for="side in 8" :key="side" class="motion-star__side" :class="`motion-star__side--${side}`"></span>
             </span>
+            <span class="motion-star__spark"></span>
         </span>
         <span v-if="off" class="motion-star__slash"></span>
     </span>
@@ -21,28 +22,46 @@ defineProps({
 @use 'sass:list';
 @use 'sass:math';
 
-$star-radius: 12;
+$star-radius: 11;
 $star-diameter: $star-radius * 2;
+$spark-position: translate(12px, -10px);
 // Clockwise from the top point. The outline and the extrusion share these vertices.
 $star-points: ((0 (-$star-radius)), (3 -3), ($star-radius 0), (3 3), (0 $star-radius), (-3 3), ((-$star-radius) 0), (-3 -3));
-$star-outline: ();
-@each $x, $y in $star-points {
-    $x-percent: 50% + math.percentage(math.div($x, $star-diameter));
-    $y-percent: 50% + math.percentage(math.div($y, $star-diameter));
-    $star-outline: list.append($star-outline, $x-percent $y-percent, comma);
+
+@function star-outline($scale) {
+    $outline: ();
+    @each $x, $y in $star-points {
+        $x-percent: 50% + math.percentage(math.div($x * $scale, $star-diameter));
+        $y-percent: 50% + math.percentage(math.div($y * $scale, $star-diameter));
+        $outline: list.append($outline, $x-percent $y-percent, comma);
+    }
+    @return $outline;
 }
 
+$star-outline: star-outline(1);
+$star-inset-outline: star-outline(0.74);
+
 .motion-star {
-    --star-depth: 6px;
+    --star-depth: 5px;
+    --star-face: var(--wireframe-icon-ink);
     position: relative;
     display: grid;
     width: var(--wireframe-icon-size);
     height: var(--wireframe-icon-size);
     flex: none;
     pointer-events: none;
+    transition: color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .wireframe-icon-host:hover .motion-star {
+        --star-face: color-mix(in srgb, var(--gogh-yellow) 19%, transparent);
+        color: var(--gogh-yellow);
+    }
 }
 
 .motion-star__stage {
+    position: relative;
     display: grid;
     place-items: center;
     perspective: var(--wireframe-icon-perspective);
@@ -58,15 +77,17 @@ $star-outline: ();
     position: absolute;
     inset: 0;
     clip-path: polygon($star-outline);
-    background: var(--wireframe-icon-edge);
+    background: var(--star-face);
     backface-visibility: hidden;
+    transition: background-color 0.2s ease;
 
+    // An even-odd ring keeps the center translucent on hover.
     &::before {
         content: '';
         position: absolute;
-        inset: 3px;
-        clip-path: inherit;
-        background: var(--wireframe-icon-ink);
+        inset: 0;
+        clip-path: polygon(evenodd, $star-outline, list.nth($star-outline, 1), $star-inset-outline, list.nth($star-inset-outline, 1));
+        background: var(--wireframe-icon-edge);
     }
 
     &--front { transform: translateZ(calc(var(--star-depth) / 2)); }
@@ -77,9 +98,10 @@ $star-outline: ();
     position: absolute;
     height: var(--star-depth);
     border-inline-start: 1px solid var(--wireframe-icon-edge);
-    background: var(--wireframe-icon-ink);
+    background: var(--star-face);
     background-clip: padding-box;
     backface-visibility: hidden;
+    transition: background-color 0.2s ease;
 
     @for $side from 1 through list.length($star-points) {
         $start: list.nth($star-points, $side);
@@ -98,6 +120,29 @@ $star-outline: ();
             transform: rotateZ($angle) rotateX(90deg);
         }
     }
+}
+
+.motion-star__spark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    clip-path: polygon($star-outline);
+    background: var(--wireframe-icon-edge);
+    translate: -50% -50%;
+    transform: $spark-position;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    html:not([data-motion='off']) .wireframe-icon-host:hover .motion-star__spark {
+        animation: motion-star-orbit 2.6s linear infinite;
+    }
+}
+
+@keyframes motion-star-orbit {
+    from { transform: rotate(0turn) $spark-position rotate(0turn); }
+    to { transform: rotate(1turn) $spark-position rotate(-1turn); }
 }
 
 .motion-star--off .motion-star__stage {

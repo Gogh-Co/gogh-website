@@ -1,6 +1,5 @@
 <template>
-    <!-- The header uses a larger wireframe cube; the floating dock keeps its
-         flat icon that becomes 3D on hover. -->
+    <!-- The header's wireframe die starts with the five facing forward. -->
     <span class="random-dice" :class="{ 'random-dice--wireframe wireframe-icon': variant === 'wireframe' }" aria-hidden="true">
         <svg class="random-dice__flat" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m2.5 3a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3m9 0a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3M12 10.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3M7.5 15a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3m9 0a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3"/></svg>
         <span class="random-dice__stage">
@@ -218,7 +217,13 @@ defineProps({
 
 @media (prefers-reduced-motion: no-preference) {
     html:not([data-motion='off']) .random-dice-host.is-loading .random-dice--wireframe .random-dice__cube {
-        animation: wireframe-icon-tumble 0.7s linear infinite;
+        animation: random-dice-roll 0.7s linear infinite;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    html:not([data-motion='off']) .random-dice-host.is-loading:hover .random-dice--wireframe .random-dice__cube {
+        animation-name: wireframe-icon-tumble;
     }
 }
 
