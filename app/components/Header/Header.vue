@@ -1,6 +1,7 @@
 <template>
     <header
         class="gogh-header"
+        @focusin="hidden = false"
         :class="{
             'is-scrolled': scrolled || !overlay,
             'is-hidden': hidden && !mobileNavOpen && !themesMenuOpen,
@@ -20,7 +21,7 @@
                 </span>
             </NuxtLink>
 
-            <nav id="gogh-header-nav" class="gogh-header__nav" :class="{ 'is-open': mobileNavOpen }" :style="{ '--signature-gradient': logoSignatureGradient }" :aria-label="t('header.primaryNav')">
+            <nav id="gogh-header-nav" ref="navPanel" data-lenis-prevent class="gogh-header__nav" :class="{ 'is-open': mobileNavOpen }" :style="{ '--signature-gradient': logoSignatureGradient }" :aria-label="t('header.primaryNav')">
                 <div ref="headerLinks" class="gogh-header__links">
                     <span class="gogh-header__signature" aria-hidden="true"></span>
                     <div
@@ -137,6 +138,7 @@
             </nav>
 
             <button
+                ref="navToggle"
                 type="button"
                 class="gogh-header__toggle"
                 :class="{ 'is-open': mobileNavOpen }"
@@ -186,6 +188,8 @@ const themesMenu = ref(null);
 const themesToggle = ref(null);
 const themesSubmenuId = useId();
 const headerLinks = ref(null);
+const navPanel = ref(null);
+const navToggle = ref(null);
 let disposeSignature = () => {};
 
 function onThemesPointerEnter(event) {
@@ -335,7 +339,30 @@ watch(mobileNavOpen, (open) => {
     }
     document.documentElement.classList.toggle('gogh-menu-open', open);
     setPageScrollLocked(open);
+    // The panel covers the page: start keyboard focus inside it.
+    if (open) {
+        nextTick(() => navPanel.value?.querySelector('a[href], button:not([disabled])')?.focus());
+    }
 });
+
+// Escape closes the open menu and hands focus back to its toggle.
+function onMenuKeydown(event) {
+    if (event.key === 'Escape' && mobileNavOpen.value) {
+        mobileNavOpen.value = false;
+        navToggle.value?.focus();
+    }
+}
+
+// The panel only exists below 992px, and never outlives a navigation.
+watch(() => route.fullPath, () => {
+    mobileNavOpen.value = false;
+});
+let desktopQuery = null;
+function onDesktopChange(event) {
+    if (event.matches) {
+        mobileNavOpen.value = false;
+    }
+}
 
 onMounted(async () => {
     if (headerLinks.value) disposeSignature = createHeaderSignature(headerLinks.value);
@@ -347,7 +374,10 @@ onMounted(async () => {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('keydown', onRandomKeydown);
+    window.addEventListener('keydown', onMenuKeydown);
     window.addEventListener('pointerdown', onHeaderPointerdown);
+    desktopQuery = window.matchMedia('(min-width: 992px)');
+    desktopQuery.addEventListener('change', onDesktopChange);
 
     await checkAuth();
 
@@ -365,9 +395,14 @@ onBeforeUnmount(() => {
     disposeSignature();
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('keydown', onRandomKeydown);
+    window.removeEventListener('keydown', onMenuKeydown);
     window.removeEventListener('pointerdown', onHeaderPointerdown);
+    desktopQuery?.removeEventListener('change', onDesktopChange);
     clearTimeout(randomKeyTimer);
     document.documentElement.classList.remove('gogh-menu-open');
+    if (mobileNavOpen.value) {
+        setPageScrollLocked(false);
+    }
 });
 </script>
 
