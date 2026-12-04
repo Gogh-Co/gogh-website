@@ -453,7 +453,7 @@ export default {
         saveAria: 'Simpan sesi',
         cancelExport: 'Batalkan ekspor {format}',
         downloadGif: 'Unduh sesi sebagai GIF dalam {name}',
-        downloadVideo: 'Unduh sesi sebagai video MP4 dalam {name}',
+        downloadVideo: 'Unduh sesi sebagai video {format} dalam {name}',
         removed: '{name} dihapus dari favorit.',
         addedAccount: '{name} ditambahkan ke favoritmu.',
         addedLocal: '{name} ditambahkan ke favorit di browser ini. Masuk dengan GitHub untuk menyimpannya.',

@@ -12,12 +12,14 @@ const sections: Record<string, string> = {
     'MENTIONS.md': 'mentions',
 };
 
-// Only repository-owned illustrations are rendered, from local copies.
-const illustrations: Record<string, { file: string; width: number; height: number }> = {
+// Only repository-owned illustrations are rendered, from local copies. The
+// animated GIFs ship as videos (a third of the size) that play only when the
+// visitor presses play, with a still poster meanwhile (WCAG 2.2.2).
+const illustrations: Record<string, { file: string; width: number; height: number; video?: boolean }> = {
     '.images/gogh/gogh--tiles.png': { file: 'gogh-tiles.png', width: 560, height: 94 },
-    '.images/intro.gif': { file: 'intro.gif', width: 800, height: 500 },
-    '.images/demos/gogh-themes-showcase.gif': { file: 'themes-showcase.gif', width: 760, height: 461 },
-    '.images/demos/gogh-demo-profile.gif': { file: 'install-demo.gif', width: 1143, height: 650 },
+    '.images/intro.gif': { file: 'intro', width: 800, height: 500, video: true },
+    '.images/demos/gogh-themes-showcase.gif': { file: 'themes-showcase', width: 760, height: 461, video: true },
+    '.images/demos/gogh-demo-profile.gif': { file: 'install-demo', width: 1143, height: 650, video: true },
     '.images/gogh/colors.png': { file: 'colors.png', width: 645, height: 383 },
 };
 
@@ -149,8 +151,8 @@ export function renderDocsChapter(source: string, section: string, copyLabel = '
             },
             paragraph({ tokens }: Tokens.Paragraph) {
                 const text = this.parser.parseInline(tokens).trim();
-                if (!text.replace(/<[^>]*>/g, '').trim() && !/<img\b/.test(text)) return '';
-                if (/^<img\b[^>]+>$/.test(text)) {
+                if (!text.replace(/<[^>]*>/g, '').trim() && !/<(img|video)\b/.test(text)) return '';
+                if (/^(<img\b[^>]+>|<video\b[^>]+><\/video>)$/.test(text)) {
                     return `<figure class="docs-reference__figure">${text}</figure>\n`;
                 }
                 return `<p>${text}</p>\n`;
@@ -180,6 +182,9 @@ export function renderDocsChapter(source: string, section: string, copyLabel = '
             image({ href, text }: Tokens.Image) {
                 const path = href.replace(/^https:\/\/raw\.githubusercontent\.com\/Gogh-Co\/Gogh\/master\//, '').replace(/^\.\//, '');
                 const image = illustrations[path];
+                if (image?.video) {
+                    return `<video src="/docs/${image.file}.mp4" poster="/docs/${image.file}-poster.jpg" class="docs-reference__illustration" aria-label="${escapeHtml(text)}" controls muted loop playsinline preload="none" width="${image.width}" height="${image.height}"></video>`;
+                }
                 if (image) {
                     return `<img src="/docs/${image.file}" class="${image.file === 'gogh-tiles.png' ? 'docs-reference__wordmark' : 'docs-reference__illustration'}" alt="${escapeHtml(text)}" loading="lazy" decoding="async" width="${image.width}" height="${image.height}">`;
                 }

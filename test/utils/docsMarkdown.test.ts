@@ -88,6 +88,17 @@ describe('embedded repository documentation', () => {
         expect(root.querySelector('figure img')?.getAttribute('src')).toBe('/docs/colors.png');
     });
 
+    it('renders animated demos as user-started videos with a poster', () => {
+        const root = document.createElement('div');
+        root.innerHTML = renderDocsMarkdown('![Showcase](.images/demos/gogh-themes-showcase.gif)', 'readme');
+        const video = root.querySelector('figure video');
+        expect(video?.getAttribute('src')).toBe('/docs/themes-showcase.mp4');
+        expect(video?.getAttribute('poster')).toBe('/docs/themes-showcase-poster.jpg');
+        expect(video?.hasAttribute('controls')).toBe(true);
+        expect(video?.hasAttribute('autoplay')).toBe(false);
+        expect(video?.getAttribute('aria-label')).toBe('Showcase');
+    });
+
     it('resolves every bundled chapter link to a unique anchor without leaving the page', () => {
         const html = Object.entries(chapters).map(([file, id]) => {
             const source = readFileSync(`app/content/docs/${file}`, 'utf8');

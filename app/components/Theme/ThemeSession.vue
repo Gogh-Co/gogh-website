@@ -468,7 +468,13 @@ watch([mode, () => props.theme], startShader);
 
 // Downloads: the GIF works everywhere; the video needs WebCodecs, so its
 // button appears once the browser says it can encode.
-const videoSupported = ref(false);
+const videoFormat = ref(null);
+const videoSupported = computed(() => !!videoFormat.value);
+const videoOption = computed(() => ({
+    id: 'video',
+    label: videoFormat.value === 'webm' ? 'WebM' : 'MP4',
+    title: t('session.downloadVideo', { name: props.themeName, format: videoFormat.value === 'webm' ? 'WebM' : 'MP4' }),
+}));
 const exporting = ref('');
 const exportProgress = ref(0);
 const exportStatus = ref('');
@@ -478,10 +484,10 @@ let statusTimer = 0;
 // Hacker mode moves on every frame, so it only saves as video, and only
 // where the shader runs.
 const downloadFormats = computed(() => (mode.value === 'hacker'
-    ? (videoSupported.value && shaderOn.value ? [{ id: 'video', label: 'MP4', title: t('session.downloadVideo', { name: props.themeName }) }] : [])
+    ? (videoSupported.value && shaderOn.value ? [videoOption.value] : [])
     : [
         { id: 'gif', label: 'GIF', title: t('session.downloadGif', { name: props.themeName }) },
-        ...(videoSupported.value ? [{ id: 'video', label: 'MP4', title: t('session.downloadVideo', { name: props.themeName }) }] : []),
+        ...(videoSupported.value ? [videoOption.value] : []),
     ]));
 
 const { user } = useAuth();
@@ -531,7 +537,7 @@ async function download(format) {
             },
         });
         saveBlob(result);
-        trackEvent('Download', { kind: format === 'gif' ? 'session-gif' : hacker ? 'session-hacker-mp4' : 'session-mp4', theme: props.themeName });
+        trackEvent('Download', { kind: format === 'gif' ? 'session-gif' : `session-${hacker ? 'hacker-' : ''}${formatName(format)}`, theme: props.themeName });
         announce(t('session.saved', { file: result.filename, size: Math.round(result.blob.size / 104857.6) / 10 }));
     } catch (error) {
         announce(t(error?.name === 'AbortError' ? 'session.cancelled' : 'session.failed'));
@@ -544,7 +550,7 @@ async function download(format) {
 }
 
 function formatName(format) {
-    return format === 'gif' ? 'gif' : 'mp4';
+    return format === 'gif' ? 'gif' : videoFormat.value || 'video';
 }
 
 // Only the visitor's own clicks are tracked: seek() also runs on its own
@@ -587,7 +593,9 @@ onMounted(() => {
     // Moving content that lasts this long needs a way to stop it: the toggle.
     // Visitors who ask for less motion get the poster and can press play.
     playing.value = !prefersReducedMotion();
-    videoSupported.value = canExportSessionVideo();
+    probeSessionVideoFormat().then((format) => {
+        videoFormat.value = format;
+    });
     try {
         musicMuted.value = localStorage.getItem(MUSIC_MUTED_KEY) === '1';
     } catch {

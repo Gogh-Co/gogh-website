@@ -453,7 +453,7 @@ export default {
         saveAria: '保存会话',
         cancelExport: '取消导出 {format}',
         downloadGif: '下载使用 {name} 的会话 GIF',
-        downloadVideo: '下载使用 {name} 的会话 MP4 视频',
+        downloadVideo: '下载使用 {name} 的会话 {format} 视频',
         removed: '已将 {name} 移出收藏。',
         addedAccount: '已将 {name} 加入你的收藏。',
         addedLocal: '已将 {name} 加入此浏览器的收藏。使用 GitHub 登录即可将收藏保存到你的账号。',

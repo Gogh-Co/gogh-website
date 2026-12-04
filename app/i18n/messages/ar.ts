@@ -464,7 +464,7 @@ export default {
         saveAria: 'حفظ الجلسة',
         cancelExport: 'إلغاء التصدير بصيغة {format}',
         downloadGif: 'تنزيل الجلسة بصيغة GIF بألوان {name}',
-        downloadVideo: 'تنزيل الجلسة كفيديو MP4 بألوان {name}',
+        downloadVideo: 'تنزيل الجلسة كفيديو {format} بألوان {name}',
         removed: 'أُزيلت {name} من المفضلة.',
         addedAccount: 'أُضيفت {name} إلى مفضلتك.',
         addedLocal: 'أُضيفت {name} إلى المفضلة في هذا المتصفح. سجّل الدخول عبر GitHub للاحتفاظ بها.',

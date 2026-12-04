@@ -275,6 +275,31 @@ export function canExportSessionVideo(): boolean {
     return typeof window !== 'undefined' && 'VideoEncoder' in window;
 }
 
+// The container the video export will produce, asked of the encoder the way
+// openVideo tries it (MP4 if any MP4 codec encodes, WebM otherwise), without
+// loading mediabunny. null: no video export in this browser.
+const VIDEO_PROBES: [SessionVideoFormat, string[]][] = [
+    ['mp4', ['avc1.640033', 'hvc1.1.6.L123.B0', 'vp09.00.51.08', 'av01.0.12M.08']],
+    ['webm', ['vp8']],
+];
+
+export type SessionVideoFormat = 'mp4' | 'webm';
+
+export async function probeSessionVideoFormat(width = 1920, height = 1080): Promise<SessionVideoFormat | null> {
+    if (!canExportSessionVideo()) return null;
+    for (const [format, codecs] of VIDEO_PROBES) {
+        for (const codec of codecs) {
+            try {
+                const { supported } = await VideoEncoder.isConfigSupported({ codec, width, height, bitrate: 8_000_000 });
+                if (supported) return format;
+            } catch {
+                // An unknown codec string throws in some browsers: try the next.
+            }
+        }
+    }
+    return null;
+}
+
 // Video: drawn at twice the size so text stays sharp, one encoded frame per
 // distinct screen (variable frame rate), MP4 with H.264 where the browser can,
 // WebM otherwise.

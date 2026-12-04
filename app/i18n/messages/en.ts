@@ -468,7 +468,7 @@ export default {
         saveAria: 'Save the session',
         cancelExport: 'Cancel the {format} export',
         downloadGif: 'Download the session as a GIF in {name}',
-        downloadVideo: 'Download the session as an MP4 video in {name}',
+        downloadVideo: 'Download the session as a {format} video in {name}',
         removed: 'Removed {name} from favorites.',
         addedAccount: 'Added {name} to your favorites.',
         addedLocal: 'Added {name} to favorites in this browser. Sign in with GitHub to keep them.',

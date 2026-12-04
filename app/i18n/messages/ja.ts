@@ -453,7 +453,7 @@ export default {
         saveAria: 'セッションを保存',
         cancelExport: '{format} の書き出しをキャンセル',
         downloadGif: '{name} のセッションを GIF でダウンロード',
-        downloadVideo: '{name} のセッションを MP4 動画でダウンロード',
+        downloadVideo: '{name} のセッションを {format} 動画でダウンロード',
         removed: '{name} をお気に入りから削除しました。',
         addedAccount: '{name} をお気に入りに追加しました。',
         addedLocal: '{name} をこのブラウザーのお気に入りに追加しました。残しておくには GitHub でサインインしてください。',

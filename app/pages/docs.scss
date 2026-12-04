@@ -327,7 +327,8 @@
         border: 1px solid var(--docs-line);
         background: var(--docs-figure);
     }
-    :deep(img) { display: block; max-width: 100%; height: auto; margin: auto; }
+    :deep(img),
+    :deep(video) { display: block; max-width: 100%; height: auto; margin: auto; }
     :deep(.docs-reference__wordmark) { width: min(100%, 320px); }
     :deep(.docs-reference__citation) { text-decoration: none; }
     :deep(.docs-reference__media-label) { display: inline-block; padding: 2px 9px; border: 1px solid tint(16%); background: tint(7%); font-size: 1.15rem; }

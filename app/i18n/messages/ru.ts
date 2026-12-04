@@ -459,7 +459,7 @@ export default {
         saveAria: 'Сохранить сессию',
         cancelExport: 'Отменить экспорт в {format}',
         downloadGif: 'Скачать сессию в GIF с темой {name}',
-        downloadVideo: 'Скачать сессию в видео MP4 с темой {name}',
+        downloadVideo: 'Скачать сессию в видео {format} с темой {name}',
         removed: '{name} удалена из избранного.',
         addedAccount: '{name} добавлена в ваше избранное.',
         addedLocal: '{name} добавлена в избранное этого браузера. Войдите через GitHub, чтобы сохранить его.',

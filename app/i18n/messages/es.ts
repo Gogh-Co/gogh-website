@@ -455,7 +455,7 @@ export default {
         saveAria: 'Guardar la sesión',
         cancelExport: 'Cancelar la exportación a {format}',
         downloadGif: 'Descargar la sesión como GIF en {name}',
-        downloadVideo: 'Descargar la sesión como vídeo MP4 en {name}',
+        downloadVideo: 'Descargar la sesión como vídeo {format} en {name}',
         removed: '{name} se quitó de favoritos.',
         addedAccount: '{name} se añadió a tus favoritos.',
         addedLocal: '{name} se añadió a los favoritos de este navegador. Inicia sesión con GitHub para conservarlos.',

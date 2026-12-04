@@ -456,7 +456,7 @@ export default {
         saveAria: 'Sitzung speichern',
         cancelExport: '{format}-Export abbrechen',
         downloadGif: 'Die Sitzung als GIF in {name} herunterladen',
-        downloadVideo: 'Die Sitzung als MP4-Video in {name} herunterladen',
+        downloadVideo: 'Die Sitzung als {format}-Video in {name} herunterladen',
         removed: '{name} wurde aus den Favoriten entfernt.',
         addedAccount: '{name} wurde zu deinen Favoriten hinzugefügt.',
         addedLocal: '{name} wurde zu den Favoriten in diesem Browser hinzugefügt. Melde dich mit GitHub an, um sie zu behalten.',
