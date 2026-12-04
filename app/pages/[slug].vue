@@ -15,11 +15,13 @@
             :pressed-key="pressedArrow"
         />
 
+        <!-- The theme at work comes first: most visitors want to see it in a
+             real terminal before reading about its colors. -->
+        <ThemeSession :theme="theme" :theme-name="themeName" />
+
         <ThemePalette :theme="theme" :theme-name="themeName" :summary="summary" />
 
         <ThemeReading :theme="theme" :theme-name="themeName" :sentences="summary.sentences" />
-
-        <ThemeSession :theme="theme" :theme-name="themeName" />
 
         <ThemePreviews :theme="theme" :theme-name="themeName" />
 

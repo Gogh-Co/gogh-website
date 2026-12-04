@@ -1,7 +1,7 @@
 <template>
     <section ref="root" class="reading" :style="themeVars" aria-labelledby="theme-reading-title">
         <div class="reading__inner">
-            <p class="section-eyebrow section-eyebrow--themed reading__eyebrow"><span>02</span> {{ t('reading.eyebrow') }}</p>
+            <p class="section-eyebrow section-eyebrow--themed reading__eyebrow"><span>03</span> {{ t('reading.eyebrow') }}</p>
             <h2 id="theme-reading-title" class="visually-hidden">{{ t('reading.heading', { name: themeName }) }}</h2>
 
             <!-- The summary lights up word by word as it scrolls through.

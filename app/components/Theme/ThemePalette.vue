@@ -2,7 +2,7 @@
     <section ref="root" class="palette" aria-labelledby="theme-palette-title" :style="themeVars">
         <div class="palette__inner">
             <header class="palette__header">
-                <p class="section-eyebrow palette__eyebrow"><span>01</span> {{ t('palette.eyebrow') }}</p>
+                <p class="section-eyebrow palette__eyebrow"><span>02</span> {{ t('palette.eyebrow') }}</p>
                 <h2 id="theme-palette-title" class="section-title palette__title">
                     {{ t('palette.title') }}<br><em>{{ t('palette.titleAccent') }}</em>
                 </h2>

@@ -2,7 +2,7 @@
     <section ref="root" class="session" :style="themeVars" aria-labelledby="theme-session-title">
         <div class="session__inner">
             <header class="session__header">
-                <p class="section-eyebrow session__eyebrow"><span>03</span> {{ t('session.eyebrow') }}</p>
+                <p class="section-eyebrow session__eyebrow"><span>01</span> {{ t('session.eyebrow') }}</p>
                 <h2 id="theme-session-title" class="section-title session__title">{{ t('session.title') }} <em>{{ t('session.titleAccent') }}</em></h2>
                 <p class="session__lede">{{ mode === 'hacker' ? t('session.hackerLede', { name: themeName }) : t('session.lede', { name: themeName }) }}</p>
             </header>
