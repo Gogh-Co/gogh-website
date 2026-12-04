@@ -3,7 +3,7 @@
 
     <main
         class="gogh-content"
-        :style="{ '--site-background': siteBackgroundColor }"
+        :style="{ '--site-background': siteBackgroundColor, '--site-foreground': siteForegroundColor }"
     >
         <div class="container generator-page">
             <div class="row">
@@ -413,6 +413,13 @@ const siteBackgroundColor = computed(() => {
 });
 
 const usesDarkBackground = computed(() => siteBackgroundLightness.value < 128);
+// Page text follows the background slider: black or white, whichever reads
+// better (at least 4.6:1 at every gray; a fixed color vanished mid-range).
+const siteForegroundColor = computed(() => {
+    const channel = Math.max(0, Math.min(255, siteBackgroundLightness.value)) / 255;
+    const luminance = channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    return luminance > 0.179 ? '#000000' : '#ffffff';
+});
 const actionBackgroundColor = computed(() => usesDarkBackground.value ? '#ffffff' : '#0d1926');
 const actionForegroundColor = computed(() => usesDarkBackground.value ? '#0d1926' : '#ffffff');
 const siteBackgroundDescription = computed(() => {

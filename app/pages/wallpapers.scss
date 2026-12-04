@@ -71,7 +71,8 @@
 }
 
 .wallpaper-card__info {
-    color: #7e868c;
+    // 5.3:1 on the white card (#7e868c was 3.7:1).
+    color: #646c72;
     font-size: 1.1rem;
 }
 

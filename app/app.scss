@@ -83,6 +83,15 @@ $motion-keep: '.gogh-themes-menu-enter-active, .gogh-themes-menu-leave-active, .
     @include less-motion;
 }
 
+// Forced colors (Windows high contrast) drop box-shadow focus rings and
+// custom colors: give every focused control a system-colored outline.
+@media (forced-colors: active) {
+    :focus-visible {
+        outline: 2px solid Highlight !important;
+        outline-offset: 2px;
+    }
+}
+
 html[data-motion='off'] {
     @include less-motion;
 

@@ -284,13 +284,15 @@
                                 <tr
                                     v-for="(theme, index) in paginatedThemes"
                                     :key="`${theme.hash || theme.name || 'theme'}-${index}`"
-                                    tabindex="0"
                                     class="theme-row"
                                     @click="openDetail(theme)"
-                                    @keydown.enter.prevent="openDetail(theme)"
-                                    @keydown.space.prevent="openDetail(theme)"
                                 >
-                                    <td>{{ theme.name || '—' }}</td>
+                                    <!-- The whole row opens the detail for the mouse; the name is the real button. -->
+                                    <td>
+                                        <button type="button" class="theme-row__open" aria-haspopup="dialog" @click.stop="openDetail(theme)">
+                                            {{ theme.name || '—' }}
+                                        </button>
+                                    </td>
                                     <td>{{ theme.author || '—' }}</td>
                                     <td>{{ variantLabel(theme.variant || 'unspecified') }}</td>
                                     <td>

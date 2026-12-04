@@ -346,9 +346,23 @@
             transition: background-color 0.2s ease;
 
             &:hover,
-            &:focus {
+            &:focus-within {
                 background-color: #eef5fa;
-                outline: none;
+            }
+        }
+
+        .theme-row__open {
+            padding: 0;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            text-align: start;
+            cursor: pointer;
+
+            &:focus-visible {
+                outline: 2px solid #0d1926;
+                outline-offset: 3px;
             }
         }
     }

@@ -163,18 +163,27 @@
     font-size: 1.3rem;
   }
 
+  // On the slider-driven page background: the text takes the page color
+  // (always readable) and the red moves to the underline.
   .required-note {
     margin: 10px 0 0;
     text-align: center;
     font-size: 1.3rem;
-    color: #cc2b2b;
+    font-weight: 700;
+    color: var(--site-foreground);
+    text-decoration: underline 2px #cc2b2b;
+    text-underline-offset: 4px;
   }
 
   .generator-card {
+    // Light cards keep dark text whatever the page background slider does
+    // to --site-foreground outside them.
+    --site-foreground: #595647;
     margin: 0 0 30px;
     padding: 20px;
     border: 1px solid #d6d6d6;
     background: #f8f8f8;
+    color: var(--site-foreground);
   }
 
   h3 {
