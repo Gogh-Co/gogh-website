@@ -959,36 +959,6 @@ function closeDetail() {
     copyMessage.value = '';
 }
 
-async function copyText(text) {
-    if (!text) {
-        return false;
-    }
-
-    try {
-        if (globalThis.navigator?.clipboard?.writeText) {
-            await globalThis.navigator.clipboard.writeText(text);
-            return true;
-        }
-    } catch {
-        // Continue to fallback below.
-    }
-
-    try {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'absolute';
-        textarea.style.left = '-9999px';
-        document.body.appendChild(textarea);
-        textarea.select();
-        const didCopy = document.execCommand('copy');
-        document.body.removeChild(textarea);
-        return didCopy;
-    } catch {
-        return false;
-    }
-}
-
 async function copyThemeName() {
     const didCopy = await copyText(selectedTheme.value?.name || '');
     copyMessage.value = didCopy ? 'stats.nameCopied' : 'stats.copyFailed';

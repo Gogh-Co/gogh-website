@@ -149,6 +149,7 @@ export default {
     install: {
         osAria: 'نظام التشغيل',
         copyAria: 'نسخ أمر التثبيت',
+        copyFailed: 'فشل النسخ. حدد الأمر وانسخه يدويًا.',
     },
 
     marquee: {

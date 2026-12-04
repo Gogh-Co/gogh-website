@@ -1,15 +1,5 @@
 <template>
     <div ref="root" class="share-site" :class="{ 'is-open': open || closing, 'is-expanded': open }" :style="{ '--share-lift': `${lift}px` }">
-        <div
-            id="share-site-panel"
-            class="share-site__panel"
-            :inert="!open || undefined"
-            @mouseover="decodeLabel"
-            @focusin="decodeLabel"
-        >
-            <ThemeShareButtons :url="url || SITE_SHARE_URL" :theme="theme || GOGH_SHARE_THEME" :theme-name="themeName" :previews="false" labels />
-        </div>
-
         <canvas ref="bits" class="share-site__bits" aria-hidden="true"></canvas>
 
         <button
@@ -25,6 +15,18 @@
             <svg v-if="!open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 22q-1.25 0-2.125-.875T14 19q0-.15.075-.7L7.05 14.2q-.4.375-.925.588T5 15q-1.25 0-2.125-.875T2 12t.875-2.125T5 9q.6 0 1.125.213t.925.587l7.025-4.1q-.05-.175-.062-.337T14 5q0-1.25.875-2.125T17 2t2.125.875T20 5t-.875 2.125T17 8q-.6 0-1.125-.213T14.95 7.2l-7.025 4.1q.05.175.063.338T8 12t-.012.363t-.063.337l7.025 4.1q.4-.375.925-.587T17 16q1.25 0 2.125.875T20 19t-.875 2.125T17 22"/></svg>
             <svg v-else xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.4 19L5 17.6l5.6-5.6L5 6.4L6.4 5l5.6 5.6L17.6 5L19 6.4L13.4 12l5.6 5.6l-1.4 1.4l-5.6-5.6z"/></svg>
         </button>
+
+        <!-- After its toggle, so Tab reaches the buttons right after opening;
+             column-reverse still stacks them above it. -->
+        <div
+            id="share-site-panel"
+            class="share-site__panel"
+            :inert="!open || undefined"
+            @mouseover="decodeLabel"
+            @focusin="decodeLabel"
+        >
+            <ThemeShareButtons :url="url || SITE_SHARE_URL" :theme="theme || GOGH_SHARE_THEME" :theme-name="themeName" :previews="false" labels />
+        </div>
     </div>
 </template>
 
@@ -205,7 +207,7 @@ onBeforeUnmount(() => {
     bottom: 16px;
     z-index: 890;
     display: flex;
-    flex-direction: column;
+    flex-direction: column-reverse;
     align-items: center;
     gap: 10px;
     transform: translateY(calc(-1 * var(--share-lift, 0px)));

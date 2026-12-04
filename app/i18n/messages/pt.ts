@@ -144,6 +144,7 @@ export default {
     install: {
         osAria: 'Sistema operacional',
         copyAria: 'Copiar o comando de instalação',
+        copyFailed: 'Não foi possível copiar. Selecione o comando e copie-o manualmente.',
     },
 
     marquee: {

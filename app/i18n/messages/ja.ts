@@ -143,6 +143,7 @@ export default {
     install: {
         osAria: 'オペレーティングシステム',
         copyAria: 'インストールコマンドをコピー',
+        copyFailed: 'コピーできませんでした。コマンドを選択して手動でコピーしてください。',
     },
 
     marquee: {

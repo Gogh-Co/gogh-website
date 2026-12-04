@@ -143,6 +143,7 @@ export default {
     install: {
         osAria: 'Sistem operasi',
         copyAria: 'Salin perintah pemasangan',
+        copyFailed: 'Gagal menyalin. Pilih perintah dan salin secara manual.',
     },
 
     marquee: {

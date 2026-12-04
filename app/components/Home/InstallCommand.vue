@@ -3,22 +3,27 @@
         <div class="install-cmd__tabs" role="tablist" :aria-label="t('install.osAria')">
             <button
                 v-for="option in OPTIONS"
+                :id="`${uid}-tab-${option.id}`"
                 :key="option.id"
+                ref="tabButtons"
                 type="button"
                 role="tab"
                 class="install-cmd__tab"
                 :class="{ 'is-active': os === option.id }"
                 :aria-selected="os === option.id"
+                :aria-controls="`${uid}-panel`"
+                :tabindex="os === option.id ? 0 : -1"
                 @click="os = option.id"
+                @keydown="onTabKeydown"
             >
                 {{ option.label }}
             </button>
             <span class="install-cmd__tab-indicator" :style="indicatorStyle" aria-hidden="true"></span>
         </div>
 
-        <div class="install-cmd__box">
+        <div :id="`${uid}-panel`" class="install-cmd__box" role="tabpanel" :aria-labelledby="`${uid}-tab-${os}`">
             <span class="install-cmd__prompt" aria-hidden="true">$</span>
-            <code class="install-cmd__code">
+            <code ref="codeEl" class="install-cmd__code">
                 <Transition name="cmd-swap" mode="out-in">
                     <span :key="os">{{ command }}</span>
                 </Transition>
@@ -35,6 +40,7 @@
                 <span class="install-cmd__copy-label">{{ copied ? t('common.copied') : t('common.copy') }}</span>
             </button>
         </div>
+        <p class="install-cmd__status" :class="{ 'is-visible': !copied && copyStatus }" role="status">{{ copyStatus }}</p>
     </div>
 </template>
 
@@ -64,8 +70,12 @@ const OPTIONS = [
     { id: 'mac', label: 'macOS · curl', command: 'bash -c "$(curl -fsSL https://gogh.website/gogh)"' },
 ];
 
+const uid = useId();
 const os = ref('linux');
 const copied = ref(false);
+const copyStatus = ref('');
+const tabButtons = ref([]);
+const codeEl = ref(null);
 let copiedTimer = null;
 
 const command = computed(() => {
@@ -77,31 +87,43 @@ const indicatorStyle = computed(() => {
     return { transform: `translateX(${index * 100}%)` };
 });
 
+// Tabs pattern: arrows (and Home / End) move between the OS tabs and pick one.
+function onTabKeydown(event) {
+    const index = OPTIONS.findIndex((option) => option.id === os.value);
+    const last = OPTIONS.length - 1;
+    const next = {
+        ArrowRight: index === last ? 0 : index + 1,
+        ArrowLeft: index === 0 ? last : index - 1,
+        Home: 0,
+        End: last,
+    }[event.key];
+    if (next === undefined) {
+        return;
+    }
+    event.preventDefault();
+    os.value = OPTIONS[next].id;
+    tabButtons.value[next]?.focus();
+}
+
 async function copy() {
-    try {
-        await navigator.clipboard.writeText(command.value);
-    } catch {
-        // Older browsers / insecure contexts: fall back to a hidden textarea.
-        const area = document.createElement('textarea');
-        area.value = command.value;
-        area.setAttribute('readonly', '');
-        area.style.position = 'fixed';
-        area.style.opacity = '0';
-        document.body.appendChild(area);
-        area.select();
-        try {
-            document.execCommand('copy');
-        } catch {
-            // Nothing else to try.
+    const ok = await copyText(command.value);
+    clearTimeout(copiedTimer);
+    if (!ok) {
+        // Select the command so it can be copied by hand.
+        copied.value = false;
+        copyStatus.value = t('install.copyFailed');
+        if (codeEl.value) {
+            window.getSelection()?.selectAllChildren(codeEl.value);
         }
-        area.remove();
+        return;
     }
 
     copied.value = true;
+    copyStatus.value = t('common.copied');
     trackEvent('Install Copy', { place: props.place, os: os.value, theme: props.themeName || 'menu' });
-    clearTimeout(copiedTimer);
     copiedTimer = setTimeout(() => {
         copied.value = false;
+        copyStatus.value = '';
     }, 1800);
 }
 
@@ -119,6 +141,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
 
 .install-cmd {
     width: 100%;
+    position: relative;
     max-width: 640px;
 }
 
@@ -168,6 +191,23 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
     border-radius: 0;
     background: var(--cream);
     transition: transform 0.5s $ease_out_expo;
+}
+
+// Read out by screen readers; shown only when the copy failed (a success is
+// already on the button).
+.install-cmd__status {
+    margin: 8px 0 0;
+    color: inherit;
+    font-size: 1.3rem;
+
+    &:not(.is-visible) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
 }
 
 .install-cmd__box {

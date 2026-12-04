@@ -144,6 +144,7 @@ export default {
     install: {
         osAria: 'Betriebssystem',
         copyAria: 'Installationsbefehl kopieren',
+        copyFailed: 'Kopieren fehlgeschlagen. Markieren Sie den Befehl und kopieren Sie ihn selbst.',
     },
 
     marquee: {
