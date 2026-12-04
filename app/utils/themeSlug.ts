@@ -13,6 +13,7 @@ export const RESERVED_THEME_SLUGS = new Set([
     'previews',
     'stats',
     'terminals',
+    'themes',
     'wallpapers',
     'wcsg',
 ]);

@@ -100,6 +100,8 @@ export default {
         darkBackground: 'Fond sombre',
         openMenu: 'Ouvrir le menu',
         closeMenu: 'Fermer le menu',
+        motionOff: 'Désactiver les animations',
+        motionOn: 'Activer les animations',
     },
 
     auth: {
@@ -242,6 +244,11 @@ export default {
         loaderDone: 'Les {count} thèmes sont décodés',
         loaderLoading: 'Décodage des palettes suivantes…',
         loaderIdle: 'Faites défiler pour en décoder plus',
+        loaderClick: 'Cliquez sur le bouton pour en décoder plus',
+        loadingLabel: 'Défilement',
+        loadingAria: 'Comment charger plus de thèmes',
+        infinite: 'Défilement infini',
+        loadMore: 'Charger {count} de plus',
     },
 
     persistence: {

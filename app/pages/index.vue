@@ -45,6 +45,18 @@
                     </ButtonFilter>
                 </div>
             </div>
+
+            <!-- Infinite scroll on/off; off shows a "Load more" button so the footer stays reachable. -->
+            <div class="filters__group load-toggle" role="group" :aria-label="t('gallery.loadingAria')">
+                <span class="filters__group-label">{{ t('gallery.loadingLabel') }}</span>
+
+                <div class="filters__group-scroll">
+                    <ButtonFilter extra-class="filter-btn--highlight" :active="autoLoad" :aria-pressed="autoLoad" :title="t('gallery.infinite')" @click="toggleAutoLoad">
+                        <svg class="toolbar-button__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18.2 8.4c-2.2 0-3.8 1.8-6.2 3.6s-4 3.6-6.2 3.6a3.6 3.6 0 0 1 0-7.2c2.2 0 3.8 1.8 6.2 3.6s4 3.6 6.2 3.6a3.6 3.6 0 0 0 0-7.2Z" /></svg>
+                        <span class="toolbar-button__label">{{ t('gallery.infinite') }}</span>
+                    </ButtonFilter>
+                </div>
+            </div>
         </GalleryToolbar>
 
 
@@ -97,7 +109,14 @@
                 :loaded="visibleThemes.length"
                 :total="filteredThemes.length"
                 :loading="loadingMore"
+                :manual="!autoLoad"
             />
+
+            <div v-if="!autoLoad && nextBatch" class="gallery-more">
+                <Button extra-class="gallery-more__btn" :disabled="loadingMore" @click="loadMore">
+                    {{ t('gallery.loadMore', { count: nextBatch }) }}
+                </Button>
+            </div>
 
             <div ref="loadMoreSentinel" class="load-more-sentinel" aria-hidden="true"></div>
         </div>
@@ -142,6 +161,7 @@ import FavoritesSignInBanner from '@/components/Terminal/FavoritesSignInBanner.v
 import PersistenceBanner from '@/components/Banner/PersistenceBanner.vue';
 import Header from '@/components/Header/Header.vue';
 import ButtonFilter from '@/components/Buttons/ButtonFilter.vue';
+import Button from '@/components/Buttons/Button.vue';
 import GalleryToolbar from '@/components/Gallery/GalleryToolbar.vue';
 import ShareSite from '@/components/Buttons/ShareSite.vue';
 import HeroSection from '@/components/Home/HeroSection.vue';
@@ -270,6 +290,24 @@ function getThemeName(theme) {
 }
 
 const visibleThemes = computed(() => filteredThemes.value.slice(0, visibleCount.value));
+const nextBatch = computed(() => Math.min(THEMES_PAGE_SIZE, filteredThemes.value.length - visibleThemes.value.length));
+
+// Infinite scroll can be switched off from the toolbar (remembered per browser).
+const AUTO_LOAD_STORAGE_KEY = 'gogh-gallery-autoload';
+const autoLoad = ref(true);
+
+function toggleAutoLoad() {
+    autoLoad.value = !autoLoad.value;
+    try {
+        localStorage.setItem(AUTO_LOAD_STORAGE_KEY, autoLoad.value ? 'on' : 'off');
+    } catch {
+        // Ignore storage failures (private browsing, disabled storage, etc.).
+    }
+    trackEvent('Gallery Load', { mode: autoLoad.value ? 'infinite' : 'button' });
+    if (autoLoad.value && sentinelInView) {
+        loadMore();
+    }
+}
 
 // Infinite scroll. With animations on, each batch "decodes" for a beat (the
 // loader's bit stream races) before the cards arrive and wave in.
@@ -286,7 +324,7 @@ function loadMore() {
         loadingMore.value = false;
         // Tall screens: keep loading while the end of the list is still visible.
         nextTick(() => {
-            if (sentinelInView) {
+            if (sentinelInView && autoLoad.value) {
                 loadMore();
             }
         });
@@ -367,6 +405,7 @@ onMounted(() => {
         if (savedViewMode === 'compact' || savedViewMode === 'detailed') {
             viewMode.value = savedViewMode;
         }
+        autoLoad.value = localStorage.getItem(AUTO_LOAD_STORAGE_KEY) !== 'off';
     } catch {
         // Ignore storage failures (private browsing, disabled storage, etc.).
     }
@@ -380,7 +419,7 @@ onMounted(() => {
     if (loadMoreSentinel.value && typeof IntersectionObserver !== 'undefined') {
         loadMoreObserver = new IntersectionObserver((entries) => {
             sentinelInView = entries.some((entry) => entry.isIntersecting);
-            if (sentinelInView) {
+            if (sentinelInView && autoLoad.value) {
                 loadMore();
             }
         }, { rootMargin: '0px 0px 120px 0px' });

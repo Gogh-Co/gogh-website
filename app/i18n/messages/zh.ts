@@ -99,6 +99,8 @@ export default {
         darkBackground: '深色背景',
         openMenu: '打开菜单',
         closeMenu: '关闭菜单',
+        motionOff: '关闭动画',
+        motionOn: '开启动画',
     },
 
     auth: {
@@ -240,6 +242,11 @@ export default {
         loaderDone: '全部 {count} 个主题已解码',
         loaderLoading: '正在解码下一批调色板…',
         loaderIdle: '继续滚动以解码更多',
+        loaderClick: '点击按钮解码更多',
+        loadingLabel: '滚动',
+        loadingAria: '如何加载更多主题',
+        infinite: '无限滚动',
+        loadMore: '再加载 {count} 个',
     },
 
     persistence: {

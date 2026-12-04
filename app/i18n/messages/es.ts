@@ -100,6 +100,8 @@ export default {
         darkBackground: 'Fondo oscuro',
         openMenu: 'Abrir menú',
         closeMenu: 'Cerrar menú',
+        motionOff: 'Desactivar animaciones',
+        motionOn: 'Activar animaciones',
     },
 
     auth: {
@@ -242,6 +244,11 @@ export default {
         loaderDone: 'Los {count} temas decodificados',
         loaderLoading: 'Decodificando las siguientes paletas…',
         loaderIdle: 'Desliza para decodificar más',
+        loaderClick: 'Pulsa el botón para decodificar más',
+        loadingLabel: 'Scroll',
+        loadingAria: 'Cómo se cargan más temas',
+        infinite: 'Scroll infinito',
+        loadMore: 'Cargar {count} más',
     },
 
     persistence: {

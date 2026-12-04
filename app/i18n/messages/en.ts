@@ -104,6 +104,8 @@ export default {
         darkBackground: 'Dark background',
         openMenu: 'Open menu',
         closeMenu: 'Close menu',
+        motionOff: 'Turn off animations',
+        motionOn: 'Turn on animations',
     },
 
     auth: {
@@ -251,6 +253,11 @@ export default {
         loaderDone: 'All {count} themes decoded',
         loaderLoading: 'Decoding the next palettes…',
         loaderIdle: 'Scroll to decode more',
+        loaderClick: 'Press the button to decode more',
+        loadingLabel: 'Scroll',
+        loadingAria: 'How more themes load',
+        infinite: 'Infinite scroll',
+        loadMore: 'Load {count} more',
     },
 
     persistence: {

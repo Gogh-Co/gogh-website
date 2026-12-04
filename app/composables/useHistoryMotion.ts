@@ -1,4 +1,5 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { motionOffByUser } from './useMotion';
 
 export const HISTORY_MOTION_KEY = 'gogh-history-motion';
 
@@ -13,7 +14,8 @@ export function useHistoryMotion() {
         calm.value = value;
         try { localStorage.setItem(HISTORY_MOTION_KEY, value ? 'calm' : 'full'); } catch { /* In-memory preference still works. */ }
     }
-    const onSystem = () => { systemReduced.value = !!preference?.matches; };
+    // The site-wide animations toggle counts as the system asking for less motion.
+    const onSystem = () => { systemReduced.value = !!preference?.matches || motionOffByUser(); };
     const onStorage = (event: StorageEvent) => {
         if (event.key === HISTORY_MOTION_KEY) calm.value = event.newValue === 'calm';
     };

@@ -148,9 +148,16 @@ export default defineNuxtConfig({
       nitroConfig.prerender.routes = [
         ...(nitroConfig.prerender.routes ?? []),
         '/sitemap.xml',
+        '/themes',
         ...(await themePageRoutes()),
       ]
     },
+  },
+
+  // /themes is only an alias: /previews/ stays the real page. GitHub Pages
+  // can't send redirects, so the prerender writes a meta-refresh page here.
+  routeRules: {
+    '/themes': { redirect: { to: '/previews/', statusCode: 301 } },
   },
 
   modules: [

@@ -2,6 +2,9 @@
 // as a random 0/1 bit, then the real characters resolve (left to right, or in
 // a random order).
 // Client-only; it rewrites text nodes in place and always restores them.
+// Skipped (text stays as is) when motion is reduced or turned off.
+
+import { prefersReducedMotion } from '../composables/useMotion';
 
 const GLYPH = /[\p{L}\p{N}]/gu;
 
@@ -68,7 +71,7 @@ interface Track {
 const running = new WeakMap<Element, () => void>();
 
 export function binaryDecode(element: Element | null | undefined, { duration = 600, delay = 0, order = 'ltr', rate = 0 }: DecodeOptions = {}): void {
-    if (!element || typeof document === 'undefined') {
+    if (!element || typeof document === 'undefined' || prefersReducedMotion()) {
         return;
     }
 

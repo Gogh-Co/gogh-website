@@ -43,17 +43,16 @@ export function useGalleryReveal(grid: Ref<HTMLElement | null>) {
     }
 
     function onIntersect(entries: IntersectionObserverEntry[]) {
+        // Reading order: row by row, left to right. The entries already carry
+        // their boxes; measuring again would force a layout of the whole grid.
         const entering = entries
-            .filter((entry) => entry.isIntersecting)
-            .map((entry) => entry.target as HTMLElement)
-            .filter((card) => !card.classList.contains('is-revealed'));
-
-        // Reading order: row by row, left to right.
-        entering.sort((a, b) => {
-            const ra = a.getBoundingClientRect();
-            const rb = b.getBoundingClientRect();
-            return Math.abs(ra.top - rb.top) > 8 ? ra.top - rb.top : ra.left - rb.left;
-        });
+            .filter((entry) => entry.isIntersecting && !entry.target.classList.contains('is-revealed'))
+            .sort((a, b) => {
+                const ra = a.boundingClientRect;
+                const rb = b.boundingClientRect;
+                return Math.abs(ra.top - rb.top) > 8 ? ra.top - rb.top : ra.left - rb.left;
+            })
+            .map((entry) => entry.target as HTMLElement);
 
         entering.forEach((card, index) => {
             observer?.unobserve(card);

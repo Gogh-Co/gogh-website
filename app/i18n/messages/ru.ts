@@ -102,6 +102,8 @@ export default {
         darkBackground: 'Тёмный фон',
         openMenu: 'Открыть меню',
         closeMenu: 'Закрыть меню',
+        motionOff: 'Выключить анимации',
+        motionOn: 'Включить анимации',
     },
 
     auth: {
@@ -246,6 +248,11 @@ export default {
         loaderDone: 'Все темы декодированы: {count}',
         loaderLoading: 'Декодируем следующие палитры…',
         loaderIdle: 'Листайте, чтобы декодировать ещё',
+        loaderClick: 'Нажмите кнопку, чтобы декодировать ещё',
+        loadingLabel: 'Прокрутка',
+        loadingAria: 'Как загружаются темы',
+        infinite: 'Бесконечная прокрутка',
+        loadMore: 'Загрузить ещё {count}',
     },
 
     persistence: {

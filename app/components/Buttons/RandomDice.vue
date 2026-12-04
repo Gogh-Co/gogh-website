@@ -1,10 +1,10 @@
 <template>
     <!-- The header uses a larger wireframe cube; the floating dock keeps its
          flat icon that becomes 3D on hover. -->
-    <span class="random-dice" :class="{ 'random-dice--wireframe': variant === 'wireframe' }" aria-hidden="true">
+    <span class="random-dice" :class="{ 'random-dice--wireframe wireframe-icon': variant === 'wireframe' }" aria-hidden="true">
         <svg class="random-dice__flat" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m2.5 3a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3m9 0a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3M12 10.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3M7.5 15a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3m9 0a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3"/></svg>
         <span class="random-dice__stage">
-            <span class="random-dice__cube">
+            <span class="random-dice__cube" :class="{ 'wireframe-icon__shape': variant === 'wireframe' }">
                 <span v-for="face in 6" :key="face" class="random-dice__face" :class="`random-dice__face--${face}`"></span>
                 <template v-if="variant === 'wireframe'">
                     <span v-for="edge in 12" :key="`edge-${edge}`" class="random-dice__edge" :class="`random-dice__edge--${edge}`"></span>
@@ -124,12 +124,12 @@ defineProps({
             opacity: 1;
         }
 
-        .random-dice__cube {
+        .random-dice:not(.random-dice--wireframe) .random-dice__cube {
             animation: random-dice-tumble 2.6s linear infinite;
         }
     }
 
-    .random-dice-host.is-loading .random-dice__cube {
+    .random-dice-host.is-loading .random-dice:not(.random-dice--wireframe) .random-dice__cube {
         animation-duration: 0.7s;
     }
 }
@@ -162,12 +162,11 @@ defineProps({
 .random-dice--wireframe {
     --dice-size: 18px;
     --dice-pip: 1px;
-    width: 27px;
-    height: 27px;
+    width: var(--wireframe-icon-size);
+    height: var(--wireframe-icon-size);
 
     .random-dice__flat { display: none; }
-    .random-dice__stage { opacity: 1; perspective: 140px; }
-    .random-dice__cube { transform: rotateX(-24deg) rotateY(-32deg); }
+    .random-dice__stage { opacity: 1; perspective: var(--wireframe-icon-perspective); }
 
     // The ink-tinted faces mask the rear edges while blending into the site.
     // Each physical edge is still drawn only once.
@@ -175,13 +174,13 @@ defineProps({
         inset: 0;
         border: 0;
         border-radius: 0;
-        background-color: rgba(10, 15, 20, 0.94);
+        background-color: var(--wireframe-icon-ink);
     }
 }
 
 .random-dice__edge {
     position: absolute;
-    background: color-mix(in srgb, currentColor 75%, transparent);
+    background: var(--wireframe-icon-edge);
     pointer-events: none;
 
     &--1, &--2, &--3, &--4 {
@@ -217,25 +216,15 @@ defineProps({
     &--11, &--12 { transform: translateX(calc(var(--dice-size) / 2)) rotateY(90deg); }
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .random-dice-host:hover .random-dice--wireframe .random-dice__cube,
-    .random-dice-host:focus-visible .random-dice--wireframe .random-dice__cube {
-        animation: random-dice-wireframe-tumble 2.6s linear infinite;
+@media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion='off']) .random-dice-host.is-loading .random-dice--wireframe .random-dice__cube {
+        animation: wireframe-icon-tumble 0.7s linear infinite;
     }
-}
-
-.random-dice-host.is-loading .random-dice--wireframe .random-dice__cube {
-    animation: random-dice-wireframe-tumble 0.7s linear infinite;
-}
-
-@keyframes random-dice-wireframe-tumble {
-    from { transform: rotateX(-24deg) rotateY(-32deg); }
-    to { transform: rotateX(336deg) rotateY(328deg); }
 }
 
 // No tumbling: hovering just shows the die at rest, tilted to read as 3D.
 @media (prefers-reduced-motion: reduce) {
-    .random-dice-host .random-dice__cube {
+    .random-dice-host .random-dice:not(.random-dice--wireframe) .random-dice__cube {
         animation: none !important;
         transform: rotateX(-24deg) rotateY(32deg);
     }

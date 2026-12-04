@@ -568,10 +568,7 @@ $header_height: 72px;
     }
 }
 
-// Random theme: the die itself is RandomDice.vue (shared with the floating
-// button next to "back to top").
-.gogh-header__random {
-    position: relative;
+.gogh-header__wireframe-button {
     width: 44px;
     height: 44px;
     border: 0;
@@ -581,14 +578,19 @@ $header_height: 72px;
         transform: none;
     }
 
-    &:disabled {
-        cursor: progress;
-    }
-
     @media (max-width: 991.98px) {
         width: 100%;
         height: auto;
         gap: 14px;
+        border-bottom: 1px solid var(--ink-line);
+    }
+}
+
+.gogh-header__random {
+    position: relative;
+
+    &:disabled {
+        cursor: progress;
     }
 }
 

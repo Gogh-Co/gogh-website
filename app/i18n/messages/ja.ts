@@ -99,6 +99,8 @@ export default {
         darkBackground: '暗い背景',
         openMenu: 'メニューを開く',
         closeMenu: 'メニューを閉じる',
+        motionOff: 'アニメーションをオフ',
+        motionOn: 'アニメーションをオン',
     },
 
     auth: {
@@ -240,6 +242,11 @@ export default {
         loaderDone: '全 {count} 件のテーマをデコードしました',
         loaderLoading: '次のパレットをデコード中…',
         loaderIdle: 'スクロールしてさらにデコード',
+        loaderClick: 'ボタンを押してさらにデコード',
+        loadingLabel: 'スクロール',
+        loadingAria: 'テーマの読み込み方法',
+        infinite: '無限スクロール',
+        loadMore: 'さらに{count}件読み込む',
     },
 
     persistence: {

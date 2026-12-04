@@ -18,10 +18,43 @@ function ensurePlugins() {
     }
 }
 
+// The header's animations toggle. app.vue mirrors it as <html data-motion="off">
+// before first paint, which stops CSS animations and transitions (app.scss).
+export const MOTION_STORAGE_KEY = 'gogh-motion';
+
+export function motionOffByUser(): boolean {
+    if (!import.meta.client) {
+        return false;
+    }
+    try {
+        return localStorage.getItem(MOTION_STORAGE_KEY) === 'off';
+    } catch {
+        return false;
+    }
+}
+
+// Animations are wired up on mount all over the site, so a reload is what
+// applies the new choice everywhere at once.
+export function setMotionOff(off: boolean) {
+    try {
+        if (off) {
+            localStorage.setItem(MOTION_STORAGE_KEY, 'off');
+        } else {
+            localStorage.removeItem(MOTION_STORAGE_KEY);
+        }
+    } catch {
+        // Storage blocked: the choice can't persist, so a reload would undo it.
+        document.documentElement.dataset.motion = off ? 'off' : '';
+        return;
+    }
+    window.location.reload();
+}
+
 export function prefersReducedMotion(): boolean {
-    return import.meta.client
-        && typeof window.matchMedia === 'function'
-        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return import.meta.client && (
+        motionOffByUser()
+        || (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    );
 }
 
 export function useGsap() {

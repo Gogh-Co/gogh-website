@@ -19,7 +19,7 @@
         </div>
 
         <div class="gallery-loader__status">
-            {{ done ? t('gallery.loaderDone', { count: total }) : loading ? t('gallery.loaderLoading') : t('gallery.loaderIdle') }}
+            {{ done ? t('gallery.loaderDone', { count: total }) : loading ? t('gallery.loaderLoading') : manual ? t('gallery.loaderClick') : t('gallery.loaderIdle') }}
         </div>
     </div>
 </template>
@@ -39,6 +39,11 @@ const props = defineProps({
         default: 0,
     },
     loading: {
+        type: Boolean,
+        default: false,
+    },
+    // Infinite scroll is off: more themes come from the "Load more" button.
+    manual: {
         type: Boolean,
         default: false,
     },
@@ -68,14 +73,15 @@ function flicker() {
     bits.value = Array.from({ length: BIT_GROUPS }, () => randomBits(8)).join(' ');
 }
 
-// Fast while a batch loads, a slow idle shimmer otherwise, frozen when done.
+// Flickers only while a batch loads. No idle shimmer: rewriting text forever
+// kept the browser re-laying out the page while people scrolled.
 function schedule() {
     clearInterval(timer);
     timer = null;
-    if (done.value || prefersReducedMotion()) {
+    if (done.value || !props.loading || prefersReducedMotion()) {
         return;
     }
-    timer = setInterval(flicker, props.loading ? 55 : 420);
+    timer = setInterval(flicker, 55);
 }
 
 watch(() => [props.loading, done.value], schedule);

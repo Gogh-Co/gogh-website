@@ -1,0 +1,29 @@
+.wireframe-icon {
+    --wireframe-icon-size: 27px;
+    --wireframe-icon-perspective: 140px;
+    --wireframe-icon-ink: rgba(10, 15, 20, 0.94);
+    --wireframe-icon-edge: color-mix(in srgb, currentColor 75%, transparent);
+    --wireframe-icon-tilt: rotateX(-24deg) rotateY(-32deg);
+}
+
+.wireframe-icon__shape {
+    transform: var(--wireframe-icon-tilt);
+    transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion='off']) .wireframe-icon-host:focus-visible .wireframe-icon__shape {
+        animation: wireframe-icon-tumble 2.6s linear infinite;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        html:not([data-motion='off']) .wireframe-icon-host:hover .wireframe-icon__shape {
+            animation: wireframe-icon-tumble 2.6s linear infinite;
+        }
+    }
+}
+
+@keyframes wireframe-icon-tumble {
+    from { transform: var(--wireframe-icon-tilt); }
+    to { transform: rotateX(336deg) rotateY(328deg); }
+}

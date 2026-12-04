@@ -105,6 +105,8 @@ export default {
         darkBackground: 'خلفية داكنة',
         openMenu: 'فتح القائمة',
         closeMenu: 'إغلاق القائمة',
+        motionOff: 'إيقاف الحركة',
+        motionOn: 'تشغيل الحركة',
     },
 
     auth: {
@@ -251,6 +253,11 @@ export default {
         loaderDone: 'تم فك ترميز كل السمات ({count})',
         loaderLoading: 'جارٍ فك ترميز اللوحات التالية…',
         loaderIdle: 'مرّر لفك ترميز المزيد',
+        loaderClick: 'اضغط الزر لفك ترميز المزيد',
+        loadingLabel: 'التمرير',
+        loadingAria: 'طريقة تحميل المزيد من السمات',
+        infinite: 'تمرير لا نهائي',
+        loadMore: 'تحميل {count} أخرى',
     },
 
     persistence: {

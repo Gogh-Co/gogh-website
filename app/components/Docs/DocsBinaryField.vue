@@ -144,7 +144,7 @@ function onVisibility() {
 }
 
 function onMotionChange() {
-    reducedMotion = motionQuery.matches;
+    reducedMotion = prefersReducedMotion();
     if (reducedMotion) stop();
     else start();
 }
@@ -158,7 +158,7 @@ watch(() => props.palette, () => nextTick(() => {
 
 onMounted(() => {
     motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    reducedMotion = motionQuery.matches;
+    reducedMotion = prefersReducedMotion();
     motionQuery.addEventListener('change', onMotionChange);
     document.addEventListener('visibilitychange', onVisibility);
 

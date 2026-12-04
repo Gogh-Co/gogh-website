@@ -100,6 +100,8 @@ export default {
         darkBackground: 'Dunkler Hintergrund',
         openMenu: 'Menü öffnen',
         closeMenu: 'Menü schließen',
+        motionOff: 'Animationen ausschalten',
+        motionOn: 'Animationen einschalten',
     },
 
     auth: {
@@ -242,6 +244,11 @@ export default {
         loaderDone: 'Alle {count} Themes decodiert',
         loaderLoading: 'Die nächsten Paletten werden decodiert…',
         loaderIdle: 'Scrollen, um mehr zu decodieren',
+        loaderClick: 'Klicke auf den Button, um mehr zu dekodieren',
+        loadingLabel: 'Scrollen',
+        loadingAria: 'Wie weitere Themes laden',
+        infinite: 'Endloses Scrollen',
+        loadMore: '{count} weitere laden',
     },
 
     persistence: {

@@ -387,7 +387,7 @@ function startEffects() {
     const { gsap, ScrollTrigger } = useGsap();
     media = gsap.matchMedia(root.value);
     media.add({ wide: '(min-width: 768px)', desktop: '(min-width: 992px)', motion: '(prefers-reduced-motion: no-preference)' }, ({ conditions }) => {
-        if (!conditions.motion) return;
+        if (!conditions.motion || motionOffByUser()) return;
         const { wide, desktop } = conditions;
         const blurIn = { opacity: 0, y: 24 };
 

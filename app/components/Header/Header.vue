@@ -92,7 +92,7 @@
                 <div class="gogh-header__tools">
                     <button
                         type="button"
-                        class="gogh-header__theme-toggle gogh-header__random random-dice-host"
+                        class="gogh-header__theme-toggle gogh-header__wireframe-button gogh-header__random wireframe-icon-host random-dice-host"
                         :class="{ 'is-loading': randomLoading, 'is-pressed': randomKeyPressed }"
                         :aria-label="t('header.randomAria')"
                         aria-keyshortcuts="r"
@@ -116,6 +116,18 @@
                             </span>
                             <kbd class="gogh-header__random-key">R</kbd>
                         </span>
+                    </button>
+
+                    <!-- Site-wide animations switch (useMotion.ts); applying it reloads the page. -->
+                    <button
+                        type="button"
+                        class="gogh-header__theme-toggle gogh-header__wireframe-button wireframe-icon-host"
+                        :aria-label="motionOff ? t('header.motionOn') : t('header.motionOff')"
+                        :title="motionOff ? t('header.motionOn') : t('header.motionOff')"
+                        @click="setMotionOff(!motionOff)"
+                    >
+                        <MotionStar :off="motionOff" />
+                        <span class="gogh-header__theme-toggle-label">{{ motionOff ? t('header.motionOn') : t('header.motionOff') }}</span>
                     </button>
 
                     <LanguageSwitcher />
@@ -147,6 +159,7 @@
 import githubButtonsScript from '@/assets/static/buttons.js?raw';
 import AuthControl from '@/components/Auth/AuthControl.vue';
 import LanguageSwitcher from '@/components/I18n/LanguageSwitcher.vue';
+import MotionStar from '@/components/Buttons/MotionStar.vue';
 import RandomDice from '@/components/Buttons/RandomDice.vue';
 import { createHeaderSignature } from '@/utils/headerSignature';
 
@@ -226,6 +239,8 @@ const route = useRoute();
 const { randomLoading, prefetchThemePaths, openRandomTheme } = useRandomTheme();
 const randomKeyPressed = ref(false);
 let randomKeyTimer = 0;
+// Read after mount: the saved choice lives in localStorage.
+const motionOff = ref(false);
 
 // Already on the home page the link would be a no-op, so it scrolls back to
 // the top instead (after the mobile menu has released the page scroll).
@@ -352,6 +367,7 @@ onMounted(async () => {
     mountGithubButtons();
     initPageTheme();
     initFavorites();
+    motionOff.value = motionOffByUser();
 
     lastScrollY = window.scrollY;
     onScroll();

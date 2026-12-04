@@ -51,6 +51,12 @@ useHead({
         { name: 'theme-color', content: '#121f2a', key: 'theme-color' },
     ],
     script: [
+        // Before first paint, so CSS motion never starts for visitors who
+        // turned animations off (see useMotion.ts).
+        {
+            innerHTML: `try{localStorage.getItem('${MOTION_STORAGE_KEY}')==='off'&&(document.documentElement.dataset.motion='off')}catch(e){}`,
+            tagPosition: 'head',
+        },
         {
             type: 'application/ld+json',
             innerHTML: JSON.stringify({

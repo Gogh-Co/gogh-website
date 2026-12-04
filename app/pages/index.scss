@@ -187,6 +187,61 @@
     height: 1px;
 }
 
+// Off-screen cards skip layout and paint, so a long list (up to ~1,200
+// cards) scrolls smoothly and a change inside one card doesn't re-lay out
+// the whole grid. Set on the card box itself so its own hover shadow isn't
+// clipped; `auto` remembers each card's real height once it has rendered.
+.gallery-grid {
+    :deep(.compact-card) {
+        content-visibility: auto;
+        contain-intrinsic-block-size: auto 120px;
+    }
+
+    :deep(.terminal) {
+        content-visibility: auto;
+        contain-intrinsic-block-size: auto 360px;
+    }
+}
+
+// Infinite scroll switch: it changes how the whole list behaves, so it wears
+// an accent ring that stands out from the filters around it.
+.load-toggle .filter-btn--highlight.btn {
+    box-shadow: inset 0 0 0 2px #FF0883;
+    font-weight: 700;
+
+    &:not(.active) {
+        color: #FF0883;
+    }
+}
+
+// Infinite scroll off: the next batch loads on click.
+.gallery-more {
+    display: flex;
+    justify-content: center;
+    margin: 24px 0 8px;
+
+    .gallery-more__btn.btn {
+        min-height: $tap_target_min;
+        padding: 0.9rem 2.4rem;
+        border: 2px solid #FF0883;
+        background: transparent;
+        color: var(--site-foreground);
+        font-size: 1.4rem;
+        font-weight: 700;
+
+        &:hover,
+        &:focus-visible {
+            background: #FF0883;
+            color: #fff;
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: progress;
+        }
+    }
+}
+
 .themes-status {
     margin: 10px 0 30px;
     padding: 14px 16px;

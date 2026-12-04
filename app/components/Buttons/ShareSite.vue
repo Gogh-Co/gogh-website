@@ -82,7 +82,7 @@ watch(open, (isOpen) => {
     stopBits();
     closing.value = false;
     const buttons = [...(root.value?.querySelectorAll('.share-buttons__btn') ?? [])];
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    if (prefersReducedMotion()) {
         buttons.forEach((button) => delete button.dataset.bits);
         return;
     }

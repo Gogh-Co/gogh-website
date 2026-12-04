@@ -99,6 +99,8 @@ export default {
         darkBackground: 'Latar gelap',
         openMenu: 'Buka menu',
         closeMenu: 'Tutup menu',
+        motionOff: 'Matikan animasi',
+        motionOn: 'Nyalakan animasi',
     },
 
     auth: {
@@ -240,6 +242,11 @@ export default {
         loaderDone: 'Semua {count} tema terurai',
         loaderLoading: 'Mengurai palet berikutnya…',
         loaderIdle: 'Gulir untuk mengurai lebih banyak',
+        loaderClick: 'Tekan tombol untuk memecahkan kode lebih banyak',
+        loadingLabel: 'Gulir',
+        loadingAria: 'Cara memuat tema lainnya',
+        infinite: 'Gulir tanpa batas',
+        loadMore: 'Muat {count} lagi',
     },
 
     persistence: {
