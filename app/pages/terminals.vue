@@ -67,7 +67,9 @@ useHead({
 
 const terminals = [
     { name: 'Alacritty', url: 'https://github.com/alacritty/alacritty', image: 'alacritty.jpg' },
+    { name: 'Black Box', url: 'https://gitlab.gnome.org/raggesilver/blackbox', image: 'black-box.jpg' },
     { name: 'Contour', url: 'https://contour-terminal.org/', image: 'contour.jpg' },
+    { name: 'COSMIC Terminal', url: 'https://github.com/pop-os/cosmic-term', image: 'cosmic-terminal.jpg' },
     { name: 'Cygwin', url: 'https://www.cygwin.com/', image: 'cygwin.jpg' },
     { name: 'Foot', url: 'https://codeberg.org/dnkl/foot', image: 'foot.jpg' },
     { name: 'Ghostty', url: 'https://ghostty.org/', image: 'ghostty.jpg' },
@@ -81,8 +83,11 @@ const terminals = [
     { name: 'Pantheon / Elementary', url: 'https://github.com/elementary/terminal', image: 'pantheon.jpg' },
     { name: 'st+', url: 'https://github.com/vishnu350/st', image: 'st-plus.jpg' },
     { name: 'Tilix', url: 'https://gnunn1.github.io/tilix-web/', image: 'tilix.jpg' },
+    { name: 'VS Code', url: 'https://code.visualstudio.com/docs/terminal/basics', image: 'vscode.jpg' },
     { name: 'Wezterm', url: 'https://wezterm.org/', image: 'wezterm.jpg' },
+    { name: 'Windows Terminal', url: 'https://learn.microsoft.com/windows/terminal/', image: 'windows-terminal.jpg' },
     { name: 'XFCE4 Terminal', url: 'https://docs.xfce.org/apps/terminal/start', image: 'xfce4-terminal.jpg' },
+    { name: 'xterm', url: 'https://invisible-island.net/xterm/', image: 'xterm.jpg' },
     { name: 'Terminator', url: 'https://github.com/gnome-terminator/terminator', image: 'terminator.jpg' },
     { name: 'Zellij', url: 'https://zellij.dev/', image: 'zellij.jpg' },
 ];
