@@ -67,6 +67,7 @@ useHead({
 
 const terminals = [
     { name: 'Alacritty', url: 'https://github.com/alacritty/alacritty', image: 'alacritty.jpg' },
+    { name: 'Contour', url: 'https://contour-terminal.org/', image: 'contour.jpg' },
     { name: 'Cygwin', url: 'https://www.cygwin.com/', image: 'cygwin.jpg' },
     { name: 'Foot', url: 'https://codeberg.org/dnkl/foot', image: null },
     { name: 'Ghostty', url: 'https://ghostty.org/', image: 'ghostty.jpg' },
@@ -83,6 +84,7 @@ const terminals = [
     { name: 'Wezterm', url: 'https://wezterm.org/', image: 'wezterm.jpg' },
     { name: 'XFCE4 Terminal', url: 'https://docs.xfce.org/apps/terminal/start', image: 'xfce4-terminal.jpg' },
     { name: 'Terminator', url: 'https://github.com/gnome-terminator/terminator', image: 'terminator.jpg' },
+    { name: 'Zellij', url: 'https://zellij.dev/', image: 'zellij.jpg' },
 ];
 </script>
 
