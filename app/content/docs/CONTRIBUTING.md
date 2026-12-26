@@ -32,6 +32,8 @@ template — replace the hex values with your own:
 ---
 name: 'Gogh'
 author: ''             # 'Author Name (http://website.com)'
+author_name: ''        # Author Name
+author_url: ''         # http://website.com
 variant: ''            # dark or light (lowercase)
 
 color_01: '#292D3E'    # Black (Host)
@@ -78,6 +80,10 @@ style on it. Rules (checked automatically by `task validate`, see step 4):
   `Dracula+` and `dracula` all become `dracula`) — **required**. Existing
   themes keep their name, so pick a different one.
 - Foreground/background contrast of at least 2.5:1 — **recommended**, won't block your PR if you skip it.
+- `author_name` and `author_url` split the `author:` value into its name and
+  link (e.g. `author: 'Stranger Theme (https://strangertheme.com)'` →
+  `author_name: 'Stranger Theme'`, `author_url: 'https://strangertheme.com'`).
+  Fill them in whenever you know them; leave them empty otherwise.
 - All 16 ANSI colors, plus `background`, `foreground`, `cursor`.
 - Every hex value **uppercase** (`#FF0000`, not `#ff0000`) — **required**.
 
@@ -128,6 +134,10 @@ task validate TITLE="theme: Add Your Theme Name"
   newly added theme, not one you're just editing).
 - **Contrast**: as in step 2, but recommended only — it's reported, not required.
 - **Colors**: every hex value uppercase, as in step 2.
+
+A bot comments on the PR with a picture of each theme in it, painted in a
+sample terminal session, and updates it on every push: check that it looks
+the way you meant.
 
 CI regenerates `data/`, `installs/`, `gogh.sh`, etc. automatically once a
 maintainer merges it.
