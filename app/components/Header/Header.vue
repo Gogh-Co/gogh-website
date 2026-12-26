@@ -171,7 +171,7 @@ defineProps({
 // Labels are message keys.
 const RESOURCE_LINKS = [
     { to: '/generator', label: 'header.nav.generator', colorIndex: 10 },
-    { to: '/wcsg', label: 'header.nav.wcag', colorIndex: 12 },
+    { to: '/wcag', label: 'header.nav.wcag', colorIndex: 12 },
     { to: '/docs/', label: 'header.nav.docs', colorIndex: 13 },
     { to: '/terminals', label: 'header.nav.terminals', colorIndex: 14 },
 ];

@@ -153,7 +153,7 @@ export default {
             body: [
                 'A value like `#e74c3c` is three bytes in the [sRGB](https://www.w3.org/Graphics/Color/sRGB) color space: how much red, green and blue light each subpixel emits, from 0 to 255. Screens mix light **additively**: red and green make yellow, all three at full make white. sRGB values are **gamma encoded**, so 128 is not half the light of 255, roughly a fifth.',
                 'To estimate whether text is readable, [WCAG](https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio) converts each color to **relative luminance** and compares them: `(L1 + 0.05) / (L2 + 0.05)`, from 1:1 to 21:1. 4.5:1 is the AA minimum for normal text and 7:1 is AAA. Newer models like [APCA](https://github.com/Myndex/SAPC-APCA) also weigh font size and whether text is light on dark or dark on light. Typography and the reader’s eyes matter too.',
-                'Perceptual spaces such as **OKLCH** ([CSS Color 4](https://www.w3.org/TR/css-color-4/#ok-lab)) let designers set lightness apart from hue and chroma, which makes it easier to give “red” and “blue” a similar perceived brightness. The [WCAG page](/wcsg) on this site measures every Gogh theme with the WCAG formula above.',
+                'Perceptual spaces such as **OKLCH** ([CSS Color 4](https://www.w3.org/TR/css-color-4/#ok-lab)) let designers set lightness apart from hue and chroma, which makes it easier to give “red” and “blue” a similar perceived brightness. The [WCAG page](/wcag) on this site measures every Gogh theme with the WCAG formula above.',
             ],
         },
         etiquette: {

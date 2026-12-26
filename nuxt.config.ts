@@ -165,6 +165,7 @@ export default defineNuxtConfig({
         ...(nitroConfig.prerender.routes ?? []),
         '/sitemap.xml',
         '/themes',
+        '/wcsg',
         THEME_CATALOGUE_PATH,
         // The header's only link to them sits in a v-if submenu, so the
         // crawler would never find them.
@@ -176,10 +177,12 @@ export default defineNuxtConfig({
     },
   },
 
-  // /themes is only an alias: /previews/ stays the real page. GitHub Pages
-  // can't send redirects, so the prerender writes a meta-refresh page here.
+  // /themes is only an alias: /previews/ stays the real page, and /wcsg is the
+  // old, misspelled address of /wcag/. GitHub Pages can't send redirects, so
+  // the prerender writes a meta-refresh page here.
   routeRules: {
     '/themes': { redirect: { to: '/previews/', statusCode: 301 } },
+    '/wcsg': { redirect: { to: '/wcag/', statusCode: 301 } },
   },
 
   modules: [

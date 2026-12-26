@@ -150,7 +150,7 @@ export default {
             body: [
                 'Um valor como `#e74c3c` representa três bytes no espaço de cores [sRGB](https://www.w3.org/Graphics/Color/sRGB): quanta luz vermelha, verde e azul cada subpixel emite, de 0 a 255. Telas misturam luz de forma **aditiva**: vermelho e verde dão amarelo; as três cores no máximo dão branco. Os valores sRGB têm **codificação gama**, então 128 não é metade da luz de 255, mas cerca de um quinto.',
                 'Para estimar a legibilidade do texto, a [WCAG](https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio) converte cada cor em **luminância relativa** e as compara: `(L1 + 0.05) / (L2 + 0.05)`, de 1:1 a 21:1. O mínimo AA para texto normal é 4,5:1; para AAA, 7:1. Modelos mais recentes, como o [APCA](https://github.com/Myndex/SAPC-APCA), também consideram o tamanho da fonte e se o texto é claro sobre fundo escuro ou o inverso. A tipografia e os olhos de quem lê também contam.',
-                'Espaços perceptuais como **OKLCH** ([CSS Color 4](https://www.w3.org/TR/css-color-4/#ok-lab)) permitem ajustar a luminosidade separadamente do matiz e do croma, facilitando dar ao “vermelho” e ao “azul” um brilho percebido semelhante. A [página WCAG](/wcsg) deste site avalia todos os temas Gogh com a fórmula WCAG acima.',
+                'Espaços perceptuais como **OKLCH** ([CSS Color 4](https://www.w3.org/TR/css-color-4/#ok-lab)) permitem ajustar a luminosidade separadamente do matiz e do croma, facilitando dar ao “vermelho” e ao “azul” um brilho percebido semelhante. A [página WCAG](/wcag) deste site avalia todos os temas Gogh com a fórmula WCAG acima.',
             ],
         },
         etiquette: {

@@ -165,12 +165,12 @@ useSeoMeta({
     description,
     ogTitle: title,
     ogDescription: description,
-    ogUrl: canonicalUrl('/wcsg/'),
+    ogUrl: canonicalUrl('/wcag/'),
     twitterTitle: title,
     twitterDescription: description,
 });
 useHead({
-    link: [{ rel: 'canonical', href: canonicalUrl('/wcsg/') }],
+    link: [{ rel: 'canonical', href: canonicalUrl('/wcag/') }],
 });
 
 const data = ref([])
@@ -284,5 +284,5 @@ onUnmounted(() => {
 </script>
 
 <style lang="scss" scoped>
-@use '@/pages/wcsg.scss';
+@use '@/pages/wcag.scss';
 </style>

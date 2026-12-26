@@ -2,7 +2,7 @@ import { defineComponent, h, type VNode } from 'vue';
 import { NuxtLink } from '#components';
 
 // Renders the history page's light inline markup without v-html:
-// **bold**, *italic*, `code` and [label](url). Site paths (/wcsg) become
+// **bold**, *italic*, `code` and [label](url). Site paths (/wcag) become
 // NuxtLinks; anything else opens in a new tab.
 const TOKEN = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g;
 

@@ -67,7 +67,7 @@ const { t } = useI18n();
 // Copy lives in bento.<id>.{kicker,title,description}.
 const CARDS = [
     { id: 'generator', to: '/generator' },
-    { id: 'wcag', to: '/wcsg' },
+    { id: 'wcag', to: '/wcag' },
     { id: 'stats', to: '/stats' },
     { id: 'wallpapers', to: '/wallpapers' },
     { id: 'terminals', to: '/terminals' },

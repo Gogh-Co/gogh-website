@@ -21,7 +21,7 @@
                     <span class="gogh-footer__col-title">{{ t('footer.explore') }}</span>
                     <NuxtLink to="/">{{ t('header.nav.themes') }}</NuxtLink>
                     <NuxtLink to="/generator">{{ t('header.nav.generator') }}</NuxtLink>
-                    <NuxtLink to="/wcsg">{{ t('footer.wcagData') }}</NuxtLink>
+                    <NuxtLink to="/wcag">{{ t('footer.wcagData') }}</NuxtLink>
                     <NuxtLink to="/stats">{{ t('header.nav.stats') }}</NuxtLink>
                     <NuxtLink to="/wallpapers">{{ t('header.nav.wallpapers') }}</NuxtLink>
                     <NuxtLink to="/terminals">{{ t('header.nav.terminals') }}</NuxtLink>

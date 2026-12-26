@@ -150,7 +150,7 @@ export default {
             body: [
                 'Nilai seperti `#e74c3c` adalah tiga byte dalam ruang warna [sRGB](https://www.w3.org/Graphics/Color/sRGB): banyaknya cahaya merah, hijau, dan biru yang dipancarkan setiap subpiksel, dari 0 hingga 255. Layar mencampur cahaya secara **aditif**: merah dan hijau menghasilkan kuning; ketiganya pada tingkat penuh menghasilkan putih. Nilai sRGB **dikodekan dengan gamma**, sehingga 128 bukan separuh cahaya 255, melainkan kira-kira seperlimanya.',
                 'Untuk memperkirakan keterbacaan teks, [WCAG](https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio) mengubah setiap warna menjadi **luminans relatif** lalu membandingkannya: `(L1 + 0.05) / (L2 + 0.05)`, dari 1:1 hingga 21:1. Batas minimum AA untuk teks normal adalah 4,5:1, sedangkan AAA 7:1. Model lebih baru seperti [APCA](https://github.com/Myndex/SAPC-APCA) juga mempertimbangkan ukuran huruf dan apakah teks terang di atas latar gelap atau sebaliknya. Tipografi dan mata pembaca juga berperan.',
-                'Ruang perseptual seperti **OKLCH** ([CSS Color 4](https://www.w3.org/TR/css-color-4/#ok-lab)) memungkinkan desainer mengatur kecerahan terpisah dari rona dan kroma, sehingga “merah” dan “biru” lebih mudah dibuat tampak sama terang. [Halaman WCAG](/wcsg) di situs ini mengukur setiap tema Gogh dengan rumus WCAG di atas.',
+                'Ruang perseptual seperti **OKLCH** ([CSS Color 4](https://www.w3.org/TR/css-color-4/#ok-lab)) memungkinkan desainer mengatur kecerahan terpisah dari rona dan kroma, sehingga “merah” dan “biru” lebih mudah dibuat tampak sama terang. [Halaman WCAG](/wcag) di situs ini mengukur setiap tema Gogh dengan rumus WCAG di atas.',
             ],
         },
         etiquette: {

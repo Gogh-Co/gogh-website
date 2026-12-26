@@ -150,7 +150,7 @@ export default {
             body: [
                 'Ein Wert wie `#e74c3c` besteht aus drei Bytes im [sRGB](https://www.w3.org/Graphics/Color/sRGB)-Farbraum: Sie geben von 0 bis 255 an, wie viel rotes, grünes und blaues Licht die Subpixel abgeben. Bildschirme mischen Licht **additiv**: Rot und Grün ergeben Gelb, alle drei bei voller Stärke Weiß. sRGB-Werte sind **gammakodiert**: 128 bedeutet daher nicht halb so viel Licht wie 255, sondern ungefähr ein Fünftel.',
                 'Um die Lesbarkeit von Text abzuschätzen, rechnet [WCAG](https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio) jede Farbe in **relative Leuchtdichte** um und vergleicht sie: `(L1 + 0.05) / (L2 + 0.05)`, von 1:1 bis 21:1. Für normalen Text ist 4,5:1 das AA-Minimum, 7:1 entspricht AAA. Neuere Modelle wie [APCA](https://github.com/Myndex/SAPC-APCA) berücksichtigen auch die Schriftgröße und ob der Text hell auf dunkel oder dunkel auf hell steht. Typografie und die Augen der Lesenden zählen ebenfalls.',
-                'Wahrnehmungsbezogene Farbräume wie **OKLCH** ([CSS Color 4](https://www.w3.org/TR/css-color-4/#ok-lab)) erlauben es, Helligkeit unabhängig von Farbton und Buntheit festzulegen. So lassen sich „Rot“ und „Blau“ leichter ähnlich hell erscheinen. Die [WCAG-Seite](/wcsg) dieser Website misst jedes Gogh-Theme mit der obigen WCAG-Formel.',
+                'Wahrnehmungsbezogene Farbräume wie **OKLCH** ([CSS Color 4](https://www.w3.org/TR/css-color-4/#ok-lab)) erlauben es, Helligkeit unabhängig von Farbton und Buntheit festzulegen. So lassen sich „Rot“ und „Blau“ leichter ähnlich hell erscheinen. Die [WCAG-Seite](/wcag) dieser Website misst jedes Gogh-Theme mit der obigen WCAG-Formel.',
             ],
         },
         etiquette: {

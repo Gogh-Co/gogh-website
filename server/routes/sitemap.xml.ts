@@ -12,7 +12,7 @@ const STATIC_PAGES = [
     { path: '/docs/', lastmod: '2026-11-28', changefreq: 'monthly', priority: '0.7' },
     { path: '/generator/', lastmod: '2026-09-04', changefreq: 'monthly', priority: '0.8' },
     { path: '/stats/', lastmod: '2026-09-04', changefreq: 'monthly', priority: '0.6' },
-    { path: '/wcsg/', lastmod: '2026-09-04', changefreq: 'monthly', priority: '0.6' },
+    { path: '/wcag/', lastmod: '2026-12-25', changefreq: 'monthly', priority: '0.6' },
     { path: '/history/', lastmod: '2026-12-04', changefreq: 'monthly', priority: '0.7' },
     ...PREVIEW_ROUTES.map((path) => ({ path, lastmod: '2026-11-28', changefreq: 'monthly', priority: '0.5' })),
     { path: '/wallpapers/', lastmod: '2026-09-04', changefreq: 'monthly', priority: '0.5' },

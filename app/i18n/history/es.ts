@@ -150,7 +150,7 @@ export default {
             body: [
                 'Un valor como `#e74c3c` son tres bytes en el espacio de color [sRGB](https://www.w3.org/Graphics/Color/sRGB): cuánta luz roja, verde y azul emite cada subpíxel, de 0 a 255. Las pantallas mezclan luz de forma **aditiva**: rojo y verde dan amarillo; los tres al máximo, blanco. Los valores sRGB están **codificados con gamma**, así que 128 no es la mitad de luz que 255, sino aproximadamente una quinta parte.',
                 'Para estimar si un texto es legible, [WCAG](https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio) convierte cada color en **luminancia relativa** y los compara: `(L1 + 0.05) / (L2 + 0.05)`, de 1:1 a 21:1. El mínimo AA para texto normal es 4.5:1, y el AAA, 7:1. Modelos más recientes como [APCA](https://github.com/Myndex/SAPC-APCA) también consideran el tamaño de letra y si el texto es claro sobre oscuro u oscuro sobre claro. La tipografía y los ojos de quien lee también cuentan.',
-                'Los espacios perceptuales como **OKLCH** ([CSS Color 4](https://www.w3.org/TR/css-color-4/#ok-lab)) permiten ajustar la luminosidad por separado del tono y el croma, lo que facilita dar al «rojo» y al «azul» un brillo percibido similar. La [página de WCAG](/wcsg) de este sitio evalúa cada tema de Gogh con la fórmula WCAG anterior.',
+                'Los espacios perceptuales como **OKLCH** ([CSS Color 4](https://www.w3.org/TR/css-color-4/#ok-lab)) permiten ajustar la luminosidad por separado del tono y el croma, lo que facilita dar al «rojo» y al «azul» un brillo percibido similar. La [página de WCAG](/wcag) de este sitio evalúa cada tema de Gogh con la fórmula WCAG anterior.',
             ],
         },
         etiquette: {

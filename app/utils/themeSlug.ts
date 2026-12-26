@@ -16,6 +16,7 @@ export const RESERVED_THEME_SLUGS = new Set([
     'terminals',
     'themes',
     'wallpapers',
+    'wcag',
     'wcsg',
 ]);
 

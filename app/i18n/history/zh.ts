@@ -150,7 +150,7 @@ export default {
             body: [
                 '像 `#e74c3c` 这样的值，是 [sRGB](https://www.w3.org/Graphics/Color/sRGB) 色彩空间中的三个字节：每个子像素发出多少红、绿、蓝光，范围从 0 到 255。屏幕以**加色**方式混合光：红加绿成黄，三者全开则为白。sRGB 值经过**伽马编码**，所以 128 并不是 255 光量的一半，大约只有五分之一。',
                 '为了估算文字是否易读，[WCAG](https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio) 把每种颜色换算成**相对亮度**再作比较：`(L1 + 0.05) / (L2 + 0.05)`，范围从 1:1 到 21:1。4.5:1 是普通文字的 AA 最低要求，7:1 则是 AAA。较新的模型如 [APCA](https://github.com/Myndex/SAPC-APCA) 还会考虑字号，以及是深底浅字还是浅底深字。字体排印和读者的眼睛同样重要。',
-                '**OKLCH**（[CSS Color 4](https://www.w3.org/TR/css-color-4/#ok-lab)）这类感知空间，让设计师可以把明度与色相、色度分开设定，从而更容易让“红”与“蓝”拥有相近的感知亮度。本站的 [WCAG 页面](/wcsg)正是用上述 WCAG 公式衡量每一个 Gogh 主题。',
+                '**OKLCH**（[CSS Color 4](https://www.w3.org/TR/css-color-4/#ok-lab)）这类感知空间，让设计师可以把明度与色相、色度分开设定，从而更容易让“红”与“蓝”拥有相近的感知亮度。本站的 [WCAG 页面](/wcag)正是用上述 WCAG 公式衡量每一个 Gogh 主题。',
             ],
         },
         etiquette: {
